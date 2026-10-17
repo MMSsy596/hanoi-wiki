@@ -49,3 +49,16 @@ Thêm 51 địa điểm, tổng 79 địa điểm / 145 nội dung. Dữ liệu 
 - [Vietnam Airlines — điểm check-in Hà Nội](https://www.vietnamairlines.com/ph/vi/useful-information/travel-guide/dia-diem-check-in-ha-noi): các đoạn dạo hồ và Công viên Thống Nhất; không hứa có hoa nở quanh năm hoặc coi lịch phố đi bộ là cố định.
 
 Tất cả pin mới là ước lượng theo khu vực/địa chỉ. Giá vẫn `null`. Danh mục “ngắm hoa & cây cảnh” gồm chợ hoa và công viên, không đồng nghĩa mọi điểm là vườn hoa thu vé. Siêu thị và nhà hàng bên trong mall có mã riêng vì là nơi sử dụng dịch vụ khác nhau.
+
+
+## Bida, music box, cầu lông và gaming — 18/10/2026
+
+Thêm 12 địa điểm, nâng kho lên 91 địa điểm / 157 nội dung / 25 danh mục. Cả bốn danh mục đều thuộc nhóm Đi chơi; không tạo bản ghi trùng cho một nơi có nhiều loại dịch vụ.
+
+- [Playik — website hệ thống](https://playik.vn/): Trần Duy Hưng (tầng 4, 73), Nguyễn Trãi (tầng 4, 424), Bạch Mai (tầng 7, 315). Website giới thiệu Music Box & Nintendo Game; gắn cả music-box và gaming, đồng thời nhắc khách hỏi dịch vụ/máy/game cụ thể tại cơ sở. Không suy diễn là mọi phòng đều có console hoặc bán chung một gói.
+- [Vikings — danh sách cyber chính thức](https://www.vikings.vn/cyber): Cầu Giấy (20 ngõ 165), Đoàn Trần Nghiệp (15), Hà Đông (102 Trần Phú). Chỉ chọn điểm kinh doanh, không đưa văn phòng Trung Phụng vào kho địa điểm chơi. Gaming PC tách với console trong mô tả.
+- [Sapo — hồ sơ PK Billiards](https://www.sapo.vn/khach-hang-sapo-fnb/pk-billiards-cau-lac-bo-bi-a-chat-luong-tot-nhat-tai-Ha-Noi): 9 Hoàng Ngân. Đây là hồ sơ khách hàng, không coi là xác nhận hoạt động trực tiếp hiện tại.
+- [Be5 Sports — danh bạ bida Hà Nội](https://sports.be5.com.vn/bida-ha-noi/): Kingkong 14 Đặng Tiến Đông, Pool Hub 90 Vọng Hà. Nguồn tổng hợp thứ cấp, ghi rõ cần xác nhận lại trước khi đi. Không lấy tên hạng mục quảng cáo, sao hoặc giá từ danh bạ làm bảo đảm chất lượng.
+- LOOL: [Swin Học viện Ngân hàng](https://lool.vn/san/san-cau-swin-hoc-vien-ngan-hang-2f81) 12 Chùa Bộc; [danh sách sân Hà Nội](https://lool.vn/san/cau-long-ha-noi) có 181 Nguyễn Huy Tưởng và nhà thi đấu Đại học Sư phạm Hà Nội, 136 Xuân Thủy. Nhắc kiểm tra quyền vào khu trường, ca sân, thuê vợt/cầu và điều kiện đổi/hủy. Không lấy giá thuê sân/giờ làm giá mỗi người.
+
+Toàn bộ địa điểm mới giữ chi phí chưa xác nhận, pin xấp xỉ và nguồn/ngày đối chiếu. Không khẳng định máy/sân/phòng đang trống hay giờ hoạt động thời gian thực.

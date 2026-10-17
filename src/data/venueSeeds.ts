@@ -20,6 +20,166 @@ const pnt = "Vincom Center Phạm Ngọc Thạch, 2 Phạm Ngọc Thạch, Hà N
 const groups: Group[] = [
   {
     source: ref(
+      "Playik — hệ thống Music Box & Nintendo Game",
+      "https://playik.vn/",
+    ),
+    rows: [
+      [
+        "playik-tran-duy-hung",
+        "Playik · Trần Duy Hưng",
+        "Tầng 4, 73 Trần Duy Hưng, Hà Nội",
+        "Cầu Giấy",
+        [21.0133, 105.8041],
+        ["music-box", "gaming"],
+        "Tổ hợp music box và Nintendo; hỏi cơ sở về loại phòng, máy console, game và tay cầm trước khi đặt. Giá phòng không đồng nghĩa giá theo người.",
+      ],
+      [
+        "playik-nguyen-trai",
+        "Playik · Nguyễn Trãi",
+        "Tầng 4, 424 Nguyễn Trãi, Hà Nội",
+        "Thanh Xuân",
+        [20.9917, 105.8049],
+        ["music-box", "gaming"],
+        "Chọn hát mini hoặc chơi console theo nhu cầu; xác nhận dịch vụ có tại cơ sở, sức chứa phòng và phụ phí.",
+      ],
+      [
+        "playik-bach-mai",
+        "Playik · Bạch Mai",
+        "Tầng 7, 315 Bạch Mai, Hà Nội",
+        "Hai Bà Trưng",
+        [21.0019, 105.8518],
+        ["music-box", "gaming"],
+        "Liên hệ trước để hỏi phòng hát, console còn trống và số người phù hợp; hỏi cách tính thời gian và đồ uống.",
+      ],
+    ],
+  },
+  {
+    source: ref(
+      "Vikings — danh sách cyber chính thức",
+      "https://www.vikings.vn/cyber",
+    ),
+    rows: [
+      [
+        "vikings-cau-giay",
+        "Vikings Cyber · Cầu Giấy",
+        "Số 20, ngõ 165 Cầu Giấy, Hà Nội",
+        "Cầu Giấy",
+        [21.0355, 105.7973],
+        ["gaming"],
+        "Gaming PC; hỏi dãy máy ngồi liền, tựa game và khung giờ. Chi phí phụ thuộc hạng máy, không lấy giá một hạng làm giá chung.",
+      ],
+      [
+        "vikings-doan-tran-nghiep",
+        "Vikings Net · Đoàn Trần Nghiệp",
+        "15 Đoàn Trần Nghiệp, Hà Nội",
+        "Hai Bà Trưng",
+        [21.0102, 105.8503],
+        ["gaming"],
+        "Hẹn chơi PC cùng nhóm; hỏi máy trống, hạng máy và thời lượng. Đăng xuất tài khoản cá nhân sau khi chơi.",
+      ],
+      [
+        "vikings-ha-dong",
+        "Vikings Net · Hà Đông",
+        "102 Trần Phú, Hà Nội",
+        "Hà Đông",
+        [20.9802, 105.7858],
+        ["gaming"],
+        "Chơi PC theo nhóm; xác nhận địa chỉ, máy cạnh nhau và cách tính giờ trước khi tới. Nghỉ giữa các lượt chơi.",
+      ],
+    ],
+  },
+  {
+    source: ref(
+      "Sapo — hồ sơ khách hàng PK Billiards",
+      "https://www.sapo.vn/khach-hang-sapo-fnb/pk-billiards-cau-lac-bo-bi-a-chat-luong-tot-nhat-tai-Ha-Noi",
+      "Hồ sơ khách hàng của nhà cung cấp Sapo, không phải xác nhận trực tiếp của CLB hiện tại. Chỉ đối chiếu tên/địa chỉ; cần liên hệ lại, chưa xác nhận giá hoặc giờ.",
+    ),
+    rows: [
+      [
+        "pk-billiards-hoang-ngan",
+        "PK Billiards · Hoàng Ngân",
+        "Số 9 Hoàng Ngân, Nhân Chính, Hà Nội",
+        "Thanh Xuân",
+        [21.006, 105.8125],
+        ["bida"],
+        "Hỏi bàn pool/carom, cơ cho người mới và cách tính giờ; xác nhận cơ sở còn nhận khách trước khi đi.",
+      ],
+    ],
+  },
+  {
+    source: ref(
+      "Be5 Sports — danh bạ bida Hà Nội",
+      "https://sports.be5.com.vn/bida-ha-noi/",
+      "Danh bạ tổng hợp từ internet của Be5 Sports, chưa xác nhận trực tiếp với CLB. Chỉ tham khảo tên/địa chỉ, không dùng giá, sao hoặc lời đánh giá làm bảo đảm hiện tại.",
+    ),
+    rows: [
+      [
+        "kingkong-bia-dang-tien-dong",
+        "Kingkong Bi-a Club · Đặng Tiến Đông",
+        "14 Đặng Tiến Đông, Hà Nội",
+        "Đống Đa",
+        [21.0117, 105.821],
+        ["bida"],
+        "Nguồn danh bạ bên thứ ba; gọi xác nhận địa chỉ và bàn còn nhận khách. Hỏi loại bàn và phụ phí trước khi bắt đầu.",
+      ],
+      [
+        "pool-hub-vong-ha",
+        "Pool Hub · Vọng Hà",
+        "90 Vọng Hà, Hà Nội",
+        "Hoàn Kiếm",
+        [21.0274, 105.8621],
+        ["bida"],
+        "Nguồn danh bạ bên thứ ba; xác nhận tình trạng hoạt động, loại bàn và cách tính giờ. Thống nhất luật chơi với nhóm trước.",
+      ],
+    ],
+  },
+  {
+    source: ref(
+      "LOOL — sân Swin Học viện Ngân hàng",
+      "https://lool.vn/san/san-cau-swin-hoc-vien-ngan-hang-2f81",
+      "Danh bạ/đặt sân LOOL, chưa xác nhận trực tiếp với đơn vị quản lý sân. Đối chiếu tên/địa chỉ; giá thuê theo sân và giờ không phải chi phí mỗi người. Kiểm tra lịch trống, quyền vào sân và điều kiện hủy trước khi đặt.",
+    ),
+    rows: [
+      [
+        "swin-hoc-vien-ngan-hang",
+        "Swin · Học viện Ngân hàng",
+        "12 Chùa Bộc, Hà Nội",
+        "Đống Đa",
+        [21.009, 105.8274],
+        ["cau-long"],
+        "Đặt sân theo ca; xác nhận lối vào khu học viện và khách ngoài có được vào. Hỏi thuê vợt, cầu và quy định đổi/hủy.",
+      ],
+    ],
+  },
+  {
+    source: ref(
+      "LOOL — sân cầu lông Hà Nội",
+      "https://lool.vn/san/cau-long-ha-noi",
+      "Danh bạ/đặt sân LOOL, chưa xác nhận trực tiếp với đơn vị quản lý sân. Đối chiếu tên/địa chỉ; giá thuê theo sân và giờ không phải chi phí mỗi người. Kiểm tra lịch trống, quyền vào sân và điều kiện hủy trước khi đặt.",
+    ),
+    rows: [
+      [
+        "cau-long-nguyen-huy-tuong",
+        "Cầu lông · 181 Nguyễn Huy Tưởng",
+        "181 Nguyễn Huy Tưởng, Hà Nội",
+        "Thanh Xuân",
+        [20.9982, 105.8038],
+        ["cau-long"],
+        "Chọn ca đánh đơn/đôi và hỏi mặt sân, số sân cùng khung giờ; xác nhận giá theo sân, không nhầm với giá mỗi người.",
+      ],
+      [
+        "cau-long-su-pham-ha-noi",
+        "Cầu lông · Nhà thi đấu Đại học Sư phạm Hà Nội",
+        "Nhà thi đấu, 136 Xuân Thủy, Hà Nội",
+        "Cầu Giấy",
+        [21.0382, 105.7848],
+        ["cau-long"],
+        "Liên hệ trước để hỏi khách ngoài, cổng vào và lịch nhà thi đấu; mang giày phù hợp, khởi động trước khi chơi.",
+      ],
+    ],
+  },
+  {
+    source: ref(
       "Vincom — gian hàng Phạm Ngọc Thạch",
       "https://vincom.com.vn/vincom-center-pham-ngoc-thach/gioi-thieu",
     ),

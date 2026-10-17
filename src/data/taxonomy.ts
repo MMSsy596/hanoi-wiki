@@ -30,6 +30,35 @@ type Category = {
   description: string;
 };
 const rows: [string, string, string, string, string][] = [
+  [
+    "bida",
+    "Bida / bi-a",
+    "outing",
+    "🎱",
+    "Chơi pool hoặc carom; hỏi loại bàn, luật chơi và cách tính giờ.",
+  ],
+  [
+    "music-box",
+    "Music box / phòng hát mini",
+    "outing",
+    "🎤",
+    "Hát cùng nhóm nhỏ; chọn phòng theo số người và hỏi cách tính giờ.",
+  ],
+  [
+    "cau-long",
+    "Cầu lông",
+    "outing",
+    "🏸",
+    "Hẹn đánh đơn hoặc đôi; đặt sân và chuẩn bị vợt, giày phù hợp.",
+  ],
+  [
+    "gaming",
+    "Gaming / console",
+    "outing",
+    "🎮",
+    "Chơi PC hoặc console cùng hội; hỏi máy, tựa game và chỗ ngồi liền nhau.",
+  ],
+
   ["lau", "Lẩu", "food", "🍲", "Hẹn một bàn lẩu, hỏi rõ suất ăn và phụ phí."],
   [
     "nuong",

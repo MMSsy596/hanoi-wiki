@@ -70,3 +70,11 @@ Browser trước xuất bản: `scripts/browser-categories.js` 26/26; `scripts/b
 
 
 Cloudflare bản mở rộng: version `29363aff-cb9e-4e58-ab94-7e466fb067ed`, JS `index-Bmmq4apF.js`, cache `chotkeo-90bedecc16fb`. Bằng chứng bản live được ghi khi kiểm tra lại sau deploy; các version ở phần trước là lịch sử.
+
+
+## Địa điểm giải trí và thể thao — 18/10/2026
+
+Kho 157 nội dung / 91 địa điểm / 25 danh mục. Thêm bida, music-box, cau-long, gaming bằng taxonomy và seed hiện có; không đổi giao diện, thêm dependency hoặc database. Unit 33/33, content gate và build qua. `browser-categories.js` mở rộng kiểm tra đủ bốn link danh mục mới: 34/34. Giữ smoke cũ 29 tình huống để kiểm tra tương thích.
+
+
+Cloudflare đợt giải trí: version `69d38804-6410-44df-b468-7c83b8f01d2d`, JS `index-B342vSm8.js`, cache `chotkeo-6eac2ee42d11`. Review dữ liệu không phát hiện lỗi quan trọng; các nguồn xác nhận tên/địa chỉ công bố, chưa khảo sát thực địa.

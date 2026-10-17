@@ -22,7 +22,7 @@ npm run preview
 
 ## Những luồng có sẵn
 
-- Trang chủ, 11 chủ đề và 21 danh mục chi tiết, 8 tuyển tập theo bối cảnh, wiki hoạt động/trò chơi/karaoke/địa điểm.
+- Trang chủ, 11 chủ đề và 25 danh mục chi tiết, 8 tuyển tập theo bối cảnh, wiki hoạt động/trò chơi/karaoke/địa điểm.
 - Tìm kiếm tiếng Việt có/không dấu; bộ lọc kết hợp số người, không gian, mood, ngân sách, thời lượng, thế hệ/cách hát, đạo cụ và khu vực.
 - Chi tiết có hướng dẫn, cách thắng, lưu ý, nguồn và thời điểm đối chiếu; đồng hồ chơi game.
 - Gợi ý xác định theo ràng buộc cứng trước khi chấm điểm, kèm lý do; không tự nới ngân sách hay bịa kết quả.
@@ -33,7 +33,7 @@ npm run preview
 - Workbench `/admin` hoặc `/bien-tap`: kiểm tra JSON, phát hiện mã trùng, kiểm tra bằng chứng bắt buộc, xuất bản nháp để review qua Git.
 - PWA shell offline sau lần tải đầu trên HTTPS/localhost; không cache bản đồ bên thứ ba.
 
-Kho hiện tại: **145 mục** gồm 18 hoạt động, 18 trò chơi, 30 bài hát, 79 địa điểm; 8 tuyển tập. Các con số là dữ liệu trong repo, không phải người dùng hay chỉ số thành công. Đợt bổ sung có nguồn cơ sở/đơn vị vận hành, danh bạ nhà phát hành và bài gợi ý du lịch; từng nguồn ghi rõ phạm vi đối chiếu.
+Kho hiện tại: **157 mục** gồm 18 hoạt động, 18 trò chơi, 30 bài hát, 91 địa điểm; 8 tuyển tập. Các con số là dữ liệu trong repo, không phải người dùng hay chỉ số thành công. Đợt bổ sung có nguồn cơ sở/đơn vị vận hành, danh bạ nhà phát hành và bài gợi ý du lịch; từng nguồn ghi rõ phạm vi đối chiếu.
 
 ## Hosting miễn phí
 

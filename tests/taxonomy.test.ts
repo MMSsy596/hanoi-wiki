@@ -81,3 +81,20 @@ it("validates taxonomy in editorial imports while retaining old entries", () => 
   ).toContain("Danh mục không hợp lệ hoặc bị trùng");
 });
 
+it("covers requested entertainment categories with sourced choices and booking context", () => {
+  for (const id of ["bida", "music-box", "cau-long", "gaming"]) {
+    expect(
+      categories.some((c) => c.id === id && c.group === "outing"),
+      id,
+    ).toBe(true);
+    const venues = catalog.filter(
+      (e) => e.kind === "venue" && matchesCategory(e, id),
+    );
+    expect(venues.length, id).toBeGreaterThanOrEqual(3);
+    for (const venue of venues) {
+      expect(venue.cost, venue.id).toBeNull();
+      expect(venue.sources[0].scope, venue.id).toBeTruthy();
+      expect(venue.tips.length, venue.id).toBeGreaterThan(0);
+    }
+  }
+});

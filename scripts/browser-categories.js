@@ -3,8 +3,8 @@ async (page) => {
   const checks = [];
   const assert = (condition, label) => { if (!condition) throw new Error(label); checks.push(label); };
   await page.goto(base);
-  assert(await page.locator('.category-links a').count() === 21, 'Home lists 21 categories with counts');
-  for (const [group, category] of [['food','lau'],['food','nhat'],['food','pho'],['drinks','tra-sua'],['outing','cho-hoa'],['outing','sieu-thi']]) {
+  assert(await page.locator('.category-links a').count() === 25, 'Home lists 25 categories with counts');
+  for (const [group, category] of [['food','lau'],['food','nhat'],['food','pho'],['drinks','tra-sua'],['outing','cho-hoa'],['outing','sieu-thi'],['outing','bida'],['outing','music-box'],['outing','cau-long'],['outing','gaming']]) {
     await page.goto(base + `#/chu-de/${group}?category=${category}`);
     await page.getByRole('combobox',{name:'Danh mục',exact:true}).waitFor();
     assert(await page.getByRole('combobox',{name:'Danh mục',exact:true}).inputValue() === category, `Deep link selects ${category}`);
