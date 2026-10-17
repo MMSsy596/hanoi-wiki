@@ -7,6 +7,7 @@
 - `npm audit`: 0 vulnerabilities ở thời điểm kiểm tra. Không phải bảo đảm tuyệt đối an toàn tương lai.
 - Browser smoke: 29 kiểm tra pass, gồm query “karaoke 9x song ca”, playlist tồn tại sau điều hướng, số người từ gợi ý sang kèo, link read-only, không ghi đè kèo khi mở link, copy-to-edit, JSON roundtrip, tải ICS, map opt-in, timer, kiểm tra bản nháp, không tràn ngang ở 320/390px trên 7 màn hình.
 - Bản production phục vụ dưới `/hanoi-wiki/`: đăng ký service worker, tắt mạng, reload trang chủ và duyệt 18 trò chơi thành công. Đã sửa cache miss do `Vary: Origin` khi tải lại module offline; chỉ ignoreVary cho danh sách tài sản public cùng origin đã khai báo.
+- Bản Cloudflare thật: tắt mạng, reload và duyệt 18 trò chơi thành công. Fallback dùng trang gốc để tránh response redirect `/index.html` của Cloudflare. Browser script chờ service worker cập nhật kích hoạt xong trước khi ngắt mạng.
 - Review độc lập: hai vấn đề về ngày hẹn/số thập phân gây mất kèo khi reload và thiếu tìm theo địa chỉ đã được sửa, reviewer chạy lại 23 test pass.
 
 Ảnh và tệp smoke nằm trong `output/playwright/` (gitignored). Các lỗi request trong console dev lúc HMR thay bundle không được coi là lỗi production; bài kiểm tra production offline được chạy riêng.
@@ -19,6 +20,8 @@ Chạy dev server cổng 4173 và mở browser session bằng Playwright CLI, sa
 npx --yes --package @playwright/cli playwright-cli open http://127.0.0.1:4173/
 npx --yes --package @playwright/cli playwright-cli run-code --filename=scripts/browser-smoke.js
 ```
+
+Để kiểm tra offline trên bản production/live, mở URL đó trong session rồi chạy `playwright-cli run-code --filename=scripts/browser-offline.js`. Browser smoke cũng lấy URL gốc từ tab đang mở nên chạy được trên URL live.
 
 Script thao tác localStorage của trình duyệt kiểm thử và tạo kèo test. Không chạy nó trong profile đang dùng để lưu kèo cá nhân. Script không đăng bài hay gọi API ghi dữ liệu quán.
 
@@ -41,7 +44,7 @@ Chưa có khảo sát trực tiếp, tọa độ/giá quán chưa xác minh, ch�
 
 ## Xuất bản và khôi phục
 
-Repo đang private; GitHub API đã từ chối bật Pages do gói tài khoản không hỗ trợ repo này. Chủ dự án đã chọn giữ private và dùng Cloudflare miễn phí, đã hoàn tất đăng nhập. Đã build/deploy thành công tới **https://chot-keo-wiki.motoyugi15.workers.dev**, Worker version **b4ec1c8a-d6b1-45e3-96a0-8309e4a2d0fc**. Bản live chạy lại **29/29** browser smoke checks thành công. Tài sản JS của bản này: `index-Dtqb9ghN.js`. Không đổi repo public.
+Repo đang private; GitHub API đã từ chối bật Pages do gói tài khoản không hỗ trợ repo này. Chủ dự án đã chọn giữ private và dùng Cloudflare miễn phí, đã hoàn tất đăng nhập. Đã build/deploy thành công tới **https://chot-keo-wiki.motoyugi15.workers.dev**, Worker version **9ea90a81-d021-49c2-ac1f-346f37f2247e**. Bản live chạy lại **29/29** browser smoke checks thành công và kiểm tra offline riêng pass. Tài sản JS: `index-Dtqb9ghN.js`; service worker cache: `chotkeo-b8fc14184b98`. Không đổi repo public.
 
 GitHub Actions tiếp tục chạy test/data/build; Pages deploy chỉ bật khi `ENABLE_GITHUB_PAGES=true`. Bản Cloudflare hiện xuất bản bằng Wrangler, chưa tự nối GitHub CI với tài khoản Cloudflare. Muốn tự deploy mỗi push, cấu hình Cloudflare Git integration hoặc token CI riêng; không đưa OAuth credential cá nhân vào repo.
 
