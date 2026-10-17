@@ -33,7 +33,7 @@ npm run preview
 - Workbench `/admin` hoặc `/bien-tap`: kiểm tra JSON, phát hiện mã trùng, kiểm tra bằng chứng bắt buộc, xuất bản nháp để review qua Git.
 - PWA shell offline sau lần tải đầu trên HTTPS/localhost; không cache bản đồ bên thứ ba.
 
-Kho khởi tạo: **79 mục** gồm 18 hoạt động, 18 trò chơi, 30 bài hát, 13 địa điểm; 8 tuyển tập. Các con số là dữ liệu trong repo, không phải người dùng hay chỉ số thành công.
+Kho hiện tại: **94 mục** gồm 18 hoạt động, 18 trò chơi, 30 bài hát, 28 địa điểm; 8 tuyển tập. Các con số là dữ liệu trong repo, không phải người dùng hay chỉ số thành công. Đợt bổ sung có nguồn cơ sở/đơn vị vận hành, danh bạ nhà phát hành và bài gợi ý du lịch; từng nguồn ghi rõ phạm vi đối chiếu.
 
 ## Hosting miễn phí
 
@@ -68,7 +68,7 @@ docs/                     Thiết kế, kế hoạch, phạm vi và vận hành
 
 Chỉnh `src/data/catalog.ts`, chạy `npm run check:data` và test, tạo PR rồi review nguồn trước khi hợp nhất. Không đưa draft vào bundle public. Bản biên tập trên trình duyệt chỉ kiểm tra và xuất tệp, không tự ghi vào repository. Git history là lịch sử thay đổi; rollback bằng revert commit rồi chạy lại pipeline.
 
-Địa điểm khởi tạo đối chiếu tên/địa chỉ với website chính thức, **chưa khảo sát thực địa**. Tọa độ là **xấp xỉ** và giá địa điểm là **chưa xác nhận**. Không dùng pin đó cho bộ lọc bán kính chính xác. Giá hoạt động là dự trù biên tập / người. Không hiển thị “đang mở cửa” hoặc ETA chưa có nguồn. Khu vực là nhãn quen gọi, không phải danh mục phường/quận hành chính hiện hành.
+Địa điểm đối chiếu tên/địa chỉ với các nguồn được ghi trong từng mục (nguồn cơ sở, đơn vị vận hành, danh bạ hoặc bài gợi ý du lịch), **chưa khảo sát thực địa**. Tọa độ là **xấp xỉ** và giá địa điểm là **chưa xác nhận**. Không dùng pin đó cho bộ lọc bán kính chính xác. Giá hoạt động là dự trù biên tập / người. Không hiển thị “đang mở cửa” hoặc ETA chưa có nguồn. Khu vực là nhãn quen gọi, không phải danh mục phường/quận hành chính hiện hành.
 
 Playlist chỉ lưu metadata và link tìm nghe trên YouTube; không chứa âm thanh hay toàn bộ lời. Thế hệ/mood là biên tập, không phải phân loại pháp lý hay bằng chứng âm vực.
 

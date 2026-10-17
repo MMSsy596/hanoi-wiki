@@ -15,3 +15,22 @@ Suy luận sản phẩm: dùng card dễ quét, tuyển tập chia sẻ nhanh v�
 Hướng dẫn trò chơi/hoạt động được biên soạn mới theo luật phổ thông với biến thể và quyền không tham gia; không trích toàn bộ rulebook thương mại. Metadata karaoke được tuyển chọn ban đầu, cần người biên tập đối chiếu thêm nghệ sĩ/năm phát hành trước khi mở rộng. Không có audio, ảnh bìa hoặc lời bài hát tải về.
 
 Hosting đối chiếu: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site ; https://developers.cloudflare.com/workers/static-assets/get-started/ .
+
+## Đợt bổ sung 15 địa điểm — 18/10/2026
+
+Kho tăng từ 13 lên 28 địa điểm, tổng 94 nội dung. Không nhập lại các điểm cũ và không sao chép ảnh, đánh giá sao hoặc lời chứng thực. Các chi nhánh cùng thương hiệu được lưu riêng theo địa chỉ; địa điểm bên trong cùng tòa nhà ghi rõ tầng để tránh nhầm là bản ghi trùng.
+
+- **Pottery Hai Doan · Núi Trúc:** https://workshop.potteryhaidoan.vn/ — số 1 ngõ 115/2 Núi Trúc. Nguồn phân biệt phí học với phí nung, nên chưa đưa một con số đơn lẻ thành tổng giá.
+- **96 Ceramics · Đặng Văn Ngữ và Văn Cao:** https://96ceramics.com/ — 28 Đặng Văn Ngữ; số 1 ngách 24 ngõ 97 Văn Cao. Không dùng địa chỉ Hoàng Hoa Thám từ bài gợi ý cũ.
+- **Ceramic Club · Hàng Buồm và Minh Khai:** https://ceramicclubvn.com/vi/trang-chu/ — tầng 2, 119 Hàng Buồm; 10 ngõ 243 Minh Khai. Loại cơ sở Sóc Sơn vì ngoài phạm vi nội thành hiện tại. Gói theo mùa không mặc định còn hiệu lực.
+- **COMPLEX 01:** https://complex01.vn/vi/ — 29 ngách 31 ngõ 167 Tây Sơn. Chỉ gợi ý không gian và kênh xem lịch, không tái sử dụng sự kiện đã kết thúc như lịch hiện tại.
+- **White Light Cinéhub:** https://complex01.vn/vi/vendor/white-light-cinehub/ — tầng 3 cùng tổ hợp; chương trình theo lịch, không khẳng định có suất chiếu mỗi ngày.
+- **The Nest · Thái Hà:** https://legacy.fabtcg.com/en/locator/the-nest-board-game-cafe/ — số 3 ngõ 133 Thái Hà từ bản chỉ mục danh bạ nhà phát hành Flesh and Blood. Trang trực tiếp lỗi truy cập khi đối chiếu; chưa xác nhận với quán. Không gộp với địa chỉ Tràng Thi xuất hiện trong bài du lịch.
+- **The Dice Cafe & Board Game:** https://vinwonders.com/vi/wonderpedia/news/cafe-board-game-ha-noi/ — 14 ngõ 612 Đê La Thành. Đây là nguồn gợi ý du lịch bên thứ ba, không phải website quán; trường source hiển thị rõ hạn chế này.
+- **LOTTE Hanoi Sky và Life4cuts:** https://www.lottecenter.com.vn/hanoi-sky/ — đài quan sát tầng 65 và Life4cuts tầng B1 trong LOTTE Center, 54 Liễu Giai. Không gộp giá vé đài quan sát với chi phí photobooth.
+- **LOTTE World Aquarium Hanoi:** https://lotteworld.vn/en/plan/ — B1–B2, 272 Võ Chí Công. Phân biệt với thủy cung Times City và tòa nhà LOTTE Center.
+- **Bảo tàng Dân tộc học Việt Nam:** https://www.vme.org.vn/vi/p/dia-chi-95665.html — đường Nguyễn Văn Huyên, Nghĩa Đô.
+- **Karaoke Level:** https://karaokelevel.com.vn/ — 36 Vũ Trọng Khánh, Mộ Lao. Website có một cách ghi rút gọn khác, nên ghi chú yêu cầu xác nhận địa chỉ khi liên hệ. Không lặp lại các tuyên bố quảng cáo về giấy phép, PCCC hay chất lượng.
+- **Vincom Center Bà Triệu · CGV:** https://vincom.com.vn/vincom-center-ba-trieu/gioi-thieu — 191 Bà Triệu; gợi ý xem phim và gặp nhóm, không khẳng định công nghệ hoặc suất chiếu cụ thể.
+
+Đã loại Vietclay do trang https://vietclay.com/workshop-gom-ban-xoay thông báo tạm đóng để hoàn thiện studio mới. Không thêm các cơ sở karaoke có nguồn định danh/địa chỉ chưa rõ. Không lấy mức giá từ snippet/review cũ làm báo giá hiện tại. Toàn bộ pin mới vẫn là xấp xỉ; nguồn tên/địa chỉ không đồng nghĩa nguồn tọa độ.

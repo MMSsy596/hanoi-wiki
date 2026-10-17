@@ -47,7 +47,7 @@ export function Places({ onAdd }: { onAdd: (e: Entry) => void }) {
         <div className="eyebrow">ĐI GẦN THÔI, VUI NHIỀU HƠN</div>
         <h1>Hẹn nhau ở Hà Nội.</h1>
         <p>
-          Một số địa điểm có nguồn chính thức để bắt đầu tìm hiểu. Kiểm tra giá
+          Các địa điểm có nguồn tham khảo để bắt đầu tìm hiểu. Kiểm tra giá
           và giờ hoạt động trước khi đi.
         </p>
       </div>
@@ -201,7 +201,7 @@ export function Places({ onAdd }: { onAdd: (e: Entry) => void }) {
               </text>
               {entries.map((e, i) => {
                 const x = ((e.point![1] - 105.75) / 0.15) * 480 + 20,
-                  y = ((21.07 - e.point![0]) / 0.11) * 430 + 25;
+                  y = ((21.09 - e.point![0]) / 0.13) * 430 + 25;
                 return (
                   <g key={e.id} transform={`translate(${x},${y})`}>
                     <circle

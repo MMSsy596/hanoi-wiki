@@ -17,5 +17,5 @@ if (errors.length) {
   process.exitCode = 1;
 } else
   console.log(
-    `Content gate passed: ${catalog.length} entries, ${collections.length} collections. ${catalog.filter((e) => e.kind === "venue").length} venues have official sources; coordinates approximate, venue prices unknown.`,
+    `Content gate passed: ${catalog.length} entries, ${collections.length} collections. ${catalog.filter((e) => e.kind === "venue").length} venues have source references; coordinates approximate, venue prices unknown.`,
   );

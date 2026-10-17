@@ -1,5 +1,16 @@
 # Kiểm chứng và vận hành
 
+## Đợt bổ sung địa điểm — 18/10/2026
+
+- Thêm 15 điểm, tổng 28 địa điểm / 94 nội dung. Nguồn và các ứng viên bị loại lưu trong `docs/RESEARCH.md`.
+- Dùng lại mapper địa điểm hiện có, thêm tùy chọn nhãn, số người, thời lượng và lưu ý theo từng điểm; không thêm dependency, schema hoặc dịch vụ trả phí.
+- Nới phạm vi sơ đồ minh họa về phía bắc để pin LOTTE Mall West Lake không bị cắt ở mép trên.
+- `npm test`: 25/25 pass; content gate 94 mục / 8 tuyển tập pass; production build pass.
+- Cloudflare version: `b2c95359-d19b-4913-b81e-61719455b955`; JS: `index-DTChqfxO.js`; cache: `chotkeo-da911f8f8749`.
+- Chạy lại 29/29 bước browser smoke trên URL live pass. Bộ kiểm tra vẫn giữ giới hạn giá chưa rõ và tọa độ xấp xỉ cho mọi điểm mới.
+
+Các kết quả dưới đây là bằng chứng bản nền trước khi mở rộng dữ liệu.
+
 ## Kết quả ngày 18/10/2026
 
 - `npm test`: 25 test pass / 2 file. Kiểm tra tìm kiếm không dấu/địa chỉ/alias/lỗi gõ một ký tự, giao ràng buộc, tuổi, chi phí chưa rõ, pin xấp xỉ, khoảng cách, tổng chi phí, overlap, link Unicode, dữ liệu không hợp lệ, trường GPS lạ, ngày không tồn tại, mã điểm dừng trùng, content gate và coverage theo ngữ cảnh.
