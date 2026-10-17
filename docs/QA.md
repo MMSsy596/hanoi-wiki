@@ -2,7 +2,7 @@
 
 ## Kết quả ngày 18/10/2026
 
-- `npm test`: 23 test pass / 2 file. Kiểm tra tìm kiếm không dấu/địa chỉ, giao ràng buộc, tuổi, chi phí chưa rõ, pin xấp xỉ, khoảng cách, tổng chi phí, overlap, link Unicode, dữ liệu không hợp lệ, trường GPS lạ, ngày không tồn tại, mã điểm dừng trùng, content gate và coverage theo ngữ cảnh.
+- `npm test`: 25 test pass / 2 file. Kiểm tra tìm kiếm không dấu/địa chỉ/alias/lỗi gõ một ký tự, giao ràng buộc, tuổi, chi phí chưa rõ, pin xấp xỉ, khoảng cách, tổng chi phí, overlap, link Unicode, dữ liệu không hợp lệ, trường GPS lạ, ngày không tồn tại, mã điểm dừng trùng, content gate và coverage theo ngữ cảnh.
 - `npm run build`: TypeScript + validation 79 mục / 8 bộ sưu tập pass; build production và tạo gói offline thành công.
 - `npm audit`: 0 vulnerabilities ở thời điểm kiểm tra. Không phải bảo đảm tuyệt đối an toàn tương lai.
 - Browser smoke: 29 kiểm tra pass, gồm query “karaoke 9x song ca”, playlist tồn tại sau điều hướng, số người từ gợi ý sang kèo, link read-only, không ghi đè kèo khi mở link, copy-to-edit, JSON roundtrip, tải ICS, map opt-in, timer, kiểm tra bản nháp, không tràn ngang ở 320/390px trên 7 màn hình.
@@ -37,10 +37,12 @@ Script thao tác localStorage của trình duyệt kiểm thử và tạo kèo t
 
 ## Giới hạn bằng chứng
 
-Chưa có khảo sát trực tiếp, tọa độ/giá quán chưa xác minh, chưa có kiểm thử beta nhiều tuần, dữ liệu hành vi người dùng thật hay đánh giá WCAG đầy đủ. Smoke có kiểm tra layout, nhãn và luồng cơ bản nhưng không thay thế kiểm thử trợ năng chuyên sâu. Chưa thử cài PWA trên iOS/Android thật; manifest SVG và offline shell không đồng nghĩa đã đạt mọi tiêu chí cài đặt của từng trình duyệt.
+Chưa có khảo sát trực tiếp, tọa độ/giá quán chưa xác minh, chưa có kiểm thử beta nhiều tuần, dữ liệu hành vi người dùng thật hay đánh giá WCAG đầy đủ. Smoke có kiểm tra layout, nhãn và luồng cơ bản nhưng không thay thế kiểm thử trợ năng chuyên sâu. Chưa thử cài PWA trên iOS/Android thật; manifest PNG 192/512 + SVG và offline shell không đồng nghĩa đã đạt mọi tiêu chí cài đặt của từng trình duyệt.
 
 ## Xuất bản và khôi phục
 
-Repo đang private; GitHub API đã từ chối bật Pages do gói tài khoản không hỗ trợ repo này. Chủ dự án đã chọn giữ private và dùng Cloudflare miễn phí. Quy trình `wrangler login` cần hoàn tất trong trình duyệt rồi chạy `npm run build` và `npx wrangler deploy`. Không đổi repo public. Lưu URL/version thực do Cloudflare trả về trước khi thông báo đã online.
+Repo đang private; GitHub API đã từ chối bật Pages do gói tài khoản không hỗ trợ repo này. Chủ dự án đã chọn giữ private và dùng Cloudflare miễn phí, đã hoàn tất đăng nhập. Đã build/deploy thành công tới **https://chot-keo-wiki.motoyugi15.workers.dev**, Worker version **b4ec1c8a-d6b1-45e3-96a0-8309e4a2d0fc**. Bản live chạy lại **29/29** browser smoke checks thành công. Tài sản JS của bản này: `index-Dtqb9ghN.js`. Không đổi repo public.
+
+GitHub Actions tiếp tục chạy test/data/build; Pages deploy chỉ bật khi `ENABLE_GITHUB_PAGES=true`. Bản Cloudflare hiện xuất bản bằng Wrangler, chưa tự nối GitHub CI với tài khoản Cloudflare. Muốn tự deploy mỗi push, cấu hình Cloudflare Git integration hoặc token CI riêng; không đưa OAuth credential cá nhân vào repo.
 
 Khôi phục code bằng `git revert <commit>` rồi build/deploy. Khôi phục kế hoạch bằng JSON nhập lại; backup không cần database. Không đưa output test chứa lịch trình cá nhân vào Git.

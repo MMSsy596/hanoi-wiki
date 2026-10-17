@@ -222,6 +222,7 @@ export function Policy({ privacy = false }: { privacy?: boolean }) {
             địa chỉ nhà, số điện thoại hoặc thông tin nhạy cảm.
           </p>
           <h2>Dịch vụ bên ngoài</h2>
+          <p>Phông chữ tải từ Google Fonts khi có mạng; dịch vụ này nhận yêu cầu tải phông của trình duyệt. Khi không có mạng, giao diện dùng phông hệ thống.</p>
           <p>
             GitHub/Cloudflare có thể xử lý log truy cập theo chính sách riêng.
             Khi bạn chủ động mở bản đồ OpenStreetMap, tìm nhạc YouTube hoặc chỉ

@@ -44,7 +44,31 @@ const ctx: Context = {
   strictBudget: true,
 };
 describe("search and recommendation", () => {
-  it('searches venue street addresses with and without accents',()=>{const venue={...e,kind:'venue' as const,address:'36 Lý Thường Kiệt'};expect(searchEntries([venue],'ly thuong kiet')).toHaveLength(1);expect(searchEntries([venue],'Lý Thường Kiệt')).toHaveLength(1)});
+  it("understands familiar aliases and a single typo in long words", () => {
+    const song = {
+      ...e,
+      kind: "song" as const,
+      title: "Bài hát",
+      tags: ["karaoke", "9x", "song ca"],
+    };
+    expect(searchEntries([song], "di hat 9x song ca")).toHaveLength(1);
+    expect(searchEntries([song], "karoke 9x")).toHaveLength(1);
+  });
+  it("indexes content types and normalizes cafe aliases", () => {
+    expect(
+      searchEntries([{ ...e, title: "Cà phê nhóm", kind: "venue" }], "cafe"),
+    ).toHaveLength(1);
+    expect(searchEntries([{ ...e, kind: "game" }], "tro choi")).toHaveLength(1);
+  });
+  it("searches venue street addresses with and without accents", () => {
+    const venue = {
+      ...e,
+      kind: "venue" as const,
+      address: "36 Lý Thường Kiệt",
+    };
+    expect(searchEntries([venue], "ly thuong kiet")).toHaveLength(1);
+    expect(searchEntries([venue], "Lý Thường Kiệt")).toHaveLength(1);
+  });
   it("normalizes đ, accents, whitespace", () =>
     expect(normalize("  ĐI BỘ  Hồ Tây ")).toBe("di bo ho tay"));
   it("matches all query terms and excludes drafts", () => {
@@ -97,7 +121,20 @@ describe("search and recommendation", () => {
   });
 });
 describe("plan safety and costs", () => {
-  it('blocks sharing or calendar export when date/number fields are invalid',()=>{expect(planErrors({version:1,title:'Kèo',date:'',people:4,stops:[]})).not.toEqual([]);expect(planErrors({version:1,title:'Kèo',date:'2026-10-18',people:2.5,stops:[]})).not.toEqual([])});
+  it("blocks sharing or calendar export when date/number fields are invalid", () => {
+    expect(
+      planErrors({ version: 1, title: "Kèo", date: "", people: 4, stops: [] }),
+    ).not.toEqual([]);
+    expect(
+      planErrors({
+        version: 1,
+        title: "Kèo",
+        date: "2026-10-18",
+        people: 2.5,
+        stops: [],
+      }),
+    ).not.toEqual([]);
+  });
   const plan: Plan = {
     version: 1,
     title: "Kèo của nhóm",

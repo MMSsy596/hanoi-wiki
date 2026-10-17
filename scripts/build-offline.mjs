@@ -5,6 +5,8 @@ const shell = [
   "./",
   "index.html",
   "icon.svg",
+  "icon-192.png",
+  "icon-512.png",
   "manifest.webmanifest",
   ...assets,
 ];

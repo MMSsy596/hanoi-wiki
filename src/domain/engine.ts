@@ -12,19 +12,63 @@ export const money = (n: number) =>
   new Intl.NumberFormat("vi-VN").format(n) + "đ";
 export const time = (n: number) =>
   `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
-export function searchEntries(entries: Entry[], query: string) {
-  const terms = normalize(query).split(" ").filter(Boolean);
-  return entries.filter(
-    (e) =>
-      e.status === "published" &&
-      terms.every((t) =>
-        normalize(
-          [e.title, e.summary, e.artist, e.era, e.mode, e.area, e.address, ...e.tags].join(
-            " ",
-          ),
-        ).includes(t),
-      ),
+const searchAliases: [RegExp, string][] = [
+  [/\bdi hat\b/g, "karaoke"],
+  [/\bca phe\b/g, "cafe"],
+  [/\bboardgame\b/g, "board game"],
+];
+const searchNormalize = (value: string) =>
+  searchAliases.reduce(
+    (s, [pattern, replacement]) => s.replace(pattern, replacement),
+    normalize(value),
   );
+const kindSearch = {
+  song: "bai hat karaoke",
+  game: "tro choi game",
+  activity: "hoat dong trai nghiem",
+  venue: "dia diem quan",
+};
+// Chỉ nới một ký tự ở từ dài; từ ngắn và mọi bộ lọc vẫn giữ điều kiện chính xác.
+function oneEdit(a: string, b: string) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0,
+    j = 0,
+    edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      i++;
+      j++;
+      continue;
+    }
+    if (++edits > 1) return false;
+    if (a.length >= b.length) i++;
+    if (b.length >= a.length) j++;
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1;
+}
+export function searchEntries(entries: Entry[], query: string) {
+  const terms = searchNormalize(query).split(" ").filter(Boolean);
+  return entries.filter((e) => {
+    if (e.status !== "published") return false;
+    const hay = searchNormalize(
+      [
+        e.title,
+        e.summary,
+        e.artist,
+        e.era,
+        e.mode,
+        e.area,
+        e.address,
+        kindSearch[e.kind],
+        ...e.tags,
+      ].join(" "),
+    );
+    const words = hay.split(/[^a-z0-9]+/);
+    return terms.every(
+      (t) =>
+        hay.includes(t) || (t.length >= 5 && words.some((w) => oneEdit(t, w))),
+    );
+  });
 }
 export function distanceKm(a: [number, number], b: [number, number]) {
   const r = (n: number) => (n * Math.PI) / 180;
@@ -112,7 +156,10 @@ export function totals(p: Plan) {
   );
 }
 export function planErrors(p: Plan) {
-  if (!validPlan(p)) return ['Lịch trình có ngày hẹn hoặc số liệu không hợp lệ. Hãy sửa trước khi chia sẻ hoặc xuất lịch.'];
+  if (!validPlan(p))
+    return [
+      "Lịch trình có ngày hẹn hoặc số liệu không hợp lệ. Hãy sửa trước khi chia sẻ hoặc xuất lịch.",
+    ];
   const errors: string[] = [];
   const sorted = [...p.stops].sort((a, b) => a.start - b.start);
   sorted.forEach((s, i) => {

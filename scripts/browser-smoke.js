@@ -1,5 +1,5 @@
 async (page) => {
-  const base = 'http://127.0.0.1:4173/';
+  const base = new URL('./', page.url()).href;
   const checks = [];
   const assert = (value, label) => { if (!value) throw new Error(label); checks.push(label); };
   await page.setViewportSize({width:1440,height:1000});

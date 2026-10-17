@@ -1,5 +1,7 @@
 # Chốt Kèo Wiki — Hà Nội, mình đi đâu?
 
+**Web đang chạy:** https://chot-keo-wiki.motoyugi15.workers.dev · Repo giữ private; Cloudflare Workers Static Assets, không database.
+
 Web wiki và công cụ lên lịch tụ họp, **không database, không tài khoản, không API trả phí**. React 19 + TypeScript + Vite. Dữ liệu biên tập được version trong Git; ý tưởng đã lưu, playlist và lịch trình nằm trong trình duyệt. Hash routing hoạt động với GitHub Pages và Cloudflare Workers Static Assets.
 
 ## Chạy trên máy
