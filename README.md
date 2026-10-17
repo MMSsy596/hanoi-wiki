@@ -37,7 +37,7 @@ Kho khởi tạo: **79 mục** gồm 18 hoạt động, 18 trò chơi, 30 bài h
 
 ### GitHub Pages
 
-Workflow `.github/workflows/deploy.yml` chạy test, kiểm tra dữ liệu, build và deploy khi push `main`. Trong repository, Settings → Pages → Build and deployment → Source chọn **GitHub Actions**. Website dự kiến ở `https://MMSsy596.github.io/hanoi-wiki/`; chỉ coi là đã xuất bản khi deployment thành công. Không cần secret riêng. Repository/private plan phải hỗ trợ Pages.
+Workflow `.github/workflows/deploy.yml` chạy test, kiểm tra dữ liệu và build khi push `main`. Chủ dự án chọn giữ repo private và deploy Cloudflare. Job GitHub Pages được tắt mặc định; chỉ bật khi thêm repository variable `ENABLE_GITHUB_PAGES=true` và gói tài khoản hỗ trợ Pages cho repo đó. Trong Settings → Pages → Build and deployment → Source chọn **GitHub Actions**. Website Pages dự kiến ở `https://MMSsy596.github.io/hanoi-wiki/`; chỉ coi là đã xuất bản khi deployment thành công. Không cần secret riêng cho Pages.
 
 ### Cloudflare Workers
 

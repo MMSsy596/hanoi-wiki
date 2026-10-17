@@ -1,4 +1,4 @@
-name: Check and deploy GitHub Pages
+name: Check build and optional GitHub Pages
 on:
   push:
     branches: [main]
@@ -26,7 +26,7 @@ jobs:
         with:
           path: dist
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ENABLE_GITHUB_PAGES == 'true'
     needs: check-build
     runs-on: ubuntu-latest
     permissions:
