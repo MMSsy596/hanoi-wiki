@@ -1,3 +1,4 @@
+import { CategoryDirectory } from "../components/CategoryDirectory";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -88,6 +89,11 @@ export function Home({
           <ArrowRight size={16} />
         </button>
       </form>
+      <SectionTitle
+        title="Ăn gì, uống gì, đi đâu?"
+        description="Chọn danh mục cụ thể, xem các địa điểm có nguồn tham khảo."
+      />
+      <CategoryDirectory />
       <section>
         <SectionTitle
           eyebrow="MỖI CUỘC HẸN, MỘT MÀU SẮC"

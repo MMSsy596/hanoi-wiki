@@ -1,3 +1,4 @@
+import { categories, matchesCategory } from "../data/taxonomy.ts";
 import type { Context, Entry, Plan, Stop } from "./types";
 export const normalize = (s: string) =>
   s
@@ -90,6 +91,8 @@ export function recommend(entries: Entry[], c: Context) {
     .filter(
       (e) =>
         e.status === "published" &&
+        e.availability !== "seasonal" &&
+        matchesCategory(e, c.categoryId ?? "all") &&
         c.people >= e.people[0] &&
         c.people <= e.people[1] &&
         e.minAge <= c.age &&
@@ -296,6 +299,15 @@ export function validateEntry(e: Entry) {
     !strings(e.tips)
   )
     out.push("Thiếu mã, tên, tóm tắt hoặc hướng dẫn");
+  if (
+    e.categoryIds !== undefined &&
+    (!strings(e.categoryIds) ||
+      new Set(e.categoryIds).size !== e.categoryIds.length ||
+      !e.categoryIds.every((id) => categories.some((c) => c.id === id)))
+  )
+    out.push("Danh mục không hợp lệ hoặc bị trùng");
+  if (e.availability !== undefined && e.availability !== "seasonal")
+    out.push("Lịch hoạt động không hợp lệ");
   if (!strings(e.tags) || !e.tags.length) out.push("Thiếu nhãn");
   if (
     !["activity", "game", "song", "venue"].includes(e.kind) ||

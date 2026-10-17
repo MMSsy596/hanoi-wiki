@@ -1,3 +1,4 @@
+import { CategorySelect } from "../components/CategorySelect";
 import { useMemo, useState } from "react";
 import {
   ArrowDown,
@@ -163,6 +164,10 @@ export function Planner({
               </select>
             </label>
           </div>
+          <CategorySelect
+            value={context.categoryId ?? "all"}
+            onChange={(categoryId) => patch({ categoryId })}
+          />
           <fieldset>
             <legend>Không gian</legend>
             <div className="segmented">
@@ -549,7 +554,11 @@ export function PlanPage({
                           placeholder="Chưa rõ"
                           value={s.cost?.[0] ?? ""}
                           onChange={(e) => {
-                            const v = inputInteger(e.target.value, 0, 100000000);
+                            const v = inputInteger(
+                              e.target.value,
+                              0,
+                              100000000,
+                            );
                             patchStop(s.id, {
                               cost:
                                 e.target.value === ""
@@ -568,7 +577,11 @@ export function PlanPage({
                           placeholder="Chưa rõ"
                           value={s.cost?.[1] ?? ""}
                           onChange={(e) => {
-                            const v = inputInteger(e.target.value, 0, 100000000);
+                            const v = inputInteger(
+                              e.target.value,
+                              0,
+                              100000000,
+                            );
                             patchStop(s.id, {
                               cost:
                                 e.target.value === ""

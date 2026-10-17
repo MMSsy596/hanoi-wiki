@@ -60,3 +60,13 @@ Repo đang private; GitHub API đã từ chối bật Pages do gói tài khoản
 GitHub Actions tiếp tục chạy test/data/build; Pages deploy chỉ bật khi `ENABLE_GITHUB_PAGES=true`. Bản Cloudflare hiện xuất bản bằng Wrangler, chưa tự nối GitHub CI với tài khoản Cloudflare. Muốn tự deploy mỗi push, cấu hình Cloudflare Git integration hoặc token CI riêng; không đưa OAuth credential cá nhân vào repo.
 
 Khôi phục code bằng `git revert <commit>` rồi build/deploy. Khôi phục kế hoạch bằng JSON nhập lại; backup không cần database. Không đưa output test chứa lịch trình cá nhân vào Git.
+
+
+## Mở rộng danh mục — 18/10/2026
+
+Bản 145 nội dung / 79 địa điểm / 21 danh mục. `npm test`: 32/32. Content gate kiểm tra trường danh mục, ID không trùng, nguồn/địa chỉ và tương thích dữ liệu cũ. Test coverage yêu cầu ít nhất ba địa điểm cho mỗi danh mục, kiểm tra đa danh mục, giữ bộ lọc ngân sách, từ chối ID danh mục sai và loại chợ hoa theo mùa khỏi gợi ý tự động.
+
+Browser trước xuất bản: `scripts/browser-categories.js` 26/26; `scripts/browser-smoke.js` 29/29. Kiểm tra link sâu, chọn danh mục lẩu/Nhật/phở/trà/chợ hoa/siêu thị, sáu quán cơm, giao bộ lọc Cầu Giấy + tìm không dấu, Planner theo danh mục, chống tràn ngang ở 320/390/1440px. Bộ smoke cũ tiếp tục kiểm tra lưu/nhập/xuất lịch, playlist, bản đồ tùy chọn và workbench. Ảnh xem lại nằm trong output/playwright (không commit dữ liệu test).
+
+
+Cloudflare bản mở rộng: version `29363aff-cb9e-4e58-ab94-7e466fb067ed`, JS `index-Bmmq4apF.js`, cache `chotkeo-90bedecc16fb`. Bằng chứng bản live được ghi khi kiểm tra lại sau deploy; các version ở phần trước là lịch sử.

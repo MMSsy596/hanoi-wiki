@@ -73,7 +73,8 @@ export default function App() {
       localStorage.setItem("ck:saved", JSON.stringify(saved));
       localStorage.setItem("ck:playlist", JSON.stringify(playlist));
       // Giữ bản hợp lệ gần nhất nếu một trường nhập đang ở trạng thái chưa hoàn chỉnh.
-      if (validPlan(plan)) localStorage.setItem("ck:plan", JSON.stringify(plan));
+      if (validPlan(plan))
+        localStorage.setItem("ck:plan", JSON.stringify(plan));
     } catch {
       setStorageWarning(true);
     }
@@ -138,6 +139,7 @@ export default function App() {
     setToast("Đã thêm vào kèo của mình!");
   }
   const props = { saved, onSave, onAdd };
+  const initialCategory = new URLSearchParams(query).get("category") ?? "all";
   let content: React.ReactNode;
   switch (page) {
     case "":
@@ -149,12 +151,20 @@ export default function App() {
         <Browse
           key={route}
           {...props}
+          initialCategory={initialCategory}
           initialQuery={new URLSearchParams(query).get("q") ?? ""}
         />
       );
       break;
     case "chu-de":
-      content = <Browse key={route} {...props} topic={id} />;
+      content = (
+        <Browse
+          key={route}
+          {...props}
+          topic={id}
+          initialCategory={initialCategory}
+        />
+      );
       break;
     case "bo-suu-tap":
       content = id ? (
@@ -173,7 +183,9 @@ export default function App() {
       content = <Browse key={page} {...props} kind="activity" />;
       break;
     case "dia-diem":
-      content = <Places onAdd={onAdd} />;
+      content = (
+        <Places key={route} onAdd={onAdd} initialCategory={initialCategory} />
+      );
       break;
     case "chi-tiet":
       content = <Detail key={id} id={id} {...props} />;

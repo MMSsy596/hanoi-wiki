@@ -1,10 +1,21 @@
+import { CategorySelect } from "../components/CategorySelect";
+import { categories, matchesCategory } from "../data/taxonomy";
 import { useMemo, useState } from "react";
 import { ArrowUpRight, LocateFixed, MapPin, Plus } from "lucide-react";
 import { areas, catalog } from "../data/catalog";
 import type { Entry } from "../domain/types";
 import { distanceKm, searchEntries } from "../domain/engine";
 import { Empty, href, MapLink, Notice } from "../components/ui";
-export function Places({ onAdd }: { onAdd: (e: Entry) => void }) {
+export function Places({
+  onAdd,
+  initialCategory = "all",
+}: {
+  onAdd: (e: Entry) => void;
+  initialCategory?: string;
+}) {
+  const [category, setCategory] = useState(
+    categories.some((c) => c.id === initialCategory) ? initialCategory : "all",
+  );
   const [area, setArea] = useState("all"),
     [query, setQuery] = useState(""),
     [origin, setOrigin] = useState<[number, number]>(),
@@ -17,13 +28,16 @@ export function Places({ onAdd }: { onAdd: (e: Entry) => void }) {
         catalog.filter((e) => e.kind === "venue"),
         query,
       )
-        .filter((e) => area === "all" || e.area === area)
+        .filter(
+          (e) =>
+            (area === "all" || e.area === area) && matchesCategory(e, category),
+        )
         .sort((a, b) =>
           origin && a.point && b.point
             ? distanceKm(origin, a.point) - distanceKm(origin, b.point)
             : a.title.localeCompare(b.title),
         ),
-    [query, area, origin],
+    [query, area, origin, category],
   );
   const current = entries.find((e) => e.id === selected) ?? entries[0];
   function locate() {
@@ -47,11 +61,12 @@ export function Places({ onAdd }: { onAdd: (e: Entry) => void }) {
         <div className="eyebrow">ĐI GẦN THÔI, VUI NHIỀU HƠN</div>
         <h1>Hẹn nhau ở Hà Nội.</h1>
         <p>
-          Các địa điểm có nguồn tham khảo để bắt đầu tìm hiểu. Kiểm tra giá
-          và giờ hoạt động trước khi đi.
+          Các địa điểm có nguồn tham khảo để bắt đầu tìm hiểu. Kiểm tra giá và
+          giờ hoạt động trước khi đi.
         </p>
       </div>
       <div className="places-toolbar">
+        <CategorySelect value={category} onChange={setCategory} />
         <label className="sr-only" htmlFor="place-search">
           Tìm địa điểm
         </label>
@@ -114,7 +129,11 @@ export function Places({ onAdd }: { onAdd: (e: Entry) => void }) {
                   <a href={href(`chi-tiet/${e.id}`)}>{e.title}</a>
                 </h3>
                 <p>{e.address}</p>
-                <small>Giá chưa xác nhận · Nguồn website</small>
+                <small>
+                  {e.availability === "seasonal"
+                    ? "Theo mùa / dịp Tết · Xem lịch trước khi đi"
+                    : "Giá chưa xác nhận · Nguồn website"}
+                </small>
                 <div className="place-row-actions">
                   <button
                     onClick={() => setSelected(e.id)}

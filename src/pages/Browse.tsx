@@ -1,3 +1,10 @@
+import { CategorySelect } from "../components/CategorySelect";
+import {
+  categories,
+  categoryGroups,
+  matchesCategory,
+  matchesTopic,
+} from "../data/taxonomy";
 import { useMemo, useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import {
@@ -15,6 +22,7 @@ export function Browse({
   topic,
   collection,
   initialQuery = "",
+  initialCategory = "all",
   saved,
   onSave,
   onAdd,
@@ -23,10 +31,22 @@ export function Browse({
   topic?: string;
   collection?: string;
   initialQuery?: string;
+  initialCategory?: string;
   saved: string[];
   onSave: (id: string) => void;
   onAdd: (e: Entry) => void;
 }) {
+  const [category, setCategory] = useState(
+    categories.some(
+      (c) =>
+        c.id === initialCategory &&
+        (!topic ||
+          !categoryGroups.some((g) => g.id === topic) ||
+          c.group === topic),
+    )
+      ? initialCategory
+      : "all",
+  );
   const [query, setQuery] = useState(initialQuery),
     [type, setType] = useState(kind ?? "all"),
     [people, setPeople] = useState(""),
@@ -42,6 +62,7 @@ export function Browse({
     c = collections.find((c) => c.id === collection);
   const reset = () => {
     setQuery("");
+    setCategory("all");
     setType(kind ?? "all");
     setPeople("");
     setSpace("all");
@@ -58,7 +79,8 @@ export function Browse({
       searchEntries(catalog, query).filter(
         (e) =>
           (type === "all" || e.kind === type) &&
-          (!topic || e.topic === topic) &&
+          (!topic || matchesTopic(e, topic)) &&
+          matchesCategory(e, category) &&
           (!c || c.ids.includes(e.id)) &&
           (!people || (+people >= e.people[0] && +people <= e.people[1])) &&
           (space === "all" || e.space === space || e.space === "either") &&
@@ -72,6 +94,7 @@ export function Browse({
       ),
     [
       query,
+      category,
       type,
       topic,
       c,
@@ -114,6 +137,15 @@ export function Browse({
             <SlidersHorizontal size={17} />
             Lọc cho đúng kèo<button onClick={reset}>Đặt lại</button>
           </h3>
+          {(!kind || kind === "venue") && (
+            <CategorySelect
+              value={category}
+              onChange={setCategory}
+              group={
+                categoryGroups.some((g) => g.id === topic) ? topic : undefined
+              }
+            />
+          )}
           {!kind && (
             <label>
               Loại nội dung

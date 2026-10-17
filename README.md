@@ -22,7 +22,7 @@ npm run preview
 
 ## Những luồng có sẵn
 
-- Trang chủ, 8 chủ đề, 8 tuyển tập theo bối cảnh, wiki hoạt động/trò chơi/karaoke/địa điểm.
+- Trang chủ, 11 chủ đề và 21 danh mục chi tiết, 8 tuyển tập theo bối cảnh, wiki hoạt động/trò chơi/karaoke/địa điểm.
 - Tìm kiếm tiếng Việt có/không dấu; bộ lọc kết hợp số người, không gian, mood, ngân sách, thời lượng, thế hệ/cách hát, đạo cụ và khu vực.
 - Chi tiết có hướng dẫn, cách thắng, lưu ý, nguồn và thời điểm đối chiếu; đồng hồ chơi game.
 - Gợi ý xác định theo ràng buộc cứng trước khi chấm điểm, kèm lý do; không tự nới ngân sách hay bịa kết quả.
@@ -33,7 +33,7 @@ npm run preview
 - Workbench `/admin` hoặc `/bien-tap`: kiểm tra JSON, phát hiện mã trùng, kiểm tra bằng chứng bắt buộc, xuất bản nháp để review qua Git.
 - PWA shell offline sau lần tải đầu trên HTTPS/localhost; không cache bản đồ bên thứ ba.
 
-Kho hiện tại: **94 mục** gồm 18 hoạt động, 18 trò chơi, 30 bài hát, 28 địa điểm; 8 tuyển tập. Các con số là dữ liệu trong repo, không phải người dùng hay chỉ số thành công. Đợt bổ sung có nguồn cơ sở/đơn vị vận hành, danh bạ nhà phát hành và bài gợi ý du lịch; từng nguồn ghi rõ phạm vi đối chiếu.
+Kho hiện tại: **145 mục** gồm 18 hoạt động, 18 trò chơi, 30 bài hát, 79 địa điểm; 8 tuyển tập. Các con số là dữ liệu trong repo, không phải người dùng hay chỉ số thành công. Đợt bổ sung có nguồn cơ sở/đơn vị vận hành, danh bạ nhà phát hành và bài gợi ý du lịch; từng nguồn ghi rõ phạm vi đối chiếu.
 
 ## Hosting miễn phí
 
@@ -54,7 +54,9 @@ npx wrangler deploy
 ## Cấu trúc
 
 ```text
-src/data/catalog.ts       Dữ liệu typed, taxonomy và collections
+src/data/catalog.ts       Dữ liệu typed và collections
+src/data/taxonomy.ts      Nhóm chủ đề và danh mục
+src/data/venueSeeds.ts    Địa điểm bổ sung theo nguồn
 src/domain/types.ts       Hợp đồng dữ liệu
 src/domain/engine.ts      Search, gợi ý, địa lý, lịch trình, chia sẻ, validation
 src/components/           Thành phần giao diện tái sử dụng và minh họa SVG
@@ -66,7 +68,7 @@ docs/                     Thiết kế, kế hoạch, phạm vi và vận hành
 
 ## Biên tập và độ tin cậy
 
-Chỉnh `src/data/catalog.ts`, chạy `npm run check:data` và test, tạo PR rồi review nguồn trước khi hợp nhất. Không đưa draft vào bundle public. Bản biên tập trên trình duyệt chỉ kiểm tra và xuất tệp, không tự ghi vào repository. Git history là lịch sử thay đổi; rollback bằng revert commit rồi chạy lại pipeline.
+Chỉnh `src/data/catalog.ts` hoặc `src/data/venueSeeds.ts`, chạy `npm run check:data` và test, tạo PR rồi review nguồn trước khi hợp nhất. Không đưa draft vào bundle public. Bản biên tập trên trình duyệt chỉ kiểm tra và xuất tệp, không tự ghi vào repository. Git history là lịch sử thay đổi; rollback bằng revert commit rồi chạy lại pipeline.
 
 Địa điểm đối chiếu tên/địa chỉ với các nguồn được ghi trong từng mục (nguồn cơ sở, đơn vị vận hành, danh bạ hoặc bài gợi ý du lịch), **chưa khảo sát thực địa**. Tọa độ là **xấp xỉ** và giá địa điểm là **chưa xác nhận**. Không dùng pin đó cho bộ lọc bán kính chính xác. Giá hoạt động là dự trù biên tập / người. Không hiển thị “đang mở cửa” hoặc ETA chưa có nguồn. Khu vực là nhãn quen gọi, không phải danh mục phường/quận hành chính hiện hành.
 

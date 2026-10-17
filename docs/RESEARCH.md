@@ -34,3 +34,18 @@ Kho tăng từ 13 lên 28 địa điểm, tổng 94 nội dung. Không nhập l�
 - **Vincom Center Bà Triệu · CGV:** https://vincom.com.vn/vincom-center-ba-trieu/gioi-thieu — 191 Bà Triệu; gợi ý xem phim và gặp nhóm, không khẳng định công nghệ hoặc suất chiếu cụ thể.
 
 Đã loại Vietclay do trang https://vietclay.com/workshop-gom-ban-xoay thông báo tạm đóng để hoàn thiện studio mới. Không thêm các cơ sở karaoke có nguồn định danh/địa chỉ chưa rõ. Không lấy mức giá từ snippet/review cũ làm báo giá hiện tại. Toàn bộ pin mới vẫn là xấp xỉ; nguồn tên/địa chỉ không đồng nghĩa nguồn tọa độ.
+
+
+## Mở rộng 21 danh mục — 18/10/2026
+
+Thêm 51 địa điểm, tổng 79 địa điểm / 145 nội dung. Dữ liệu bổ sung nằm trong `src/data/venueSeeds.ts`, nhóm theo nguồn để cập nhật hàng loạt; danh mục trong `src/data/taxonomy.ts`. Mỗi danh mục có ít nhất ba nơi. Một cơ sở có nhiều danh mục vẫn chỉ là một bản ghi.
+
+- Vincom: trang [Phạm Ngọc Thạch](https://vincom.com.vn/vincom-center-pham-ngoc-thach/gioi-thieu), [GoGi House](https://vincom.com.vn/store/gogi-house), [Manwah Times City](https://vincom.com.vn/store/manwah-taiwanese-hotpot-vincom-mega-mall-times-city), [Metropolis](https://vincom.com.vn/vincom-center-metropolis/gioi-thieu), [Trần Duy Hưng](https://vincom.com.vn/vincom-center-tran-duy-hung/gioi-thieu). Danh mục nhà hàng theo giới thiệu gian hàng, không coi giá/sự kiện cũ là giá hiện tại. Các quán ở Phạm Ngọc Thạch cùng ghi địa chỉ tòa nhà, chưa xác nhận tầng/quầy cụ thể.
+- [KOMBO — hệ thống nhà hàng](https://kombo.vn/he-thong-nha-hang-kombo): sáu cơ sở nội thành được chọn từ danh sách chính thức.
+- [Vietnam Airlines — món ăn Hà Nội](https://www.vietnamairlines.com/jp/vi/plan-book/travel/travel-guide/mon-an-ha-noi): bún, phở, chè và ăn vặt; nguồn du lịch thứ cấp, cần gọi/xem kênh của quán trước khi đi. Không đưa đánh giá hay giá cũ vào dữ liệu.
+- [Phúc Long — danh sách cửa hàng trong thể lệ chương trình](https://phuclong.com.vn/khuyen-mai/the-le-chuong-trinh-tich-tem-doi-qua---khai-truong-phuc-long-hoan-kiem-20260813025021): chỉ đối chiếu địa chỉ năm điểm hẹn, không tái sử dụng ưu đãi đã kết thúc.
+- [AEON MALL Hà Đông](https://aeonmall-hadong.com.vn/mall-information/), [LOTTE West Lake](https://lotteworld.vn/en/plan/), [LOTTE Mart Ba Đình](https://www.lottemart.vn/en-bdh/about-us), [WinMart trong hệ thống Vincom](https://vincom.com.vn/store/winmart-vincom-plaza-skylake): mall và siêu thị.
+- Heritage Guide 08/2023 của Vietnam Airlines: chợ hoa, chợ truyền thống. Đây là tài liệu lịch sử; trường nguồn ghi rõ cần đối chiếu lại tình trạng. Chợ hoa Hàng Lược chỉ dịp Tết, được gắn `seasonal`, hiện chỉ để tra cứu và không tự xuất hiện trong gợi ý kèo. Chợ Bưởi có phiên theo lịch âm, ghi lưu ý xem lịch.
+- [Vietnam Airlines — điểm check-in Hà Nội](https://www.vietnamairlines.com/ph/vi/useful-information/travel-guide/dia-diem-check-in-ha-noi): các đoạn dạo hồ và Công viên Thống Nhất; không hứa có hoa nở quanh năm hoặc coi lịch phố đi bộ là cố định.
+
+Tất cả pin mới là ước lượng theo khu vực/địa chỉ. Giá vẫn `null`. Danh mục “ngắm hoa & cây cảnh” gồm chợ hoa và công viên, không đồng nghĩa mọi điểm là vườn hoa thu vé. Siêu thị và nhà hàng bên trong mall có mã riêng vì là nơi sử dụng dịch vụ khác nhau.

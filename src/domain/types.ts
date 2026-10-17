@@ -12,6 +12,8 @@ export interface Entry {
   title: string;
   summary: string;
   topic: string;
+  categoryIds?: string[];
+  availability?: "seasonal";
   tags: string[];
   emoji: string;
   color: string;
@@ -35,6 +37,7 @@ export interface Entry {
   updated: string;
 }
 export interface Context {
+  categoryId?: string;
   people: number;
   budget: number;
   minutes: number;

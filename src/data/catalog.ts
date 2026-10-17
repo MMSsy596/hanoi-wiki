@@ -1,4 +1,6 @@
 import type { Entry, Kind, Source } from "../domain/types";
+import { categories, categoryGroups, legacyCategories } from "./taxonomy.ts";
+import { venueSeeds } from "./venueSeeds.ts";
 export const areas = [
   "Hoàn Kiếm",
   "Ba Đình",
@@ -10,6 +12,7 @@ export const areas = [
   "Hà Đông",
 ];
 export const topics = [
+  ...categoryGroups.map((g) => ({ ...g })),
   {
     id: "chill",
     name: "Chill & cà phê",
@@ -1086,9 +1089,48 @@ type VenueRow = [
     duration?: number;
     people?: [number, number];
     tips?: string[];
+    categoryIds?: string[];
+    availability?: "seasonal";
   }?,
 ];
 const venueRows: VenueRow[] = [
+  ...venueSeeds.map((seed): VenueRow => {
+    const primary = categories.find((c) => c.id === seed.categoryIds[0])!;
+    const seasonal = seed.id === "cho-hoa-hang-luoc";
+    return [
+      seed.id,
+      seed.title,
+      `${primary.name}: ${seed.note ?? primary.description}`,
+      seed.area,
+      seed.address,
+      seed.point,
+      seed.space,
+      primary.group,
+      primary.emoji,
+      seed.source,
+      {
+        categoryIds: seed.categoryIds,
+        tags: [
+          ...seed.categoryIds.map(
+            (id) => categories.find((c) => c.id === id)!.name,
+          ),
+          primary.group === "food"
+            ? "ăn uống"
+            : primary.group === "drinks"
+              ? "chill"
+              : "đi chơi",
+          ...(seasonal ? ["theo mùa"] : []),
+        ],
+        duration: seed.categoryIds.some((c) => ["lau", "nuong"].includes(c))
+          ? 120
+          : primary.group === "food"
+            ? 60
+            : 90,
+        tips: seed.note ? [seed.note] : [],
+        availability: seasonal ? "seasonal" : undefined,
+      },
+    ];
+  }),
   [
     "pottery-hai-doan",
     "Pottery Hai Doan · Núi Trúc",
@@ -1600,6 +1642,8 @@ const venues = venueRows.map((r) => ({
     ],
   ),
   area: r[3],
+  categoryIds: r[10]?.categoryIds ?? legacyCategories(r[0], r[7]),
+  availability: r[10]?.availability,
   address: r[4],
   point: r[5],
   geoQuality: "approximate" as const,
