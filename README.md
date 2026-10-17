@@ -1,0 +1,79 @@
+# Chốt Kèo Wiki — Hà Nội, mình đi đâu?
+
+Web wiki và công cụ lên lịch tụ họp, **không database, không tài khoản, không API trả phí**. React 19 + TypeScript + Vite. Dữ liệu biên tập được version trong Git; ý tưởng đã lưu, playlist và lịch trình nằm trong trình duyệt. Hash routing hoạt động với GitHub Pages và Cloudflare Workers Static Assets.
+
+## Chạy trên máy
+
+Yêu cầu Node.js 24 và npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+```sh
+npm test
+npm run check:data
+npm run build
+npm run preview
+```
+
+## Những luồng có sẵn
+
+- Trang chủ, 8 chủ đề, 8 tuyển tập theo bối cảnh, wiki hoạt động/trò chơi/karaoke/địa điểm.
+- Tìm kiếm tiếng Việt có/không dấu; bộ lọc kết hợp số người, không gian, mood, ngân sách, thời lượng, thế hệ/cách hát, đạo cụ và khu vực.
+- Chi tiết có hướng dẫn, cách thắng, lưu ý, nguồn và thời điểm đối chiếu; đồng hồ chơi game.
+- Gợi ý xác định theo ràng buộc cứng trước khi chấm điểm, kèm lý do; không tự nới ngân sách hay bịa kết quả.
+- Lập lịch nhiều điểm, thêm/xóa/đổi thứ tự/đổi giờ/ghi chú; cảnh báo trùng giờ; chi phí chưa biết tách khỏi tổng; chia tiền nhanh.
+- Link lịch trình chỉ đọc chứa snapshot trong URL; lưu bản riêng; nhập/xuất JSON; xuất lịch ICS theo giờ Hà Nội (UTC+7).
+- Lưu ý tưởng, playlist sắp thứ tự và xuất danh sách nhạc.
+- Danh sách/sơ đồ địa điểm, GPS chỉ khi người dùng bấm; xếp gần trước theo pin xấp xỉ; bản đồ OSM mở tùy chọn, chỉ đường ngoài qua địa chỉ.
+- Workbench `/admin` hoặc `/bien-tap`: kiểm tra JSON, phát hiện mã trùng, kiểm tra bằng chứng bắt buộc, xuất bản nháp để review qua Git.
+- PWA shell offline sau lần tải đầu trên HTTPS/localhost; không cache bản đồ bên thứ ba.
+
+Kho khởi tạo: **79 mục** gồm 18 hoạt động, 18 trò chơi, 30 bài hát, 13 địa điểm; 8 tuyển tập. Các con số là dữ liệu trong repo, không phải người dùng hay chỉ số thành công.
+
+## Hosting miễn phí
+
+### GitHub Pages
+
+Workflow `.github/workflows/deploy.yml` chạy test, kiểm tra dữ liệu, build và deploy khi push `main`. Trong repository, Settings → Pages → Build and deployment → Source chọn **GitHub Actions**. Website dự kiến ở `https://MMSsy596.github.io/hanoi-wiki/`; chỉ coi là đã xuất bản khi deployment thành công. Không cần secret riêng. Repository/private plan phải hỗ trợ Pages.
+
+### Cloudflare Workers
+
+```sh
+npm run build
+npx wrangler login
+npx wrangler deploy
+```
+
+`wrangler.jsonc` phục vụ toàn bộ `dist`, không có D1/KV/R2. Có thể cấu hình Git integration với build `npm run build` và deploy `npx wrangler deploy`. Dùng subdomain nhà cung cấp để không phát sinh phí domain. Các gói miễn phí vẫn có giới hạn của nhà cung cấp; dự án không yêu cầu dịch vụ trả phí để chạy luồng chính.
+
+## Cấu trúc
+
+```text
+src/data/catalog.ts       Dữ liệu typed, taxonomy và collections
+src/domain/types.ts       Hợp đồng dữ liệu
+src/domain/engine.ts      Search, gợi ý, địa lý, lịch trình, chia sẻ, validation
+src/components/           Thành phần giao diện tái sử dụng và minh họa SVG
+src/pages/                Màn hình theo chức năng
+tests/                    Domain, dữ liệu, coverage các ngữ cảnh
+scripts/                  Content gate và tạo cache offline theo bản build
+docs/                     Thiết kế, kế hoạch, phạm vi và vận hành
+```
+
+## Biên tập và độ tin cậy
+
+Chỉnh `src/data/catalog.ts`, chạy `npm run check:data` và test, tạo PR rồi review nguồn trước khi hợp nhất. Không đưa draft vào bundle public. Bản biên tập trên trình duyệt chỉ kiểm tra và xuất tệp, không tự ghi vào repository. Git history là lịch sử thay đổi; rollback bằng revert commit rồi chạy lại pipeline.
+
+Địa điểm khởi tạo đối chiếu tên/địa chỉ với website chính thức, **chưa khảo sát thực địa**. Tọa độ là **xấp xỉ** và giá địa điểm là **chưa xác nhận**. Không dùng pin đó cho bộ lọc bán kính chính xác. Giá hoạt động là dự trù biên tập / người. Không hiển thị “đang mở cửa” hoặc ETA chưa có nguồn. Khu vực là nhãn quen gọi, không phải danh mục phường/quận hành chính hiện hành.
+
+Playlist chỉ lưu metadata và link tìm nghe trên YouTube; không chứa âm thanh hay toàn bộ lời. Thế hệ/mood là biên tập, không phải phân loại pháp lý hay bằng chứng âm vực.
+
+## Giới hạn có chủ đích của bản không server
+
+Link snapshot không có revoke/expiry, edit token, auth hay cộng tác realtime. Ai giữ link xem được; tránh thông tin nhạy cảm. Người nhận chỉ sửa bản sao của mình. Dữ liệu local không tự đồng bộ, xóa dữ liệu trình duyệt sẽ mất; dùng JSON để sao lưu. GPS không được lưu hoặc đưa vào link. Google Fonts tải phông khi online; khi offline dùng phông hệ thống. Không có analytics gửi ra ngoài.
+
+Phần backend/PostGIS, RBAC/CMS server, metric toàn hệ thống, booking và dữ liệu thời gian thực trong PRD gốc được thay bằng phương án static hoặc ghi trong [phạm vi bàn giao](docs/SCOPE.md). Không giả lập đã hoàn thành pilot nhiều tuần, khảo sát quán hoặc kiểm duyệt bên thứ ba.
+
+Xem [thiết kế](docs/DESIGN.md), [nguồn nghiên cứu](docs/RESEARCH.md), [kiểm tra và vận hành](docs/QA.md).

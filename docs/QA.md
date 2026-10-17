@@ -1,0 +1,46 @@
+# Kiểm chứng và vận hành
+
+## Kết quả ngày 18/10/2026
+
+- `npm test`: 23 test pass / 2 file. Kiểm tra tìm kiếm không dấu/địa chỉ, giao ràng buộc, tuổi, chi phí chưa rõ, pin xấp xỉ, khoảng cách, tổng chi phí, overlap, link Unicode, dữ liệu không hợp lệ, trường GPS lạ, ngày không tồn tại, mã điểm dừng trùng, content gate và coverage theo ngữ cảnh.
+- `npm run build`: TypeScript + validation 79 mục / 8 bộ sưu tập pass; build production và tạo gói offline thành công.
+- `npm audit`: 0 vulnerabilities ở thời điểm kiểm tra. Không phải bảo đảm tuyệt đối an toàn tương lai.
+- Browser smoke: 29 kiểm tra pass, gồm query “karaoke 9x song ca”, playlist tồn tại sau điều hướng, số người từ gợi ý sang kèo, link read-only, không ghi đè kèo khi mở link, copy-to-edit, JSON roundtrip, tải ICS, map opt-in, timer, kiểm tra bản nháp, không tràn ngang ở 320/390px trên 7 màn hình.
+- Bản production phục vụ dưới `/hanoi-wiki/`: đăng ký service worker, tắt mạng, reload trang chủ và duyệt 18 trò chơi thành công. Đã sửa cache miss do `Vary: Origin` khi tải lại module offline; chỉ ignoreVary cho danh sách tài sản public cùng origin đã khai báo.
+- Review độc lập: hai vấn đề về ngày hẹn/số thập phân gây mất kèo khi reload và thiếu tìm theo địa chỉ đã được sửa, reviewer chạy lại 23 test pass.
+
+Ảnh và tệp smoke nằm trong `output/playwright/` (gitignored). Các lỗi request trong console dev lúc HMR thay bundle không được coi là lỗi production; bài kiểm tra production offline được chạy riêng.
+
+## Chạy lại browser smoke
+
+Chạy dev server cổng 4173 và mở browser session bằng Playwright CLI, sau đó:
+
+```sh
+npx --yes --package @playwright/cli playwright-cli open http://127.0.0.1:4173/
+npx --yes --package @playwright/cli playwright-cli run-code --filename=scripts/browser-smoke.js
+```
+
+Script thao tác localStorage của trình duyệt kiểm thử và tạo kèo test. Không chạy nó trong profile đang dùng để lưu kèo cá nhân. Script không đăng bài hay gọi API ghi dữ liệu quán.
+
+## Nghiệm thu trên màn hình
+
+1. Từ trang chủ tìm “karaoke 9x song ca”; thấy ba bài phù hợp. Lưu một bài, thêm playlist rồi tải lại trang.
+2. Chọn Chốt kèo, 6 người, trong nhà; nhận gợi ý và thêm vào lịch trình. Kiểm tra lịch trình dùng đúng 6 người.
+3. Thêm hai điểm, sửa giờ cho trùng; thấy cảnh báo và nút chia sẻ/lịch bị khóa. Sửa về giờ hợp lệ rồi đổi thứ tự.
+4. Thêm địa điểm chưa có giá; tổng hiện số khoản chưa rõ, không cộng giả thành 0đ. Nhập giá dự trù để tổng thay đổi.
+5. Sao chép link, mở tab khác: chỉ đọc. Bấm lưu bản riêng để sửa; bản người gửi không bị thay đổi.
+6. Xuất JSON, chỉnh tên kèo rồi nhập lại JSON; kiểm tra tên, số người, thời gian, chi phí. Tệp sai phải bị từ chối.
+7. Mở địa điểm, lọc khu vực, bấm Gần mình. Từ chối GPS vẫn dùng được khu vực; không tự tải map trước khi bấm.
+8. Mở trò chơi, dùng bộ đếm; mở karaoke, đổi thứ tự playlist và xuất danh sách.
+9. Mở Góc biên tập: lấy mẫu, kiểm tra hợp lệ; thử mã trùng hoặc thiếu nguồn địa điểm và xác nhận không được xuất bản nháp hợp lệ.
+10. Sau lần tải đầu bản production, ngắt mạng và reload. Nội dung nội bộ vẫn duyệt được; nguồn/map/nghe nhạc cần mạng.
+
+## Giới hạn bằng chứng
+
+Chưa có khảo sát trực tiếp, tọa độ/giá quán chưa xác minh, chưa có kiểm thử beta nhiều tuần, dữ liệu hành vi người dùng thật hay đánh giá WCAG đầy đủ. Smoke có kiểm tra layout, nhãn và luồng cơ bản nhưng không thay thế kiểm thử trợ năng chuyên sâu. Chưa thử cài PWA trên iOS/Android thật; manifest SVG và offline shell không đồng nghĩa đã đạt mọi tiêu chí cài đặt của từng trình duyệt.
+
+## Xuất bản và khôi phục
+
+Repo đang private; GitHub API đã từ chối bật Pages do gói tài khoản không hỗ trợ repo này. Chủ dự án đã chọn giữ private và dùng Cloudflare miễn phí. Quy trình `wrangler login` cần hoàn tất trong trình duyệt rồi chạy `npm run build` và `npx wrangler deploy`. Không đổi repo public. Lưu URL/version thực do Cloudflare trả về trước khi thông báo đã online.
+
+Khôi phục code bằng `git revert <commit>` rồi build/deploy. Khôi phục kế hoạch bằng JSON nhập lại; backup không cần database. Không đưa output test chứa lịch trình cá nhân vào Git.

@@ -1,0 +1,396 @@
+import { useEffect, useState } from "react";
+import {
+  ArrowUpRight,
+  Bookmark,
+  CalendarDays,
+  ChevronDown,
+  Compass,
+  Menu,
+  Music2,
+  Search,
+  Sparkles,
+  X,
+} from "lucide-react";
+import type { Entry, Plan } from "./domain/types";
+import { makeStop, validPlan } from "./domain/engine";
+import { catalog } from "./data/catalog";
+import { href, Empty } from "./components/ui";
+import { Home } from "./pages/Home";
+import { Browse, CollectionIndex } from "./pages/Browse";
+import { Detail } from "./pages/Detail";
+import { Planner, PlanPage, SharedPlan } from "./pages/Planner";
+import { Places } from "./pages/Places";
+import { Saved, Playlist } from "./pages/Library";
+import { Editorial, Policy } from "./pages/Editorial";
+function localDate() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+const emptyPlan: Plan = {
+  version: 1,
+  title: "Một chiếc hẹn ở Hà Nội",
+  date: localDate(),
+  people: 4,
+  stops: [],
+};
+function load<T>(
+  key: string,
+  fallback: T,
+  validate: (v: unknown) => v is T,
+): T {
+  try {
+    const raw = JSON.parse(localStorage.getItem(key) ?? "null");
+    return validate(raw) ? raw : fallback;
+  } catch {
+    return fallback;
+  }
+}
+const stringArray = (v: unknown): v is string[] =>
+  Array.isArray(v) &&
+  v.length <= 1000 &&
+  v.every((s) => typeof s === "string" && s.length < 100);
+export default function App() {
+  const [route, setRoute] = useState(location.hash.slice(2) || ""),
+    [menu, setMenu] = useState(false),
+    [toast, setToast] = useState(""),
+    [storageWarning, setStorageWarning] = useState(false),
+    [saved, setSaved] = useState(() => load("ck:saved", [], stringArray)),
+    [playlist, setPlaylist] = useState(() =>
+      load("ck:playlist", [], stringArray),
+    ),
+    [plan, setPlan] = useState(() => load("ck:plan", emptyPlan, validPlan));
+  useEffect(() => {
+    const handler = () => {
+      setRoute(location.hash.slice(2) || "");
+      setMenu(false);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+    window.addEventListener("hashchange", handler);
+    return () => window.removeEventListener("hashchange", handler);
+  }, []);
+  useEffect(() => {
+    try {
+      localStorage.setItem("ck:saved", JSON.stringify(saved));
+      localStorage.setItem("ck:playlist", JSON.stringify(playlist));
+      // Giữ bản hợp lệ gần nhất nếu một trường nhập đang ở trạng thái chưa hoàn chỉnh.
+      if (validPlan(plan)) localStorage.setItem("ck:plan", JSON.stringify(plan));
+    } catch {
+      setStorageWarning(true);
+    }
+  }, [saved, playlist, plan]);
+  useEffect(() => {
+    if (!toast) return;
+    const id = setTimeout(() => setToast(""), 4000);
+    return () => clearTimeout(id);
+  }, [toast]);
+  const [path, query = ""] = route.split("?"),
+    [page = "", id = ""] = path.split("/");
+  useEffect(() => {
+    const title =
+      page === "chi-tiet"
+        ? catalog.find((e) => e.id === id)?.title
+        : (
+            {
+              kham: "Khám phá",
+              "kham-pha": "Khám phá",
+              "bai-hat": "Bài hát karaoke",
+              "tro-choi": "Trò chơi nhóm",
+              "hoat-dong": "Hoạt động",
+              "dia-diem": "Địa điểm Hà Nội",
+              "chot-keo": "Tìm kèo hợp hội",
+              keo: "Kèo của mình",
+              playlist: "Playlist",
+              "da-luu": "Đã lưu",
+              "bien-tap": "Góc biên tập",
+            } as Record<string, string>
+          )[page];
+    document.title = title
+      ? `${title} · Chốt Kèo`
+      : "Chốt Kèo — Hà Nội, mình đi đâu?";
+  }, [page, id]);
+  function onSave(id: string) {
+    setSaved((v) => (v.includes(id) ? v.filter((x) => x !== id) : [...v, id]));
+    setToast(
+      saved.includes(id) ? "Đã bỏ lưu ý tưởng." : "Đã cất vào túi ý tưởng!",
+    );
+  }
+  function onAdd(e: Entry, people = plan.people) {
+    if (e.kind === "song") {
+      if (playlist.includes(e.id)) {
+        setToast("Bài này đã có trong playlist.");
+        return;
+      }
+      setPlaylist((v) => [...v, e.id]);
+      setToast("Đã thêm bài vào playlist!");
+      return;
+    }
+    if (plan.stops.length >= 30) {
+      setToast("Mỗi kèo tối đa 30 điểm dừng.");
+      return;
+    }
+    const last = plan.stops.at(-1);
+    const start = last ? last.start + last.duration + 15 : 600;
+    if (start + e.duration > 1440) {
+      setToast("Kèo đã kín ngày. Hãy chỉnh thời gian trước khi thêm.");
+      return;
+    }
+    setPlan({ ...plan, people, stops: [...plan.stops, makeStop(e, start)] });
+    setToast("Đã thêm vào kèo của mình!");
+  }
+  const props = { saved, onSave, onAdd };
+  let content: React.ReactNode;
+  switch (page) {
+    case "":
+      content = <Home {...props} />;
+      break;
+    case "kham-pha":
+    case "tim-kiem":
+      content = (
+        <Browse
+          key={route}
+          {...props}
+          initialQuery={new URLSearchParams(query).get("q") ?? ""}
+        />
+      );
+      break;
+    case "chu-de":
+      content = <Browse key={route} {...props} topic={id} />;
+      break;
+    case "bo-suu-tap":
+      content = id ? (
+        <Browse key={route} {...props} collection={id} />
+      ) : (
+        <CollectionIndex />
+      );
+      break;
+    case "bai-hat":
+      content = <Browse key={page} {...props} kind="song" />;
+      break;
+    case "tro-choi":
+      content = <Browse key={page} {...props} kind="game" />;
+      break;
+    case "hoat-dong":
+      content = <Browse key={page} {...props} kind="activity" />;
+      break;
+    case "dia-diem":
+      content = <Places onAdd={onAdd} />;
+      break;
+    case "chi-tiet":
+      content = <Detail key={id} id={id} {...props} />;
+      break;
+    case "chot-keo":
+      content = <Planner onAdd={onAdd} onToast={setToast} />;
+      break;
+    case "keo":
+      content = <PlanPage plan={plan} setPlan={setPlan} onToast={setToast} />;
+      break;
+    case "chia-se":
+      content = <SharedPlan token={id} setPlan={setPlan} onToast={setToast} />;
+      break;
+    case "da-luu":
+      content = <Saved ids={saved} onSave={onSave} onAdd={onAdd} />;
+      break;
+    case "playlist":
+      content = <Playlist ids={playlist} setIds={setPlaylist} />;
+      break;
+    case "bien-tap":
+    case "admin":
+      content = <Editorial />;
+      break;
+    case "quyen-rieng-tu":
+      content = <Policy privacy />;
+      break;
+    case "nguon-va-dinh-chinh":
+      content = <Policy />;
+      break;
+    default:
+      content = (
+        <Empty
+          title="Lạc một chút cũng không sao"
+          text="Trang này chưa có. Bấm Khám phá để tìm một ý tưởng mới nhé."
+        />
+      );
+  }
+  return (
+    <>
+      <a
+        href="#main"
+        className="skip-link"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("main")?.focus();
+        }}
+      >
+        Đến nội dung chính
+      </a>
+      <header className="site-header">
+        <div className="header-inner">
+          <a href={href("")} className="brand" aria-label="Chốt Kèo trang chủ">
+            <span className="brand-mark">✳</span>
+            <div>
+              chốt kèo<span>GẶP NHAU LÀ VUI</span>
+            </div>
+            <b className="beta">wiki</b>
+          </a>
+          <nav
+            className={menu ? "main-nav open" : "main-nav"}
+            aria-label="Điều hướng chính"
+          >
+            <a
+              className={
+                ["", "kham-pha", "chu-de", "tim-kiem"].includes(page)
+                  ? "active"
+                  : ""
+              }
+              href={href("kham-pha")}
+            >
+              Khám phá
+            </a>
+            <a
+              className={page === "dia-diem" ? "active" : ""}
+              href={href("dia-diem")}
+            >
+              Địa điểm
+            </a>
+            <a
+              className={page === "tro-choi" ? "active" : ""}
+              href={href("tro-choi")}
+            >
+              Trò chơi
+            </a>
+            <a
+              className={page === "bai-hat" ? "active" : ""}
+              href={href("bai-hat")}
+            >
+              Karaoke
+            </a>
+          </nav>
+          <div className="header-actions">
+            <a className="header-location" href={href("dia-diem")}>
+              Hà Nội
+              <ChevronDown size={14} />
+            </a>
+            <a
+              className="icon-btn"
+              href={href("tim-kiem")}
+              aria-label="Tìm kiếm"
+            >
+              <Search size={19} />
+            </a>
+            <a
+              className="icon-btn saved-header"
+              href={href("da-luu")}
+              aria-label={`Đã lưu ${saved.length} ý tưởng`}
+            >
+              <Bookmark size={19} />
+              {saved.length > 0 && <span>{saved.length}</span>}
+            </a>
+            <a className="btn primary header-cta" href={href("chot-keo")}>
+              <Sparkles size={16} />
+              Chốt kèo
+            </a>
+            <button
+              className="mobile-menu icon-btn"
+              onClick={() => setMenu(!menu)}
+              aria-label="Mở menu"
+              aria-expanded={menu}
+            >
+              {menu ? <X /> : <Menu />}
+            </button>
+          </div>
+        </div>
+      </header>
+      <div className="utility-nav">
+        <span>
+          HÀ NỘI EDITION <span className="small-star">✳</span> NHỮNG CUỘC HẸN
+          ĐÁNG NHỚ
+        </span>
+        <div>
+          <a href={href("playlist")}>
+            <Music2 size={13} />
+            Playlist{playlist.length > 0 ? ` (${playlist.length})` : ""}
+          </a>
+          <a href={href("keo")}>
+            <CalendarDays size={13} />
+            Kèo của mình{plan.stops.length ? ` (${plan.stops.length})` : ""}
+          </a>
+        </div>
+      </div>
+      {storageWarning && (
+        <div role="alert" className="warning">
+          Trình duyệt không cho lưu dữ liệu. Các thay đổi chỉ giữ trong phiên;
+          hãy xuất JSON kèo để sao lưu.
+        </div>
+      )}
+      <main
+        id="main"
+        tabIndex={-1}
+        className={page === "" ? "container home" : "container"}
+      >
+        {content}
+      </main>
+      <footer>
+        <div className="footer-inner">
+          <div>
+            <a href={href("")} className="brand">
+              <span className="brand-mark">✳</span>
+              <div>
+                chốt kèo<span>GẶP NHAU LÀ VUI</span>
+              </div>
+            </a>
+            <p>
+              Một wiki nhỏ cho những lần tụ họp thật vui.
+              <br />
+              Bắt đầu từ Hà Nội, từ những điều gần gũi.
+            </p>
+          </div>
+          <div>
+            <h3>Đi đâu cùng nhau?</h3>
+            <a href={href("hoat-dong")}>Hoạt động</a>
+            <a href={href("bo-suu-tap")}>Bộ sưu tập</a>
+            <a href={href("bai-hat")}>Bài hát karaoke</a>
+          </div>
+          <div>
+            <h3>Góc của chúng mình</h3>
+            <a href={href("nguon-va-dinh-chinh")}>Nguồn & đính chính</a>
+            <a href={href("quyen-rieng-tu")}>Quyền riêng tư</a>
+            <a href={href("bien-tap")}>
+              Góc biên tập
+              <ArrowUpRight size={13} />
+            </a>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>
+            © {new Date().getFullYear()} Chốt Kèo Wiki · Làm để gặp nhau nhiều
+            hơn.
+          </span>
+          <span>Miễn phí. Không cần đăng nhập. ♡</span>
+        </div>
+      </footer>
+      <nav className="mobile-bottom" aria-label="Truy cập nhanh">
+        <a href={href("kham-pha")}>
+          <Compass size={20} />
+          Khám phá
+        </a>
+        <a href={href("chot-keo")}>
+          <Sparkles size={20} />
+          Chốt kèo
+        </a>
+        <a href={href("keo")}>
+          <CalendarDays size={20} />
+          Kèo ({plan.stops.length})
+        </a>
+        <a href={href("da-luu")}>
+          <Bookmark size={20} />
+          Đã lưu
+        </a>
+      </nav>
+      {toast && (
+        <div className="toast" role="status">
+          ✳ {toast}
+        </div>
+      )}
+    </>
+  );
+}
