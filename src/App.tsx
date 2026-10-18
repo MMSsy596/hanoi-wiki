@@ -1,3 +1,4 @@
+import {parseRoute,pathForEntry} from './domain/routes';
 import { Poll } from "./pages/Poll";
 import { useEffect, useState } from "react";
 import { nextStopStart } from "./domain/planSafety";
@@ -24,16 +25,7 @@ import { Planner, PlanPage, SharedPlan } from "./pages/Planner";
 import { Places } from "./pages/Places";
 import { Saved, Playlist } from "./pages/Library";
 import { Editorial, Policy } from "./pages/Editorial";
-function routeFromLocation() {
-  if (location.hash.startsWith("#/")) return location.hash.slice(2);
-  const [section, id] = location.pathname
-    .slice(import.meta.env.BASE_URL.length)
-    .split("/")
-    .filter(Boolean);
-  if (id && ["dia-diem", "bai-hat", "tro-choi", "hoat-dong"].includes(section))
-    return `chi-tiet/${id}`;
-  return "";
-}
+const routeFromLocation=()=>parseRoute(location.pathname,location.hash,import.meta.env.BASE_URL);
 function localDate() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -117,6 +109,25 @@ export default function App() {
               "bien-tap": "Góc biên tập",
             } as Record<string, string>
           )[page];
+    const entry=page==='chi-tiet'?catalog.find(e=>e.id===id):undefined;
+    if(entry) {
+      const canonical=new URL(pathForEntry(entry,import.meta.env.BASE_URL),location.origin).href;
+      if(location.pathname===import.meta.env.BASE_URL && location.hash.startsWith('#/chi-tiet/')) history.replaceState(null,'',canonical);
+      for(const [selector,attr,value] of [
+        ['link[rel="canonical"]','href',canonical],
+        ['meta[property="og:url"]','content',canonical],
+        ['meta[property="og:title"]','content',entry.title],
+        ['meta[property="og:description"]','content',entry.summary.slice(0,220)],
+        ['meta[name="description"]','content',entry.summary.slice(0,220)]]) {
+        let element=document.querySelector(selector);
+        if(!element) { element=document.createElement(selector.startsWith('link')?'link':'meta');
+          if(selector.startsWith('link')) element.setAttribute('rel','canonical');
+          else element.setAttribute(selector.includes('property')?'property':'name',selector.split('"')[1]);
+          document.head.append(element);
+        }
+        element.setAttribute(attr,value);
+      }
+    }
     document.title = title
       ? `${title} · Chốt Kèo`
       : "Chốt Kèo — Hà Nội, mình đi đâu?";

@@ -1,3 +1,4 @@
+import {pathForEntry,canonicalForEntry} from '../src/domain/routes.ts';
 import { verificationQueue } from '../src/domain/verificationQueue.ts';
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
@@ -15,8 +16,7 @@ const esc = (s: string) =>
         c
       ]!,
   );
-const route = (e: (typeof catalog)[number]) =>
-  `/${({ venue: "dia-diem", song: "bai-hat", game: "tro-choi", activity: "hoat-dong" } as const)[e.kind]}/${e.id}/`;
+const route = (e: (typeof catalog)[number]) => pathForEntry(e);
 const shell = await readFile("dist/index.html", "utf8");
 const paths: string[] = [];
 for (const e of catalog) {
@@ -24,7 +24,7 @@ for (const e of catalog) {
   paths.push(path);
   await mkdir("dist" + path, { recursive: true });
   const desc = e.summary.slice(0, 220);
-  const canonical = origin + path;
+  const canonical = canonicalForEntry(e,origin,base);
   const staticArticle = `<article><h1>${esc(e.title)}</h1><p>${esc(e.summary)}</p>${e.address ? `<p>Địa chỉ: ${esc(e.address)}. Giá/sức chứa chưa xác nhận.</p>` : ""}<h2>Cách tham gia</h2><ol>${e.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><h2>Nguồn tham khảo</h2><ul>${e.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noreferrer">${esc(s.label)}</a> — ${esc(s.scope)}. Đối chiếu ${esc(s.checked)}.</li>`).join("")}</ul><a href="${base}#/chi-tiet/${esc(e.id)}">Mở công cụ lên kèo</a></article>`;
   const html = shell
     .replace('<div id="root"></div>', `<div id="root">${staticArticle}</div>`)
@@ -42,11 +42,11 @@ for (const e of catalog) {
 }
 await writeFile(
   "dist/sitemap.xml",
-  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["/", ...paths].map((path) => `<url><loc>${esc(origin + path)}</loc></url>`).join("")}</urlset>`,
+  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["/", ...paths].map((path) => `<url><loc>${esc(new URL(base.replace(/\/$/,'')+path,new URL(origin).origin).href)}</loc></url>`).join("")}</urlset>`,
 );
 await writeFile(
   "dist/robots.txt",
-  `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`,
+  `User-agent: *\nAllow: /\nSitemap: ${new URL(base+"sitemap.xml",new URL(origin).origin).href}\n`,
 );
 const geoCandidates = JSON.parse(
   await readFile("src/data/geoReviewCandidates.json", "utf8"),
