@@ -91,3 +91,11 @@ Chốt kèo có danh sách cần xác nhận riêng, cảnh báo ngân sách/s�
 Chi tiết trạng thái từng hạng mục, giới hạn evidence/geo và cách phát hành có gate: [bàn giao review](docs/REVIEW_BACKLOG_DELIVERY.md). Cần cài trình duyệt kiểm thử bằng `npx playwright install chromium` trong CI/Linux; Windows dùng Chrome đã cài. Thư viện Playwright chỉ là dev dependency cho test browser, không tăng dịch vụ hoặc chi phí runtime.
 
 GitHub Pages opt-in có build riêng với `VITE_BASE_PATH=/hanoi-wiki/` và `PUBLIC_SITE_URL=https://mmssy596.github.io/hanoi-wiki`. Bản Cloudflare dùng base `/`. Cloudflare tự động chỉ bật khi có dedicated secrets; CI mặc định kiểm tra browser nhưng không tự lấy credential của máy cá nhân.
+# Đợt nâng cấp sau b82d016
+
+Geo strict-radius cần hồ sơ duyệt riêng còn hạn; nguồn web tự khai geo không đủ. Hiện không nâng pin thật nào khi thiếu bằng chứng. Public detail dùng URL canonical, link hash cũ vẫn mở được. Release manifest sinh cuối cùng, hash mọi file public; `npm run verify:release -- <url>` kiểm toàn bộ bản triển khai.
+
+Chốt kèo có các phương án ghép hoạt động/địa điểm, đổi từng điểm cùng vai trò, tách khoản đã biết/chưa biết và thêm nguyên khối. `npm run review:content` sinh báo cáo nguồn cần kiểm lại; `-- --probe` bật kiểm tra URL tùy chọn. Workflow hàng tuần chỉ lập báo cáo, không tự sửa/publish nội dung.
+
+Chi tiết: [bàn giao](docs/NEXT_PHASE_DELIVERY.md), [quy trình geo](docs/GEO_VERIFICATION_PROTOCOL.md), [phương án lịch trình](docs/SCENARIO_PROPOSALS.md), [đối chiếu nội dung](docs/CONTENT_REVIEW_RUNBOOK.md).
+

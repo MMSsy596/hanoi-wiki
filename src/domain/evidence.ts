@@ -122,12 +122,16 @@ export function geoClaimErrors(g: GeoVerification, venueId: string, today = loca
   }
   return errors;
 }
+function currentGeoReview(g:GeoVerification,today:string) {
+ const now=new Date(today+'T00:00:00Z').getTime();
+ return new Date(g.reviewedAt!+'T00:00:00Z').getTime()+g.reviewAfterDays*86400000>=now && g.evidence.some(s=>s.supports==='exact_point' && new Date(s.checkedAt+'T00:00:00Z').getTime()+g.reviewAfterDays*86400000>=now);
+}
 export function trustedGeo(e: Entry, today = localToday()) {
   const g=e.geoVerification;
   return (
     !!g && !geoClaimErrors(g,e.id,today).length && g.status === 'verified' &&
     ['entrance','specific_poi','address_point'].includes(g.pointType) &&
-    new Date(g.reviewedAt!+'T00:00:00Z').getTime()+g.reviewAfterDays*86400000 >= new Date(today+'T00:00:00Z').getTime() &&
+    currentGeoReview(g,today) &&
     e.geoQuality === "verified" &&
     e.pointQuality === "address" &&
     Number.isFinite(e.precisionMeters) &&
@@ -138,9 +142,9 @@ export function trustedGeo(e: Entry, today = localToday()) {
   );
 }
 
-export function geoLabel(e: Entry) {
-  if (trustedGeo(e)) return e.geoVerification?.pointType==='entrance' ? 'Lối vào đã xác minh' : 'Điểm địa chỉ đã xác minh';
-  if (e.geoVerification?.pointType==='building' && e.geoVerification.status==='verified' && !geoClaimErrors(e.geoVerification,e.id).length) return 'Điểm tòa nhà · chưa xác minh lối vào';
+export function geoLabel(e: Entry,today=localToday()) {
+  if (trustedGeo(e,today)) return e.geoVerification?.pointType==='entrance' ? 'Lối vào đã xác minh' : 'Điểm địa chỉ đã xác minh';
+  if (e.geoVerification?.pointType==='building' && e.geoVerification.status==='verified' && !geoClaimErrors(e.geoVerification,e.id,today).length && currentGeoReview(e.geoVerification,today)) return 'Điểm tòa nhà · chưa xác minh lối vào';
   return 'Pin xấp xỉ · chưa đủ hồ sơ còn hạn';
 }
 

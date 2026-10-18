@@ -43,13 +43,14 @@ export function Places({
   const clusters = Array.from(
     entries
       .reduce((map, e) => {
-        const key = e.point!.join(",");
+        const key = (e.buildingPoint??e.point)!.join(",");
         map.set(key, [...(map.get(key) ?? []), e]);
         return map;
       }, new Map<string, Entry[]>())
       .values(),
   );
   const current = entries.find((e) => e.id === selected) ?? entries[0];
+  const currentPoint=current?.buildingPoint??current?.point;
   function locate() {
     if (!navigator.geolocation) {
       setGps("Chưa hỗ trợ vị trí; chọn khu vực thủ công.");
@@ -239,8 +240,9 @@ export function Places({
                         cluster.length
                     ].id,
                   );
-                const x = ((e.point![1] - 105.75) / 0.15) * 480 + 20,
-                  y = ((21.09 - e.point![0]) / 0.13) * 430 + 25;
+                const point=e.buildingPoint??e.point!;
+                const x = ((point[1] - 105.75) / 0.15) * 480 + 20,
+                  y = ((21.09 - point[0]) / 0.13) * 430 + 25;
                 return (
                   <g
                     key={e.id}
@@ -296,7 +298,7 @@ export function Places({
                 <>
                   <iframe
                     title={`Bản đồ OSM gần ${current.title}`}
-                    src={`https://www.openstreetmap.org/export/embed.html?bbox=${current.point![1] - 0.015}%2C${current.point![0] - 0.01}%2C${current.point![1] + 0.015}%2C${current.point![0] + 0.01}&layer=mapnik&marker=${current.point![0]}%2C${current.point![1]}`}
+                    src={`https://www.openstreetmap.org/export/embed.html?bbox=${currentPoint![1] - 0.015}%2C${currentPoint![0] - 0.01}%2C${currentPoint![1] + 0.015}%2C${currentPoint![0] + 0.01}&layer=mapnik&marker=${currentPoint![0]}%2C${currentPoint![1]}`}
                     loading="lazy"
                     referrerPolicy="no-referrer"
                   />
