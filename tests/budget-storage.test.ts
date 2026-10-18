@@ -5,6 +5,16 @@ import {packBudget,unpackBudget} from '../src/domain/budgetShare';
 import {validPlan,totals} from '../src/domain/engine';
 import type {Plan} from '../src/domain/types';
 const p:Plan={version:1,title:'Kèo test',date:'2026-10-20',people:6,stops:[{id:'s',entryId:'v',title:'Stop',start:600,duration:120,cost:[70000,70000],note:''}]};
+it('P1-03 a zero quantity override cannot clear unknown costs or pass strict append',async()=>{
+ const plan={...p,stops:p.stops.map(s=>({...s,cost:null}))};
+ const draft={...emptyBudget(plan),stops:[{stopId:'s',entryId:'v',selections:[{id:'zero',quantity:0,manual:{label:'Dự trù',unit:'per_item' as const,minVnd:50000,maxVnd:50000}}]}]};
+ expect(validBudgetDraft(draft,plan)).toBe(true);
+ const summary=budgetSummary(plan,draft,[]);expect(summary.max).toBe(0);expect(summary.unknown.length).toBeGreaterThan(0);
+ expect(appendedBudgetGate(plan,draft,plan,draft,[],true).allowed).toBe(false);
+ expect(appendedBudgetGate(plan,draft,plan,draft,[],false).allowed).toBe(true);
+ const shared=await unpackBudget(await packBudget({schema:'chot-keo-budget-v1',plan,budget:draft}));
+ expect(budgetSummary(shared!.plan,shared!.budget,[]).unknown.length).toBeGreaterThan(0);
+});
 it('P1-01 exact intent replaces an empty draft and survives detailed transfers',async()=>{
  const old={...p,people:4,stops:[]};const next={...p,people:3,constraints:{budgetPerPerson:333333}};
  for(const initial of [undefined,{...emptyBudget(old),budgetValue:123}]) {
