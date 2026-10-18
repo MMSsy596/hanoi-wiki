@@ -15,3 +15,4 @@ Ruling: Làm trong checkout hiện tại trên từng feature branch kế tiếp
 
 Baseline: npm test 47/47; main và origin/main b82d016.
 `nPR-02: complete. Regression metadata RED→GREEN; 49 unit tests, content gate, TypeScript/build, 11 browser tests (including legacy smoke) PASS. 0 real pins promoted. Registry/schema cannot replace human evidence review.
+`nPR-03: complete. Shared base-aware routes, canonical public anchors, legacy replaceState + head sync. 51 unit, build and 13 browser tests PASS; all 227 article URLs checked for static canonical. Public navigation reload is intentional; local storage remains compatible.

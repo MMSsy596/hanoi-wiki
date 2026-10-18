@@ -1,3 +1,4 @@
+import {appHref,pathForEntry} from '../domain/routes';
 import {
   ArrowUpRight,
   Bookmark,
@@ -8,9 +9,13 @@ import {
   Users,
 } from "lucide-react";
 import type { Entry } from "../domain/types";
-import { kindLabels } from "../data/catalog";
+import { catalog, kindLabels } from "../data/catalog";
 import { money } from "../domain/engine";
-export const href = (path: string) => `#/${path}`;
+export const href = (path: string) => {
+ const id=path.startsWith('chi-tiet/')?path.slice('chi-tiet/'.length):undefined;
+ const entry=id?catalog.find(e=>e.id===id):undefined;
+ return entry?pathForEntry(entry,import.meta.env.BASE_URL):appHref(path,import.meta.env.BASE_URL);
+};
 export function EntryCard({
   entry: e,
   saved,

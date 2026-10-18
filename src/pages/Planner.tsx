@@ -523,7 +523,7 @@ export function PlanPage({
       onToast("Kèo quá dài để chia sẻ bằng link. Hãy xuất JSON.");
       return;
     }
-    const url = `${location.origin}${location.pathname}#/chia-se/${encoded}`;
+    const url = `${location.origin}${import.meta.env.BASE_URL}#/chia-se/${encoded}`;
     setShare(url);
     try {
       await navigator.clipboard.writeText(url);
