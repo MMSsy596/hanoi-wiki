@@ -97,5 +97,5 @@ export function estimateStopCost(selections:PriceSelection[],quotes:PriceQuote[]
  result.completeness=result.unknownItems.length?(result.breakdown.length?'partial':'unknown'):result.breakdown.length?'complete_reference_only':'unknown';
  return result;
 }
-export function groupBudget(value:number,mode:'group'|'per_person',people:number){if(!integer(value)||!integer(people,100)||people<1)throw Error('Ngân sách không hợp lệ');return value*(mode==='group'?1:people);}
+export function groupBudget(value:number,mode:'group'|'per_person',people:number){if(!['group','per_person'].includes(mode)||!integer(value,mode==='group'?100000000000:1000000000)||!integer(people,100)||people<1)throw Error('Ngân sách không hợp lệ');return value*(mode==='group'?1:people);}
 export function splitEvenly(total:number,people:number){if(!integer(total,Number.MAX_SAFE_INTEGER)||!integer(people,100)||people<1)throw Error('Tổng chia không hợp lệ');return Array.from({length:people},(_,i)=>Math.floor(total/people)+(i<total%people?1:0));}
