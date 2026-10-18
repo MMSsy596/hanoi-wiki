@@ -28,6 +28,10 @@ Các bộ kiểm tra cũ dùng selector chung cho mọi tệp nhập/cảnh báo
 
 Chi tiết kết quả chạy cuối được ghi trong PR hardening. Unit tests gồm fixtures tách khỏi production. Browser automation không thay khảo sát giá hoặc kiểm tra trên thiết bị thật.
 
+Local ngày 18/10/2026: 107/107 unit tests; 20/20 browser root; 27/27 lượt Chromium/Firefox/WebKit; 6/6 Pages subpath. Build, check:data, check:geo và content-review đạt. Full manifest được kiểm qua HTTP: 239 artifact hiện tại, không hardcode số lượng trong gate; 227 bài public. Không dùng kết quả local làm bằng chứng deploy hoặc UAT. CI từng PR có trạng thái riêng trên GitHub.
+
+PR đã mở dưới dạng draft để human review theo thứ tự: [13](https://github.com/MMSsy596/hanoi-wiki/pull/13), [14](https://github.com/MMSsy596/hanoi-wiki/pull/14), [15](https://github.com/MMSsy596/hanoi-wiki/pull/15), [16](https://github.com/MMSsy596/hanoi-wiki/pull/16), [17](https://github.com/MMSsy596/hanoi-wiki/pull/17), [18](https://github.com/MMSsy596/hanoi-wiki/pull/18), [19](https://github.com/MMSsy596/hanoi-wiki/pull/19). Mỗi PR lấy nhánh trước làm base, không merge độc lập bỏ qua dependency.
+
 HOLD_EXTERNAL: source/branch/đơn vị/cohort/hiệu lực/điều kiện từng dòng CSV cần reviewer; venue draft còn thiếu geo/capacity/hours và review phân loại. Không tự phát hành giá, promo, pin hoặc sức chứa.
 
 NOT_RUN: iPhone Safari thật, Android Chrome thật, chia sẻ qua Zalo/Messenger, UAT người dùng và pilot nhiều tuần. Staging preflight/rollback rehearsal/production release cho SHA mới chưa chạy vì chưa merge và chưa có ủy quyền phát hành riêng. Live hiện giữ baseline 90099e0. CF auto-deploy và governance giữ trạng thái trước đợt này, không tạo secrets hoặc đổi settings.

@@ -465,7 +465,7 @@ export function PlanPage({
   const detailed=budgetSummary(plan,budgetDraft,priceQuotes);
   const total = {min:detailed.min,max:detailed.max,unknown:detailed.unknown.length},
     errors = planErrors(plan),
-    warnings = planWarnings(plan, catalog).filter(w=>!budgetDraft.stops.length||(!w.startsWith('Dự trù đã biết')&&!w.includes('điểm chưa rõ chi phí')));
+    warnings = planWarnings(plan, catalog).filter(w=>(!budgetDraft.stops.length&&detailed.budget===(plan.constraints?.budgetPerPerson??0)*plan.people)||(!w.startsWith('Dự trù đã biết')&&!w.includes('điểm chưa rõ chi phí')));
   const patchStop = (id: string, p: Partial<Stop>) =>
     setPlan({
       ...plan,
@@ -577,27 +577,7 @@ export function PlanPage({
           </div>
           {!shared && (
             <div className="panel form-grid">
-              <label>
-                Ngân sách cả buổi / người (đ)
-                <input
-                  type="number"
-                  min="0"
-                  max="100000000"
-                  value={plan.constraints?.budgetPerPerson ?? ""}
-                  onChange={(e) =>
-                    setPlan({
-                      ...plan,
-                      constraints: {
-                        ...plan.constraints,
-                        budgetPerPerson:
-                          e.target.value === ""
-                            ? undefined
-                            : inputInteger(e.target.value, 0, 100000000),
-                      },
-                    })
-                  }
-                />
-              </label>
+              <p>Quỹ nhóm {money(detailed.budget)} · chỉnh tại bảng dự trù chi tiết.</p>
               <label>
                 Khoảng đệm tự nhập (phút, không phải ETA)
                 <input
@@ -1034,3 +1014,4 @@ export function SharedPlan({
     />
   );
 }
+
