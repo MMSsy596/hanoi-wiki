@@ -1,10 +1,25 @@
 import {test,expect} from '@playwright/test';
+import type {Page} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 const base=process.env.E2E_BASE_PATH??'/';
 const p={version:1,title:'Kèo dự trù test',date:'2026-10-20',people:2,stops:[{id:'test-stop',entryId:'van-mieu',title:'Văn Miếu',start:600,duration:90,cost:null,note:''}]};
+async function seedStorage(page:Page,plan?:typeof p,draft?:unknown) {
+ // Nạp fixture trước khi React khởi động, chỉ một lần để reload/import/clone không bị ghi lại dữ liệu gốc.
+ await page.addInitScript(({plan,draft})=>{
+  if(sessionStorage.getItem('ck:test-seeded'))return;
+  if(plan)localStorage.setItem('ck:plan',JSON.stringify(plan));
+  if(draft)localStorage.setItem('ck:budget:v1',JSON.stringify(draft));
+  sessionStorage.setItem('ck:test-seeded','1');
+ },{plan,draft});
+}
+async function openSeededPlan(page:Page) {
+ await seedStorage(page,p);await page.goto(base+'#/keo');
+ await expect(page.getByRole('textbox',{name:'Tên kèo',exact:true})).toHaveValue(p.title);
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('ck:budget:v1')??'null')?.fingerprint)).toBe(JSON.stringify(p.stops.map(s=>[s.id,s.entryId])));
+}
 for(const source of ['outline','single','old-empty-draft'])test(`P1-01 ${source} carries exact 1000001 group budget across transfers`,async({page})=>{
  if(source==='old-empty-draft'){
-  await page.goto(base);await page.evaluate(()=>localStorage.setItem('ck:budget:v1',JSON.stringify({version:1,fingerprint:'[]',budgetMode:'group',budgetValue:123,calendar:'unknown',stops:[],extras:[]})));
+  await seedStorage(page,undefined,{version:1,fingerprint:'[]',budgetMode:'group',budgetValue:123,calendar:'unknown',stops:[],extras:[]});
  }
  await page.goto(base+'#/chot-keo');
  await page.getByRole('spinbutton',{name:'Hội mình có mấy người?'}).fill('3');
@@ -43,8 +58,7 @@ for(const source of ['outline','single','old-empty-draft'])test(`P1-01 ${source}
 });
 test('P1-01 existing fund is preserved visibly; P1-02 append preview equals reloaded total including extras',async({page})=>{
  const plan={...p,people:3};const draft={version:1,fingerprint:JSON.stringify([['test-stop','van-mieu']]),budgetMode:'group',budgetValue:300000,calendar:'ordinary',stops:[{stopId:'test-stop',entryId:'van-mieu',selections:[{id:'fee',quantity:1,manual:{label:'Phí đoàn',unit:'per_group_service',minVnd:250000,maxVnd:250000}}]}],extras:[{id:'parking',quantity:1,manual:{label:'Gửi xe',unit:'per_group_service',minVnd:50000,maxVnd:50000}}]};
- await page.goto(base);await page.evaluate(({plan,draft})=>{localStorage.setItem('ck:plan',JSON.stringify(plan));localStorage.setItem('ck:budget:v1',JSON.stringify(draft));},{plan,draft});
- await page.goto(base+'#/chot-keo');await page.reload();
+ await seedStorage(page,plan,draft);await page.goto(base+'#/chot-keo');
  await page.getByRole('spinbutton',{name:'Hội mình có mấy người?'}).fill('3');
  await page.getByRole('combobox',{name:'Phạm vi ngân sách'}).selectOption('group');
  await page.getByRole('spinbutton',{name:'Ngân sách cả nhóm (đ)'}).fill('1000001');
@@ -69,8 +83,7 @@ test('P1-02 rechecks the current sidecar atomically when it changes after genera
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('ck:plan')!).stops.length)).toBe(0);
 });
 test('unit costs recompute without multiplying group fees; b1 remains readonly and clones breakdown',async({page})=>{
- await page.goto(base);await page.evaluate(plan=>localStorage.setItem('ck:plan',JSON.stringify(plan)),p);
- await page.goto(base+'#/keo');await page.reload();const budget=page.locator('.group-budget');
+ await openSeededPlan(page);const budget=page.locator('.group-budget');
  await budget.locator('details summary').first().click();
  await budget.getByRole('button',{name:'Thêm dự trù thủ công',exact:true}).click();
  const detail=budget.locator('details').first();
@@ -100,7 +113,7 @@ test('unit costs recompute without multiplying group fees; b1 remains readonly a
  const clone=await page.evaluate(()=>JSON.parse(localStorage.getItem('ck:plan')!));expect(clone.stops[0].id).not.toBe('test-stop');
 });
 test('invalid detailed import preserves plan and sidecar',async({page})=>{
- await page.goto(base);await page.evaluate(plan=>localStorage.setItem('ck:plan',JSON.stringify(plan)),p);await page.goto(base+'#/keo');await page.reload();
+ await openSeededPlan(page);
  const before=await page.evaluate(()=>[localStorage.getItem('ck:plan'),localStorage.getItem('ck:budget:v1')]);
  await page.getByLabel('Nhập JSON dự trù chi tiết').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{"gps":[21,105]}')});
  await expect(page.getByText('Tệp dự trù không hợp lệ. Bản hiện tại được giữ lại.')).toBeVisible();
