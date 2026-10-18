@@ -81,11 +81,15 @@ export function distanceKm(a: [number, number], b: [number, number]) {
 }
 export function recommend(entries: Entry[], c: Context) {
   if (
-    ![c.people, c.budget, c.minutes, c.age].every(Number.isFinite) ||
+    ![c.people, c.budget, c.minutes, c.age].every(Number.isSafeInteger) ||
     c.people < 1 ||
+    c.people > 100 ||
     c.budget < 0 ||
+    c.budget > 100000000 ||
     c.minutes < 1 ||
-    c.age < 0
+    c.minutes > 1440 ||
+    c.age < 0 ||
+    c.age > 100
   )
     return [];
   return entries

@@ -26,6 +26,9 @@ const ctx: Context = {
   age: 20,
   strictBudget: true,
 };
+it('rejects fractional groups before creating an outline or recommendations',()=>{
+ expect(recommend(catalog,{...ctx,people:6.5,strictBudget:false})).toEqual([]);
+});
 it("keeps song and venue facts separate through legacy display adapters", () => {
   const song = toWikiEntry(catalog.find((e) => e.kind === "song")!);
   expect(song.kind).toBe("song");
