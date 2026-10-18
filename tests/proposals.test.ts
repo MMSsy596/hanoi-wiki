@@ -43,3 +43,7 @@ it('rechecks swaps and never uses approximate pins for a radius',()=>{
  expect(swapProposalLeg(p,0,{...p.legs[0],budgetKnownPerPerson:[400000,500000]},c,15)).toBeNull();
  expect(scenarioProposals(entries,{...c,kind:'venue',origin:[21.03,105.8],radius:5},'first-date',true,15)).toEqual([]);
 });
+it('rejects a swap that repeats a building even with distinct venue IDs',()=>{
+ const p={scenarioId:'rain',legs:[{activityId:'a',venueId:'v1',buildingId:'mall',title:'a',durationMinutes:20,budgetKnownPerPerson:[0,0] as [number,number],locationConfidence:'approximate' as const,rationale:[]},{activityId:'b',venueId:'v2',buildingId:'other',title:'b',durationMinutes:20,budgetKnownPerPerson:[0,0] as [number,number],locationConfidence:'approximate' as const,rationale:[]}],knownTotalPerPerson:[0,0] as [number,number],unknownCostLegs:0,totalMinutes:55,travelTimeStatus:'unknown' as const,warnings:[]};
+ expect(swapProposalLeg(p,1,{...p.legs[1],buildingId:'mall'},c,15)).toBeNull();
+});

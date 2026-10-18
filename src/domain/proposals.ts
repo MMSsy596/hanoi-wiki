@@ -1,9 +1,9 @@
 import type {Context,Entry} from './types';
-import {recommend} from './engine.ts';
+import {recommend,distanceKm} from './engine.ts';
 import {trustedGeo} from './evidence.ts';
 import {scenarios,entryRelations} from './scenarios.ts';
 export interface ProposalLeg {
- activityId?:string; venueId?:string; title:string; durationMinutes:number;
+ activityId?:string; venueId?:string; buildingId?:string; title:string; durationMinutes:number;
  budgetKnownPerPerson:[number,number]|null; budgetUnknownReason?:string;
  locationConfidence:'unknown'|'approximate'|'verified'; rationale:string[];
 }
@@ -27,6 +27,8 @@ function compose(legs:ProposalLeg[],scenarioId:string,buffer:number):ScenarioPro
 export function swapProposalLeg(p:ScenarioProposal,index:number,leg:ProposalLeg,c:Context,buffer:number):ScenarioProposal|null {
  if(!p.legs[index]) return null;
  const next=compose(p.legs.map((l,i)=>i===index?leg:l),p.scenarioId,buffer);
+ const buildings=next.legs.filter(l=>l.venueId).map(l=>l.buildingId??l.venueId);
+ if(new Set(buildings).size!==buildings.length) return null;
  if(next.totalMinutes>c.minutes || next.knownTotalPerPerson[1]>c.budget || new Set(next.legs.map(l=>l.activityId)).size!==next.legs.length || new Set(next.legs.filter(l=>l.venueId).map(l=>l.venueId)).size!==next.legs.filter(l=>l.venueId).length) return null;
  return next;
 }
@@ -46,14 +48,22 @@ export function scenarioProposals(entries:Entry[],c:Context,scenarioId:string,ex
   for(const v of venues) {
    // Chỉ lấy giá venue khi hoạt động không có khoản riêng; chưa biết bao gồm gì thì cả leg vẫn unknown.
    const cost=a.cost?.[1]===0?v.cost:null;
-   candidates.push({activityId:a.id,venueId:v.id,title:a.title+' — '+v.title,durationMinutes:a.duration,budgetKnownPerPerson:cost,budgetUnknownReason:cost?undefined:'Cần xác nhận giá và phạm vi dịch vụ; không cộng hai lần dự trù hoạt động/quán.',locationConfidence:trustedGeo(v)?'verified':'approximate',rationale:[`Quan hệ biên tập theo chủ đề; liên hệ xác nhận ${v.title}`,v.verifiedCapacity==null?`Chưa xác nhận sức chứa cho ${c.people} người`:`Giới hạn công bố ${v.verifiedCapacity} người`,v.area===c.area?'Cùng khu vực đã chọn; chưa xác minh tuyến đường':'Vị trí cần đối chiếu trước khi đi']});
+   candidates.push({activityId:a.id,venueId:v.id,buildingId:v.parentVenueId??v.id,title:a.title+' — '+v.title,durationMinutes:a.duration,budgetKnownPerPerson:cost,budgetUnknownReason:cost?undefined:'Cần xác nhận giá và phạm vi dịch vụ; không cộng hai lần dự trù hoạt động/quán.',locationConfidence:trustedGeo(v)?'verified':'approximate',rationale:[`Quan hệ biên tập theo chủ đề; liên hệ xác nhận ${v.title}`,v.verifiedCapacity==null?`Chưa xác nhận sức chứa cho ${c.people} người`:`Giới hạn công bố ${v.verifiedCapacity} người`,v.area===c.area?'Cùng khu vực đã chọn; chưa xác minh tuyến đường':'Vị trí cần đối chiếu trước khi đi']});
   }
  }
  const allowed=candidates.filter(l=>explore || l.budgetKnownPerPerson!==null).sort((a,b)=>Number(!!b.venueId)-Number(!!a.venueId)||legKey(a).localeCompare(legKey(b)));
  const results:ScenarioProposal[]=[];const seen=new Set<string>();
  for(let offset=0;offset<allowed.length && results.length<3;offset++) {
   const legs:ProposalLeg[]=[];const usedActivities=new Set<string>();const usedBuildings=new Set<string>();
-  for(const l of [...allowed.slice(offset),...allowed.slice(0,offset)]) {
+  const rotated=[...allowed.slice(offset),...allowed.slice(0,offset)];
+  const anchor=entries.find(e=>e.id===rotated[0]?.venueId);
+  const nearby=(l:ProposalLeg)=>{
+   const v=entries.find(e=>e.id===l.venueId);
+   if(!anchor || !v) return 0;
+   return (v.area===anchor.area?100:0)+(trustedGeo(anchor)&&trustedGeo(v)?Math.max(0,10-distanceKm(anchor.point!,v.point!)):0);
+  };
+  const order=[rotated[0],...rotated.slice(1).sort((a,b)=>nearby(b)-nearby(a))];
+  for(const l of order) {
    if(legs.length>=3) break;
    const venue=entries.find(e=>e.id===l.venueId);const building=venue?.parentVenueId??l.venueId;
    if(usedActivities.has(l.activityId!) || (building && usedBuildings.has(building))) continue;
