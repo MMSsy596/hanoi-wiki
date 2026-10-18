@@ -5,6 +5,18 @@ const q:PriceQuote={quoteId:'ticket',venueId:'v',serviceId:'admission',displayNa
 const c:PricingContext={venueId:'v',people:4,ticketCounts:{standard:4,student:0,child:0,senior:0,unspecified:0},date:'2026-10-20',start:600,duration:90,calendar:'ordinary',today:'2026-10-18'};
 const s:PriceSelection={id:'s',quoteId:'ticket',quantity:4};
 const cost=(quote:PriceQuote=q,sel:PriceSelection=s,ctx:PricingContext=c)=>estimateStopCost([sel],[quote],ctx);
+it('P1-03 no active selection remains unknown rather than free',()=>{
+ for(const selections of [[],[{id:'zero',quantity:0,manual:{label:'Nhóm nhập',unit:'per_item' as const,minVnd:100000,maxVnd:100000}}]]){
+  const result=estimateStopCost(selections,[],c);
+  expect(result.knownMaxVnd).toBe(0);expect(result.completeness).toBe('unknown');expect(result.unknownItems.length).toBeGreaterThan(0);
+ }
+});
+it('P1-03 inactive selections preserve partial scope while approved zero prices remain known',()=>{
+ const zero={id:'skipped',quantity:0,manual:{label:'Chưa chọn',unit:'per_item' as const,minVnd:50000,maxVnd:50000}};
+ const result=estimateStopCost([s,zero],[q],c);
+ expect(result.knownMaxVnd).toBe(280000);expect(result.completeness).toBe('partial');expect(result.unknownItems.length).toBeGreaterThan(0);
+ const free=cost({...q,minVnd:0,maxVnd:0},{...s,quantity:4});expect(free.completeness).toBe('complete_reference_only');expect(free.unknownItems).toEqual([]);
+});
 it('P2-04 approval rejects unknown source, branch, unit and missing hourly block',()=>{
  for(const patch of [{provenance:'unknown' as const},{applicableBranchId:undefined},{unit:'unknown' as const},{unit:'per_room_hour' as const,billingBlockMinutes:undefined}])expect(quoteErrors({...q,...patch},c.today)).not.toEqual([]);
  expect(quoteErrors(q,c.today)).toEqual([]);
