@@ -99,3 +99,8 @@ Chưa nghiệm thu dữ liệu thực địa/20 pin verified hoặc deploy CI b�
 ## Next phase sau b82d016 — 18/10/2026
 
 Npm ci PASS, 0 vulnerabilities reported; 60 unit tests PASS; content gate/build PASS. Root browser 15/15 PASS, including 239-file release attestation and 227 canonical HTML paths, legacy 29-check smoke, GPS denied/offline/mobile and scenario atomic append. Subpath /hanoi-wiki/: 4/4 browser/HTTP tests PASS with matching static metadata. Reviewed building adapter regression RED→GREEN. Weekly offline content report produces identical fingerprints on repeat, network errors tested with mocks; no auto evidence updates. Manual real-device/messenger checks and real geo field verification remain external. Release evidence is generated only after exact commit/artifact verification; local output files contain final runtime results.
+
+
+## Pilot hardening — 18/10/2026
+
+Baseline d72410e. Npm ci sạch, 64 unit tests; root 18 browser cases (bao gồm legacy smoke 29 assertions), Pages subpath 4 cases, pilot smoke trên Chromium/Firefox/WebKit. Bổ sung denial storage/clipboard, focus/Tab/Enter/Esc, bốn widths, first-offline, cached-offline và cập nhật service worker thay cache. UX regression RED→GREEN: Esc menu, link đính chính private, radius khi 0 trusted pins; reviewer malformed fields không crash. Không có UAT physical hoặc kết quả người dùng thật. Xem PILOT_READY_DELIVERY và PILOT_RELEASE_RECORD cho external holds và bằng chứng runtime.

@@ -10,6 +10,8 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  pilot-quality:
+    uses: ./.github/workflows/pilot-matrix.yml
   check-build:
     runs-on: ubuntu-latest
     steps:
@@ -21,6 +23,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run check:data
+      - run: npm run check:geo
+      - run: npm run review:content
       - run: npm run build
         env:
           RELEASE_SHA: ${{ github.sha }}
@@ -38,7 +42,7 @@ jobs:
           retention-days: 7
   pages-build:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ENABLE_GITHUB_PAGES == 'true'
-    needs: check-build
+    needs: [check-build, pilot-quality]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -95,7 +99,7 @@ jobs:
 
   cloudflare:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ENABLE_CLOUDFLARE == 'true'
-    needs: check-build
+    needs: [check-build, pilot-quality]
     runs-on: ubuntu-latest
     outputs:
       deployment: ${{ steps.production-deploy.outcome }}
@@ -105,6 +109,9 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       RELEASE_SHA: ${{ github.sha }}
+      EXPECTED_SHA: ${{ github.sha }}
+      STAGING_URL: https://chot-keo-wiki-staging.motoyugi15.workers.dev/
+      PRODUCTION_URL: https://chot-keo-wiki.motoyugi15.workers.dev/
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -116,12 +123,14 @@ jobs:
       - name: Require dedicated deployment credentials
         shell: bash
         run: test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
+      - run: npm run preflight -- staging
       - run: npx --yes wrangler@4.151.1 deploy --name chot-keo-wiki-staging
       - run: node scripts/verify-release.mjs https://chot-keo-wiki-staging.motoyugi15.workers.dev/
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
         env:
           E2E_BASE_URL: https://chot-keo-wiki-staging.motoyugi15.workers.dev
+      - run: npm run preflight -- production
       - id: production-deploy
         run: npx --yes wrangler@4.151.1 deploy
       - id: production-attestation
@@ -132,17 +141,19 @@ jobs:
           path: output/release-verified.json
   release-status:
     if: always()
-    needs: [check-build, cloudflare]
+    needs: [check-build, pilot-quality, cloudflare]
     runs-on: ubuntu-latest
     steps:
       - name: Report code and deployment separately
         env:
           CODE_RESULT: ${{ needs.check-build.result }}
+          PILOT_RESULT: ${{ needs.pilot-quality.result }}
           CF_RESULT: ${{ needs.cloudflare.result }}
           DEPLOYMENT: ${{ needs.cloudflare.outputs.deployment }}
           ATTESTATION: ${{ needs.cloudflare.outputs.attestation }}
         run: |
           echo "code_ci: $CODE_RESULT" >> "$GITHUB_STEP_SUMMARY"
+          echo "pilot_browser_matrix: $PILOT_RESULT" >> "$GITHUB_STEP_SUMMARY"
           echo "deployment: ${DEPLOYMENT:-SKIPPED_OR_NOT_RUN}; cloudflare_job: $CF_RESULT" >> "$GITHUB_STEP_SUMMARY"
           echo "attestation: ${ATTESTATION:-NOT_RUN}" >> "$GITHUB_STEP_SUMMARY"
           echo "Skipped requires ENABLE_CLOUDFLARE and dedicated secrets; it does not prove deployment." >> "$GITHUB_STEP_SUMMARY"

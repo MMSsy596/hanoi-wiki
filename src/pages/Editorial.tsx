@@ -1,3 +1,4 @@
+import {CorrectionDownload} from '../components/CorrectionDownload';
 import { evidenceWarnings } from "../domain/evidence";
 import { useState } from "react";
 import { Check, Download, ExternalLink, FileJson, Upload } from "lucide-react";
@@ -311,19 +312,7 @@ export function Policy({ privacy = false }: { privacy?: boolean }) {
             Gen Z.
           </p>
           <h2>Góp ý hoặc báo sai</h2>
-          <p>
-            Gửi mã nội dung, thông tin cần sửa và nguồn đối chiếu qua GitHub
-            Issues. Không gửi thông tin cá nhân trong issue công khai.
-          </p>
-          <a
-            className="btn primary"
-            href="https://github.com/MMSsy596/hanoi-wiki/issues/new"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Gửi đính chính
-            <ExternalLink size={16} />
-          </a>
+          <CorrectionDownload/>
         </>
       )}
     </article>

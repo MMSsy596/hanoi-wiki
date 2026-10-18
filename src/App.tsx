@@ -88,6 +88,17 @@ export default function App() {
     const id = setTimeout(() => setToast(""), 4000);
     return () => clearTimeout(id);
   }, [toast]);
+  useEffect(()=>{
+    if(!menu) return;
+    const close=(event:KeyboardEvent)=>{
+      if(event.key==='Escape') {
+        setMenu(false);
+        document.querySelector<HTMLButtonElement>('.mobile-menu')?.focus();
+      }
+    };
+    window.addEventListener('keydown',close);
+    return ()=>window.removeEventListener('keydown',close);
+  },[menu]);
   const [path, query = ""] = route.split("?"),
     [page = "", id = ""] = path.split("/");
   useEffect(() => {

@@ -1,4 +1,5 @@
 import {ScenarioProposals} from '../components/ScenarioProposals';
+import {trustedGeo} from '../domain/evidence';
 import { packPlan, unpackPlan } from "../domain/share";
 import { recommendationGroups } from "../domain/discovery";
 import { planWarnings, reorderStops } from "../domain/planSafety";
@@ -256,6 +257,7 @@ export function Planner({
               Bán kính địa điểm
               <select
                 value={context.radius ?? 0}
+                disabled={!catalog.some(e=>trustedGeo(e))}
                 onChange={(e) =>
                   patch({ radius: +e.target.value || undefined })
                 }
@@ -267,6 +269,7 @@ export function Planner({
                   </option>
                 ))}
               </select>
+              {!catalog.some(e=>trustedGeo(e)) && <small>Chưa có điểm đạt chuẩn tọa độ còn hạn. Tạm dùng khu vực; bán kính chính xác chưa khả dụng.</small>}
             </label>
           )}
           <button className="btn primary wide" type="submit">
