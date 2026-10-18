@@ -54,7 +54,9 @@ export function estimateStopCost(selections:PriceSelection[],quotes:PriceQuote[]
  for(const {s,q} of resolved) {
   const manual=s.manual;const label=q?.displayName??manual?.label??'Khoản cần hỏi';
   if(!integer(s.quantity,10000)||!contextOK||seen.has(s.id)||!text(s.id)){unknown(label,'Số lượng/bối cảnh hoặc mã khoản không hợp lệ');continue;}
-  seen.add(s.id);if(s.quantity===0)continue;
+  seen.add(s.id);
+  // Số lượng 0 chỉ bỏ khoản khỏi tổng, không chứng minh địa điểm miễn phí hay đã đủ phạm vi chi phí.
+  if(s.quantity===0){unknown(label,'Khoản chưa được chọn; chưa xác nhận đủ phạm vi chi phí');continue;}
   if((!!manual&&!!s.quoteId)||(!manual&&!q)){unknown(label,'Chưa có đơn giá đã chọn');continue;}
   const unit=q?.unit??manual!.unit;const min=q?.minVnd??manual!.minVnd;const max=q?.maxVnd??manual!.maxVnd;
   let reason='';
@@ -94,6 +96,7 @@ export function estimateStopCost(selections:PriceSelection[],quotes:PriceQuote[]
   result.knownMinVnd+=min*count;result.knownMaxVnd+=max*count;
   if(manual)result.warnings.push('Có dự trù do nhóm nhập; không phải giá cơ sở xác nhận.');
  }
+ if(!result.breakdown.length&&!result.unknownItems.length)unknown('Chi phí','Chưa có khoản được chọn để tính dự trù');
  result.completeness=result.unknownItems.length?(result.breakdown.length?'partial':'unknown'):result.breakdown.length?'complete_reference_only':'unknown';
  return result;
 }
