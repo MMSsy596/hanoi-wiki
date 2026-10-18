@@ -47,8 +47,9 @@ export function quoteConflicts(q:PriceQuote,others:PriceQuote[]) {
  return others.filter(other=>other!==q&&other.publishState==='approved_reference'&&other.venueId===q.venueId&&other.serviceId===q.serviceId&&other.ticketClass===q.ticketClass&&(other.eligibility??'')===(q.eligibility??'')&&
   (!q.dayClass||q.dayClass==='all'||!other.dayClass||other.dayClass==='all'||q.dayClass===other.dayClass)&&
   (q.validFrom??'0000')<=(other.validUntil??'9999')&&(other.validFrom??'0000')<=(q.validUntil??'9999')&&
+  (q.minPeople??1)<=(other.maxPeople??100)&&(other.minPeople??1)<=(q.maxPeople??100)&&
   (!q.timeSlot||!other.timeSlot||(timeValue(q.timeSlot.start)<timeValue(other.timeSlot.end)&&timeValue(other.timeSlot.start)<timeValue(q.timeSlot.end)))&&
-  (q.minVnd!==other.minVnd||q.maxVnd!==other.maxVnd||q.unit!==other.unit));
+  (q.minVnd!==other.minVnd||q.maxVnd!==other.maxVnd||q.unit!==other.unit||q.billingBlockMinutes!==other.billingBlockMinutes||!!q.allowsMultipleResources!==!!other.allowsMultipleResources||q.minPeople!==other.minPeople||q.maxPeople!==other.maxPeople));
 }
 export function estimateStopCost(selections:PriceSelection[],quotes:PriceQuote[],c:PricingContext):CostEstimate {
  const result:CostEstimate={knownMinVnd:0,knownMaxVnd:0,unknownItems:[],conditionalItems:[],breakdown:[],completeness:'unknown',warnings:['Chỉ tính các khoản đã chọn; chưa xác nhận đặt chỗ, phí ngoài danh sách hoặc hóa đơn cuối.']};

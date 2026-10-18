@@ -5,6 +5,17 @@ const q:PriceQuote={quoteId:'ticket',venueId:'v',serviceId:'admission',displayNa
 const c:PricingContext={venueId:'v',people:4,ticketCounts:{standard:4,student:0,child:0,senior:0,unspecified:0},date:'2026-10-20',start:600,duration:90,calendar:'ordinary',today:'2026-10-18'};
 const s:PriceSelection={id:'s',quoteId:'ticket',quantity:4};
 const cost=(quote:PriceQuote=q,sel:PriceSelection=s,ctx:PricingContext=c)=>estimateStopCost([sel],[quote],ctx);
+it('P2-03 holds otherwise identical room prices with different blocks',()=>{
+ const room={...q,unit:'per_room_hour' as const,billingBlockMinutes:30,minVnd:100000,maxVnd:100000};
+ const other={...room,quoteId:'other-block',billingBlockMinutes:60};
+ const result=estimateStopCost([{...s,quantity:1,resourcesConfirmed:true}],[room,other],c);
+ expect(result.knownMaxVnd).toBe(0);expect(result.unknownItems[0].reason).toContain('xung đột');
+});
+it('P2-03 holds resource multiplicity and overlapping tiers; disjoint tiers stay usable',()=>{
+ const room={...q,unit:'per_room_hour' as const,billingBlockMinutes:60,minPeople:1,maxPeople:6};
+ for(const other of [{...room,quoteId:'multiple',allowsMultipleResources:true},{...room,quoteId:'tier',maxPeople:8}])expect(estimateStopCost([{...s,quantity:1,resourcesConfirmed:true}],[room,other],c).unknownItems[0].reason).toContain('xung đột');
+ expect(estimateStopCost([{...s,quantity:1,resourcesConfirmed:true}],[room,{...room,quoteId:'large',minPeople:7,maxPeople:10}],c).unknownItems).toEqual([]);
+});
 it('T01 four standard tickets use actual allocated people',()=>expect(cost().knownMaxVnd).toBe(280000));
 it('T02 mixed cohorts require explicit eligibility',()=>{
  const student={...q,quoteId:'sv',minVnd:35000,maxVnd:35000,ticketClass:'student' as const,eligibility:'Có thẻ'};

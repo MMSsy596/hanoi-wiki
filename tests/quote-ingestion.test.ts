@@ -7,6 +7,9 @@ it('never promotes research packet even when an input says approved',()=>{
  const r=ingestCandidates(packet({publishState:'approved_reference'}),catalog,'2026-10-18');
  expect(r.quotes[0].quote.publishState).toBe('candidate');expect(r.quotes[0].humanReview).toBe('REQUIRED');
 });
+it('P2-04 untrusted provenance cannot claim operator publication',()=>{
+ expect(ingestCandidates(packet({provenance:'operator_published',reviewedBy:'feed'}),catalog,'2026-10-18').quotes[0].quote.provenance).toBe('unknown');
+});
 for(const [patch,state] of [[{unit:'unconfirmed'},'HOLD_UNIT'],[{sourceUrl:'https://example.org/2023/old-price'},'HOLD_STALE'],[{sourceUrl:'javascript:evil'},'REJECTED'],[{priceVnd:-1},'HOLD_PRICE'],[{quoteStatus:'HOLD_BRANCH_APPLICABILITY'},'HOLD_BRANCH']] as const)it('holds unsafe research '+state,()=>expect(ingestCandidates(packet(patch),catalog,'2026-10-18').quotes[0].states).toContain(state));
 it('detects duplicate quote keys and missing live venue',()=>{
  const p=packet();p.venues[0].offers.push({...offer,priceVnd:80000});
