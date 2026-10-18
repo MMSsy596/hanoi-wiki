@@ -46,7 +46,8 @@ export function budgetSummary(p:Plan,d:BudgetDraft,quotes:PriceQuote[]) {
  });
  if(d.extras.length)estimates.push(estimateStopCost(d.extras,quotes,{venueId:'extras',people:p.people,date:p.date,start:0,duration:1,calendar:d.calendar}));
  const min=estimates.reduce((n,e)=>n+e.knownMinVnd,0),max=estimates.reduce((n,e)=>n+e.knownMaxVnd,0);
- const unknown=estimates.flatMap(e=>e.unknownItems);let budget=0;
+ // Không để một estimate chưa đủ thông tin trở thành miễn phí khi tổng hợp/gate strict.
+ const unknown=estimates.flatMap(e=>e.unknownItems.length?e.unknownItems:e.completeness!=='complete_reference_only'?[{label:'Chi phí',reason:'Chưa đủ dữ liệu để xác định chi phí'}]:[]);let budget=0;
  try{budget=groupBudget(d.budgetValue,d.budgetBasis??d.budgetMode,p.people);}catch{unknown.push({label:'Ngân sách',reason:'Cần số nguyên VND hợp lệ trong giới hạn'});}
  return {min,max,unknown,budget,remaining:budget-max,perPerson:[Math.ceil(min/p.people),Math.ceil(max/p.people)],breakdown:estimates.flatMap(e=>e.breakdown),warnings:[...new Set(estimates.flatMap(e=>e.warnings))]};
 }
