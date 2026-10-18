@@ -1,5 +1,5 @@
 import type { Context, Entry } from "./types";
-import { recommend } from "./engine.ts";
+import {scenarioProposals,proposalEntries} from "./proposals.ts";
 export const scenarios = [
   {
     id: "rain",
@@ -48,46 +48,10 @@ export function outlinePlan(
   scenarioId: string,
   explore: boolean,
 ) {
-  const scenario = scenarios.find((s) => s.id === scenarioId) ?? scenarios[0];
-  const candidates = recommend(entries, {
-    ...c,
-    kind: "any",
-    space: scenario.space === "indoor" ? "indoor" : c.space,
-    strictBudget: !explore,
-    exploreUnknownCapacity: explore,
-  });
-  const ordered = [...candidates].sort(
-    (a, b) =>
-      Number((scenario.ids as readonly string[]).includes(b.entry.id)) -
-      Number((scenario.ids as readonly string[]).includes(a.entry.id)),
-  );
-  const stops: Entry[] = [];
-  let minutes = 0,
-    cost = 0;
-  const buffer = 15;
-  for (const { entry } of ordered) {
-    if (stops.length >= 3) break;
-    if (minutes + entry.duration + (stops.length ? buffer : 0) > c.minutes)
-      continue;
-    if (entry.cost && cost + entry.cost[1] > c.budget) continue;
-    if (stops.some((e) => e.id === entry.id)) continue;
-    stops.push(entry);
-    minutes += entry.duration + (stops.length > 1 ? buffer : 0);
-    cost += entry.cost?.[1] ?? 0;
-  }
-  return {
-    stops,
-    warnings: [
-      "Đây là phác thảo, chưa đặt chỗ. Nhóm tự chọn nơi tổ chức cho hoạt động chưa gắn quán. Khoảng đệm 15 phút tự chọn, thời gian di chuyển chưa xác minh.",
-      ...(stops.some((e) => e.cost === null)
-        ? ["Có điểm chưa rõ giá/sức chứa; cần liên hệ trước."]
-        : []),
-      ...(stops.length < 2
-        ? ["Chưa đủ hai điểm phù hợp; thử đổi bối cảnh hoặc quỹ thời gian."]
-        : []),
-    ],
-  };
+  const proposal=scenarioProposals(entries,c,scenarioId,explore)[0];
+  return proposal?{stops:proposalEntries(proposal,entries),warnings:proposal.warnings}:{stops:[],warnings:['Chưa đủ dữ liệu đáp ứng đồng thời bối cảnh và bộ lọc.']};
 }
+
 export function entryRelations(entries: Entry[]): WikiRelation[] {
   const result: WikiRelation[] = [];
   for (const s of scenarios)
