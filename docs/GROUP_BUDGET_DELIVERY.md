@@ -37,3 +37,7 @@ HOLD_EXTERNAL: source/branch/đơn vị/cohort/hiệu lực/điều kiện từn
 NOT_RUN: iPhone Safari thật, Android Chrome thật, chia sẻ qua Zalo/Messenger, UAT người dùng và pilot nhiều tuần. Staging preflight/rollback rehearsal/production release cho SHA mới chưa chạy vì chưa merge và chưa có ủy quyền phát hành riêng. Live hiện giữ baseline 90099e0. CF auto-deploy và governance giữ trạng thái trước đợt này, không tạo secrets hoặc đổi settings.
 
 Thứ tự human review/merge là 13 → 19 theo stack. Sau merge mới chạy preflight/full verify/browser staging, rehearsal rollback rồi production theo quyền maintainer. Bộ test pass không thay quyền duyệt nội dung hoặc quyền deploy.
+
+## Sau review b97c209
+
+Các kết quả ở trên là lịch sử baseline b97c209. Đợt sửa tiếp theo xử lý P1-01/02 và P2-03/04/05, có regression RED trước implementation; xem [báo cáo sửa review](PR13_19_REVIEW_FIXES.md) và kết quả fresh trên PR19. Registry giá tiếp tục trống; draft PR và quyền phát hành giữ nguyên.
