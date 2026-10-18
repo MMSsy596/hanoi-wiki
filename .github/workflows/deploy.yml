@@ -97,6 +97,9 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ENABLE_CLOUDFLARE == 'true'
     needs: check-build
     runs-on: ubuntu-latest
+    outputs:
+      deployment: ${{ steps.production-deploy.outcome }}
+      attestation: ${{ steps.production-attestation.outcome }}
     environment: cloudflare-production
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -119,8 +122,10 @@ jobs:
       - run: npm run test:browser
         env:
           E2E_BASE_URL: https://chot-keo-wiki-staging.motoyugi15.workers.dev
-      - run: npx --yes wrangler@4.151.1 deploy
-      - run: node scripts/verify-release.mjs https://chot-keo-wiki.motoyugi15.workers.dev/
+      - id: production-deploy
+        run: npx --yes wrangler@4.151.1 deploy
+      - id: production-attestation
+        run: node scripts/verify-release.mjs https://chot-keo-wiki.motoyugi15.workers.dev/
       - uses: actions/upload-artifact@v4
         with:
           name: verified-release
@@ -134,7 +139,10 @@ jobs:
         env:
           CODE_RESULT: ${{ needs.check-build.result }}
           CF_RESULT: ${{ needs.cloudflare.result }}
+          DEPLOYMENT: ${{ needs.cloudflare.outputs.deployment }}
+          ATTESTATION: ${{ needs.cloudflare.outputs.attestation }}
         run: |
-          echo "Code CI: $CODE_RESULT" >> "$GITHUB_STEP_SUMMARY"
-          echo "Cloudflare Deploy: $CF_RESULT" >> "$GITHUB_STEP_SUMMARY"
+          echo "code_ci: $CODE_RESULT" >> "$GITHUB_STEP_SUMMARY"
+          echo "deployment: ${DEPLOYMENT:-SKIPPED_OR_NOT_RUN}; cloudflare_job: $CF_RESULT" >> "$GITHUB_STEP_SUMMARY"
+          echo "attestation: ${ATTESTATION:-NOT_RUN}" >> "$GITHUB_STEP_SUMMARY"
           echo "Skipped requires ENABLE_CLOUDFLARE and dedicated secrets; it does not prove deployment." >> "$GITHUB_STEP_SUMMARY"
