@@ -1,10 +1,13 @@
-import type {Context,Entry} from './types';
+import type {Context,Entry,Plan} from './types';
+import {budgetForAppend,appendedBudgetGate} from './budget.ts';
+import {nextStopStart} from './planSafety.ts';
+import type {BudgetDraft,BudgetGate} from './budget';
 import {recommend,distanceKm} from './engine.ts';
 import {trustedGeo} from './evidence.ts';
 import {scenarios,entryRelations} from './scenarios.ts';
 import {estimateStopCost} from './pricing.ts';
 import type {PriceQuote,PriceSelection,PricingContext,CostEstimate} from './pricing';
-export interface ProposalPricing {quotes:PriceQuote[];selectionsByVenue:Record<string,PriceSelection[]>;date:string;start:number;calendar:PricingContext['calendar'];ticketCounts?:PricingContext['ticketCounts'];today?:string;}
+export interface ProposalPricing {quotes:PriceQuote[];selectionsByVenue:Record<string,PriceSelection[]>;date:string;start:number;calendar:PricingContext['calendar'];ticketCounts?:PricingContext['ticketCounts'];today?:string;existing?:{plan:Plan;draft:BudgetDraft};}
 export interface ProposalLeg {
  activityId?:string; venueId?:string; buildingId?:string; title:string; durationMinutes:number;
  budgetKnownPerPerson:[number,number]|null; budgetUnknownReason?:string;
@@ -15,11 +18,26 @@ export interface ScenarioProposal {
  scenarioId:string;legs:ProposalLeg[];knownTotalPerPerson:[number,number];unknownCostLegs:number;
  totalMinutes:number;travelTimeStatus:'unknown';warnings:string[];
  knownTotalGroup?:[number,number];
+ budgetGate?:BudgetGate;
 }
+function gateProposal(p:ScenarioProposal,c:Context,buffer:number,pricing?:ProposalPricing):ScenarioProposal {
+ if(!pricing?.existing)return p;
+ const {plan,draft}=pricing.existing;
+ let start=nextStopStart(plan.stops,buffer);
+ const stops=p.legs.map((l,i)=>{
+  let id='preview-'+i;while(plan.stops.some(s=>s.id===id))id='_'+id;
+  const stop={id,entryId:(l.venueId??l.activityId)!,title:l.title,start,duration:l.durationMinutes,cost:l.budgetKnownPerPerson,note:''};start+=l.durationMinutes+buffer;return stop;
+ });
+ const next={...plan,people:c.people,stops:[...plan.stops,...stops]};
+ const {budget,warning}=budgetForAppend(plan,draft,next,pricing.selectionsByVenue,{budgetValue:c.budget,budgetBasis:c.budgetMode??'per_person',strictBudget:c.strictBudget});
+ return {...p,budgetGate:appendedBudgetGate(plan,draft,next,budget,pricing.quotes,c.strictBudget,warning)};
+}
+const fitsBudget=(p:ScenarioProposal,c:Context,strict:boolean)=>p.budgetGate?
+ p.budgetGate.remainingBudget>=0&&(!strict||p.budgetGate.unknown===0):p.knownTotalGroup![1]<=c.budget*(c.budgetMode==='group'?1:c.people)&&(!strict||p.unknownCostLegs===0);
 const legKey=(l:ProposalLeg)=>[l.activityId,l.venueId].join(':');
 export const proposalKey=(p:ScenarioProposal)=>p.legs.map(legKey).join('|');
 function compose(legs:ProposalLeg[],scenarioId:string,buffer:number,people=1,pricing?:ProposalPricing):ScenarioProposal {
- let start=pricing?.start??600;
+ let start=pricing?.existing?nextStopStart(pricing.existing.plan.stops,buffer):pricing?.start??600;
  legs=legs.map(leg=>{
   const selections=leg.venueId?pricing?.selectionsByVenue[leg.venueId]:undefined;
   const groupEstimate=selections&&pricing?estimateStopCost(selections,pricing.quotes,{venueId:leg.venueId!,people,date:pricing.date,start,duration:leg.durationMinutes,calendar:pricing.calendar,ticketCounts:pricing.ticketCounts,today:pricing.today}):undefined;
@@ -42,10 +60,10 @@ function compose(legs:ProposalLeg[],scenarioId:string,buffer:number,people=1,pri
 }
 export function swapProposalLeg(p:ScenarioProposal,index:number,leg:ProposalLeg,c:Context,buffer:number,pricing?:ProposalPricing):ScenarioProposal|null {
  if(!p.legs[index]) return null;
- const next=compose(p.legs.map((l,i)=>i===index?leg:l),p.scenarioId,buffer,c.people,pricing);
+ const next=gateProposal(compose(p.legs.map((l,i)=>i===index?leg:l),p.scenarioId,buffer,c.people,pricing),c,buffer,pricing);
  const buildings=next.legs.filter(l=>l.venueId).map(l=>l.buildingId??l.venueId);
  if(new Set(buildings).size!==buildings.length) return null;
- if(next.totalMinutes>c.minutes || next.knownTotalGroup![1]>c.budget*(c.budgetMode==='group'?1:c.people) || (c.strictBudget&&next.unknownCostLegs>0) || new Set(next.legs.map(l=>l.activityId)).size!==next.legs.length || new Set(next.legs.filter(l=>l.venueId).map(l=>l.venueId)).size!==next.legs.filter(l=>l.venueId).length) return null;
+ if(next.totalMinutes>c.minutes || !fitsBudget(next,c,c.strictBudget) || new Set(next.legs.map(l=>l.activityId)).size!==next.legs.length || new Set(next.legs.filter(l=>l.venueId).map(l=>l.venueId)).size!==next.legs.filter(l=>l.venueId).length) return null;
  return next;
 }
 export function scenarioProposals(entries:Entry[],c:Context,scenarioId:string,explore:boolean,buffer=15,pricing?:ProposalPricing):ScenarioProposal[] {
@@ -83,12 +101,12 @@ export function scenarioProposals(entries:Entry[],c:Context,scenarioId:string,ex
    if(legs.length>=3) break;
    const venue=entries.find(e=>e.id===l.venueId);const building=venue?.parentVenueId??l.venueId;
    if(usedActivities.has(l.activityId!) || (building && usedBuildings.has(building))) continue;
-   const p=compose([...legs,l],scenarioId,buffer,c.people,pricing);
-   if(p.totalMinutes>c.minutes || p.knownTotalGroup![1]>c.budget*(c.budgetMode==='group'?1:c.people) || (!explore&&p.unknownCostLegs>0)) continue;
+   const p=gateProposal(compose([...legs,l],scenarioId,buffer,c.people,pricing),c,buffer,pricing);
+   if(p.totalMinutes>c.minutes || !fitsBudget(p,c,!explore)) continue;
    legs.push(l);usedActivities.add(l.activityId!);if(building) usedBuildings.add(building);
   }
   if(!legs.length) continue;
-  const p=compose(legs,scenarioId,buffer,c.people,pricing);const key=proposalKey(p);
+  const p=gateProposal(compose(legs,scenarioId,buffer,c.people,pricing),c,buffer,pricing);const key=proposalKey(p);
   if(!seen.has(key)) {results.push(p);seen.add(key);}
  }
  return results;

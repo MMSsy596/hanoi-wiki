@@ -3,11 +3,12 @@ import {catalog} from '../data/catalog';
 import {scenarioProposals,proposalEntries,proposalKey,swapProposalLeg} from '../domain/proposals';
 import type {ScenarioProposal,ProposalPricing} from '../domain/proposals';
 import type {PriceSelection} from '../domain/pricing';
+import type {PlannerBudgetRequest} from '../domain/budget';
 import {scenarios} from '../domain/scenarios';
 import {nextStopStart} from '../domain/planSafety';
 import {money} from '../domain/engine';
 import type {Context,Entry,Plan} from '../domain/types';
-export function ScenarioProposals({context,explore,plan,onAppend,pricing}:{context:Context;explore:boolean;plan:Plan;pricing?:ProposalPricing;onAppend?:(entries:Entry[],people:number,constraints:Plan['constraints'],selections?:Record<string,PriceSelection[]>)=>void}) {
+export function ScenarioProposals({context,explore,plan,onAppend,pricing,budgetRequest}:{context:Context;explore:boolean;plan:Plan;pricing?:ProposalPricing;budgetRequest?:PlannerBudgetRequest;onAppend?:(entries:Entry[],people:number,constraints:Plan['constraints'],selections?:Record<string,PriceSelection[]>,request?:PlannerBudgetRequest)=>void}) {
  const [scenario,setScenario]=useState('rain');
  const [buffer,setBuffer]=useState(15);
  const [options,setOptions]=useState<ScenarioProposal[]>();
@@ -29,6 +30,7 @@ export function ScenarioProposals({context,explore,plan,onAppend,pricing}:{conte
    return <article key={i} className="panel">
     <h4>Phương án {i+1} · {p.totalMinutes} phút dự trù</h4>
     <p>Phần đã biết: {money(p.knownTotalGroup?.[0]??p.knownTotalPerPerson[0]*context.people)}–{money(p.knownTotalGroup?.[1]??p.knownTotalPerPerson[1]*context.people)} / nhóm · bình quân {money(p.knownTotalPerPerson[0])}–{money(p.knownTotalPerPerson[1])}/người · {p.unknownCostLegs} khoản cần xác nhận</p>
+    {p.budgetGate&&<p className="proposal-budget">Đã có: {money(p.budgetGate.existingKnown[1])} · Thêm: {money(p.budgetGate.proposedKnown[1])} · Tổng sau thêm: {money(p.budgetGate.combinedKnown[1])} · Quỹ: {money(p.budgetGate.budget)} · Còn lại: {money(p.budgetGate.remainingBudget)} · {p.budgetGate.unknown} khoản chưa rõ.</p>}
     <ol>{p.legs.map((l,index)=><li key={index}>
      <strong>{l.title}</strong> · {l.durationMinutes} phút · {l.locationConfidence==='verified'?'Điểm đã xác minh':l.locationConfidence==='approximate'?'Pin xấp xỉ':'Nhóm cần chọn nơi'}
      <p>{l.rationale.join(' · ')}</p>{l.budgetUnknownReason && <p>{l.budgetUnknownReason}</p>}
@@ -43,7 +45,7 @@ export function ScenarioProposals({context,explore,plan,onAppend,pricing}:{conte
      })}</select></label>
     </li>)}</ol>
     {p.warnings.map(w=><p key={w} className="muted">{w}</p>)}
-    {onAppend && <button className="btn primary" disabled={!!reason} onClick={()=>{onAppend(proposalEntries(p,catalog),context.people,{budgetPerPerson:context.budgetMode==='group'?Math.floor(context.budget/context.people):context.budget,minutes:context.minutes,bufferMinutes:buffer},pricing?Object.fromEntries(p.legs.filter(l=>l.venueId&&l.groupEstimate).map(l=>[l.venueId!,pricing.selectionsByVenue[l.venueId!]])):undefined);setAdded(a=>[...a,key]);}}>Thêm cả phác thảo vào kèo</button>}
+    {onAppend && <button className="btn primary" disabled={!!reason} onClick={()=>{onAppend(proposalEntries(p,catalog),context.people,{budgetPerPerson:context.budgetMode==='group'?Math.floor(context.budget/context.people):context.budget,minutes:context.minutes,bufferMinutes:buffer},pricing?Object.fromEntries(p.legs.filter(l=>l.venueId&&l.groupEstimate).map(l=>[l.venueId!,pricing.selectionsByVenue[l.venueId!]])):undefined,budgetRequest?{...budgetRequest,strictBudget:!explore}:undefined);setAdded(a=>[...a,key]);}}>Thêm cả phác thảo vào kèo</button>}
     {reason && <p role="status">{reason}</p>}
    </article>;
   })}

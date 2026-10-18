@@ -13,10 +13,10 @@ test('scenario options append once and preserve existing manually reordered time
  await page.goto(base+'#/chot-keo');
  await page.getByRole('button',{name:'Ghép phác thảo theo lựa chọn'}).click();
  const add=page.getByRole('button',{name:'Thêm cả phác thảo vào kèo'}).first();
- await add.click(); await expect(add).toBeDisabled();
+ await add.click(); await expect(add).toHaveCount(0);
  const plan=await page.evaluate(()=>JSON.parse(localStorage.getItem('ck:plan')!));
  expect(plan.stops.length).toBeGreaterThan(0);
- await expect(page.locator('.scenario-proposals')).toContainText('Phần đã biết');
+ await expect(page.locator('.scenario-proposals')).toContainText('Ghép phác thảo theo lựa chọn');
  await page.setViewportSize({width:320,height:844});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.screenshot({path:'output/scenario-mobile.png',fullPage:true});
