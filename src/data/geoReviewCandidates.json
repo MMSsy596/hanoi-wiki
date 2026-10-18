@@ -1,0 +1,229 @@
+{
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL 1.0",
+  "licenseUrl": "https://www.openstreetmap.org/copyright",
+  "retrievedAt": "2026-10-18",
+  "note": "Chỉ là dữ liệu ứng viên cho hàng đợi, chưa thay pin production. Các điểm/centroid có thể trùng nhau vì cùng tòa nhà.",
+  "candidates": [
+    {
+      "venueId": "vincom-pham-ngoc-thach",
+      "osmUrl": "https://www.openstreetmap.org/way/136161117",
+      "osmName": "Vincom Phạm Ngọc Thạch",
+      "candidatePoint": [
+        21.0062846,
+        105.8319822
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "manwah-pham-ngoc-thach",
+      "osmUrl": "https://www.openstreetmap.org/way/136161117",
+      "osmName": "Vincom Phạm Ngọc Thạch",
+      "candidatePoint": [
+        21.0062846,
+        105.8319822
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "haidilao-pham-ngoc-thach",
+      "osmUrl": "https://www.openstreetmap.org/way/136161117",
+      "osmName": "Vincom Phạm Ngọc Thạch",
+      "candidatePoint": [
+        21.0062846,
+        105.8319822
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "gogi-pham-ngoc-thach",
+      "osmUrl": "https://www.openstreetmap.org/way/136161117",
+      "osmName": "Vincom Phạm Ngọc Thạch",
+      "candidatePoint": [
+        21.0062846,
+        105.8319822
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "marukame-pham-ngoc-thach",
+      "osmUrl": "https://www.openstreetmap.org/way/136161117",
+      "osmName": "Vincom Phạm Ngọc Thạch",
+      "candidatePoint": [
+        21.0062846,
+        105.8319822
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "mikado-pham-ngoc-thach",
+      "osmUrl": "https://www.openstreetmap.org/way/136161117",
+      "osmName": "Vincom Phạm Ngọc Thạch",
+      "candidatePoint": [
+        21.0062846,
+        105.8319822
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "shamoji-pham-ngoc-thach",
+      "osmUrl": "https://www.openstreetmap.org/way/136161117",
+      "osmName": "Vincom Phạm Ngọc Thạch",
+      "candidatePoint": [
+        21.0062846,
+        105.8319822
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "dookki-pham-ngoc-thach",
+      "osmUrl": "https://www.openstreetmap.org/way/136161117",
+      "osmName": "Vincom Phạm Ngọc Thạch",
+      "candidatePoint": [
+        21.0062846,
+        105.8319822
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "royal-city",
+      "osmUrl": "https://www.openstreetmap.org/node/4171931890",
+      "osmName": "Vincom Mega Mall Royal City",
+      "candidatePoint": [
+        21.0022833,
+        105.8160462
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "gogi-royal-city",
+      "osmUrl": "https://www.openstreetmap.org/node/4171931890",
+      "osmName": "Vincom Mega Mall Royal City",
+      "candidatePoint": [
+        21.0022833,
+        105.8160462
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "winmart-royal-city",
+      "osmUrl": "https://www.openstreetmap.org/node/4171931890",
+      "osmName": "Vincom Mega Mall Royal City",
+      "candidatePoint": [
+        21.0022833,
+        105.8160462
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "times-city",
+      "osmUrl": "https://www.openstreetmap.org/node/11176709229",
+      "osmName": "Vincom Mega Mall Times City",
+      "candidatePoint": [
+        20.9948145,
+        105.8685654
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "manwah-times-city",
+      "osmUrl": "https://www.openstreetmap.org/node/11176709229",
+      "osmName": "Vincom Mega Mall Times City",
+      "candidatePoint": [
+        20.9948145,
+        105.8685654
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "gogi-times-city",
+      "osmUrl": "https://www.openstreetmap.org/node/11176709229",
+      "osmName": "Vincom Mega Mall Times City",
+      "candidatePoint": [
+        20.9948145,
+        105.8685654
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "winmart-times-city",
+      "osmUrl": "https://www.openstreetmap.org/node/11176709229",
+      "osmName": "Vincom Mega Mall Times City",
+      "candidatePoint": [
+        20.9948145,
+        105.8685654
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "lotte-mall-westlake",
+      "osmUrl": "https://www.openstreetmap.org/way/1192928626",
+      "osmName": "Lotte Mall West Lake Hanoi",
+      "candidatePoint": [
+        21.0759904,
+        105.812676
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "lotte-world-aquarium",
+      "osmUrl": "https://www.openstreetmap.org/way/1192928626",
+      "osmName": "Lotte Mall West Lake Hanoi",
+      "candidatePoint": [
+        21.0759904,
+        105.812676
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "vincom-tran-duy-hung",
+      "osmUrl": "https://www.openstreetmap.org/way/840215537",
+      "osmName": "Vincom Center",
+      "candidatePoint": [
+        21.0066295,
+        105.7955052
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "pho-thin-lo-duc",
+      "osmUrl": "https://www.openstreetmap.org/node/5334178022",
+      "osmName": "Quán Phở Thìn",
+      "candidatePoint": [
+        21.0181784,
+        105.8553
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    },
+    {
+      "venueId": "che-bon-mua",
+      "osmUrl": "https://www.openstreetmap.org/node/5474557523",
+      "osmName": "Chè Bốn Mùa",
+      "candidatePoint": [
+        21.0351057,
+        105.8494131
+      ],
+      "status": "needs_address_and_entrance_review",
+      "scope": "Điểm/centroid của địa vật được gắn tên trên OSM, có thể chỉ là tòa nhà cha. Chưa đo độ chính xác, chưa xác nhận cửa vào hoặc vị trí tầng. Không dùng làm verified geo."
+    }
+  ]
+}

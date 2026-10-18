@@ -18,6 +18,7 @@ npm test
 npm run check:data
 npm run build
 npm run preview
+npm run test:browser
 ```
 
 ## Những luồng có sẵn
@@ -33,7 +34,7 @@ npm run preview
 - Workbench `/admin` hoặc `/bien-tap`: kiểm tra JSON, phát hiện mã trùng, kiểm tra bằng chứng bắt buộc, xuất bản nháp để review qua Git.
 - PWA shell offline sau lần tải đầu trên HTTPS/localhost; không cache bản đồ bên thứ ba.
 
-Kho hiện tại: **157 mục** gồm 18 hoạt động, 18 trò chơi, 30 bài hát, 91 địa điểm; 8 tuyển tập. Các con số là dữ liệu trong repo, không phải người dùng hay chỉ số thành công. Đợt bổ sung có nguồn cơ sở/đơn vị vận hành, danh bạ nhà phát hành và bài gợi ý du lịch; từng nguồn ghi rõ phạm vi đối chiếu.
+Kho hiện tại: **227 mục** gồm 18 hoạt động, 38 trò chơi, 80 bài hát, 91 địa điểm; 8 tuyển tập. Các con số là dữ liệu trong repo, không phải người dùng hay chỉ số thành công. Đợt bổ sung có nguồn cơ sở/đơn vị vận hành, danh bạ nhà phát hành và bài gợi ý du lịch; từng nguồn ghi rõ phạm vi đối chiếu.
 
 ## Hosting miễn phí
 
@@ -81,3 +82,12 @@ Link snapshot không có revoke/expiry, edit token, auth hay cộng tác realtim
 Phần backend/PostGIS, RBAC/CMS server, metric toàn hệ thống, booking và dữ liệu thời gian thực trong PRD gốc được thay bằng phương án static hoặc ghi trong [phạm vi bàn giao](docs/SCOPE.md). Không giả lập đã hoàn thành pilot nhiều tuần, khảo sát quán hoặc kiểm duyệt bên thứ ba.
 
 Xem [thiết kế](docs/DESIGN.md), [nguồn nghiên cứu](docs/RESEARCH.md), [kiểm tra và vận hành](docs/QA.md).
+
+
+## Bản nâng cấp theo review 794e9bc
+
+Chốt kèo có danh sách cần xác nhận riêng, cảnh báo ngân sách/sức chứa và phác thảo 2–3 điểm. Playlist có bộ tạo setlist ba pha, thế hệ/mood/kiểu hát, metadata để gửi nhóm. Link mới nén nhưng vẫn đọc link v1. Wiki có HTML public/canonical/OG/sitemap và release SHA.
+
+Chi tiết trạng thái từng hạng mục, giới hạn evidence/geo và cách phát hành có gate: [bàn giao review](docs/REVIEW_BACKLOG_DELIVERY.md). Cần cài trình duyệt kiểm thử bằng `npx playwright install chromium` trong CI/Linux; Windows dùng Chrome đã cài. Thư viện Playwright chỉ là dev dependency cho test browser, không tăng dịch vụ hoặc chi phí runtime.
+
+GitHub Pages opt-in có build riêng với `VITE_BASE_PATH=/hanoi-wiki/` và `PUBLIC_SITE_URL=https://mmssy596.github.io/hanoi-wiki`. Bản Cloudflare dùng base `/`. Cloudflare tự động chỉ bật khi có dedicated secrets; CI mặc định kiểm tra browser nhưng không tự lấy credential của máy cá nhân.

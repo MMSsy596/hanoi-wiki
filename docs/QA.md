@@ -78,3 +78,14 @@ Kho 157 nội dung / 91 địa điểm / 25 danh mục. Thêm bida, music-box, c
 
 
 Cloudflare đợt giải trí: version `69d38804-6410-44df-b468-7c83b8f01d2d`, JS `index-B342vSm8.js`, cache `chotkeo-6eac2ee42d11`. Review dữ liệu không phát hiện lỗi quan trọng; các nguồn xác nhận tên/địa chỉ công bố, chưa khảo sát thực địa.
+
+
+## Review backlog 794e9bc — 18/10/2026
+
+Bản nâng cấp thêm discovery tách riêng, capacity, plan constraints/warnings, ICS an toàn, setlist, outline/scenario, evidence, mô hình canonical/adapter, poll local, HTML public và release gate. Kho 227 mục: 18 hoạt động, 38 game, 80 bài, 91 địa điểm. Unit regression, kiểm tra nguồn/ID/quan hệ, typecheck và build nằm trong gate. `npm run test:browser` dùng Playwright thực và bao gồm smoke cũ 29 tình huống. Trình duyệt CI dùng Chromium, Windows dùng Chrome.
+
+Các trường hợp mới: nhóm 10 xem quán unknown sau opt-in; setlist hỗn hợp 12 bài có giới hạn từng ca sĩ kể cả song ca; GPS denied; bảo toàn v1/share; cảnh báo 360k so với 300k/người; thay người; reorder không xóa giờ; append theo end muộn nhất; timer bỏ tick; outline hết hiệu lực khi đổi context; poll readonly không đè local; public HTML có canonical/OG trước JS; offline navigation. Ảnh và trace trong output, không commit. Kiểm tra Pages base riêng bằng bản build `/hanoi-wiki/`, canonical URL và đường dẫn tài sản/hash alias.
+
+Release được nghiệm thu bằng staging browser và script SHA/hash, rồi mới production. `/release.json` là định danh live; `output/release-verified.json` chỉ được ghi sau khi hash mọi asset khớp. Version cụ thể ghi trong kết quả phát hành thay vì tạo commit chỉ đổi SHA trong tài liệu.
+
+Chưa nghiệm thu dữ liệu thực địa/20 pin verified hoặc deploy CI bằng secret riêng. Xem [trạng thái từng finding](REVIEW_BACKLOG_DELIVERY.md) và hàng đợi public `/verification-queue.json`. HTTP/OSM không đồng nghĩa cơ sở còn mở hoặc có giá/sức chứa confirmed.

@@ -2759,6 +2759,18 @@ main:focus {
   gap: 18px;
   margin-bottom: 45px;
 }
+.setlist-builder,
+.poll-panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.setlist-builder .btn,
+.poll-panel .btn,
+.suggestions .panel .btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
 .category-directory h3 {
   margin-top: 0;
 }

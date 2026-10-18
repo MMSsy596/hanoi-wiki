@@ -52,7 +52,11 @@ export function EntryCard({
         <div className="card-meta">
           <span>
             <Users size={14} />
-            {e.people[0]}–{e.people[1]} người
+            {e.kind === "venue"
+              ? e.verifiedCapacity == null
+                ? "Sức chứa chưa xác nhận"
+                : `Tối đa ${e.verifiedCapacity} người`
+              : `${e.people[0]}–${e.people[1]} người`}
           </span>
           <span>
             <Clock3 size={14} />

@@ -1,4 +1,6 @@
+import { Poll } from "./pages/Poll";
 import { useEffect, useState } from "react";
+import { nextStopStart } from "./domain/planSafety";
 import {
   ArrowUpRight,
   Bookmark,
@@ -22,6 +24,16 @@ import { Planner, PlanPage, SharedPlan } from "./pages/Planner";
 import { Places } from "./pages/Places";
 import { Saved, Playlist } from "./pages/Library";
 import { Editorial, Policy } from "./pages/Editorial";
+function routeFromLocation() {
+  if (location.hash.startsWith("#/")) return location.hash.slice(2);
+  const [section, id] = location.pathname
+    .slice(import.meta.env.BASE_URL.length)
+    .split("/")
+    .filter(Boolean);
+  if (id && ["dia-diem", "bai-hat", "tro-choi", "hoat-dong"].includes(section))
+    return `chi-tiet/${id}`;
+  return "";
+}
 function localDate() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -50,7 +62,7 @@ const stringArray = (v: unknown): v is string[] =>
   v.length <= 1000 &&
   v.every((s) => typeof s === "string" && s.length < 100);
 export default function App() {
-  const [route, setRoute] = useState(location.hash.slice(2) || ""),
+  const [route, setRoute] = useState(routeFromLocation()),
     [menu, setMenu] = useState(false),
     [toast, setToast] = useState(""),
     [storageWarning, setStorageWarning] = useState(false),
@@ -61,7 +73,7 @@ export default function App() {
     [plan, setPlan] = useState(() => load("ck:plan", emptyPlan, validPlan));
   useEffect(() => {
     const handler = () => {
-      setRoute(location.hash.slice(2) || "");
+      setRoute(routeFromLocation());
       setMenu(false);
       window.scrollTo({ top: 0, behavior: "instant" });
     };
@@ -115,7 +127,11 @@ export default function App() {
       saved.includes(id) ? "Đã bỏ lưu ý tưởng." : "Đã cất vào túi ý tưởng!",
     );
   }
-  function onAdd(e: Entry, people = plan.people) {
+  function onAdd(
+    e: Entry,
+    people = plan.people,
+    constraints?: Plan["constraints"],
+  ) {
     if (e.kind === "song") {
       if (playlist.includes(e.id)) {
         setToast("Bài này đã có trong playlist.");
@@ -129,14 +145,43 @@ export default function App() {
       setToast("Mỗi kèo tối đa 30 điểm dừng.");
       return;
     }
-    const last = plan.stops.at(-1);
-    const start = last ? last.start + last.duration + 15 : 600;
+    const start = nextStopStart(
+      plan.stops,
+      constraints?.bufferMinutes ?? plan.constraints?.bufferMinutes ?? 15,
+    );
     if (start + e.duration > 1440) {
       setToast("Kèo đã kín ngày. Hãy chỉnh thời gian trước khi thêm.");
       return;
     }
-    setPlan({ ...plan, people, stops: [...plan.stops, makeStop(e, start)] });
+    setPlan({
+      ...plan,
+      people,
+      constraints: constraints ?? plan.constraints,
+      stops: [...plan.stops, makeStop(e, start)],
+    });
     setToast("Đã thêm vào kèo của mình!");
+  }
+  function onAppendOutline(
+    entries: Entry[],
+    people: number,
+    constraints: Plan["constraints"],
+  ) {
+    if (plan.stops.length + entries.length > 30) {
+      setToast("Mỗi kèo tối đa 30 điểm dừng.");
+      return;
+    }
+    let start = nextStopStart(plan.stops, constraints?.bufferMinutes ?? 15);
+    const next = entries.map((e) => {
+      const stop = makeStop(e, start);
+      start += e.duration + (constraints?.bufferMinutes ?? 15);
+      return stop;
+    });
+    if (next.some((s) => s.start + s.duration > 1440)) {
+      setToast("Không đủ thời gian trong ngày để thêm cả phác thảo.");
+      return;
+    }
+    setPlan({ ...plan, people, constraints, stops: [...plan.stops, ...next] });
+    setToast("Đã thêm phác thảo. Kiểm tra cảnh báo trong kèo trước khi chốt.");
   }
   const props = { saved, onSave, onAdd };
   const initialCategory = new URLSearchParams(query).get("category") ?? "all";
@@ -191,7 +236,13 @@ export default function App() {
       content = <Detail key={id} id={id} {...props} />;
       break;
     case "chot-keo":
-      content = <Planner onAdd={onAdd} onToast={setToast} />;
+      content = (
+        <Planner
+          onAdd={onAdd}
+          onAppendOutline={onAppendOutline}
+          onToast={setToast}
+        />
+      );
       break;
     case "keo":
       content = <PlanPage plan={plan} setPlan={setPlan} onToast={setToast} />;
@@ -201,6 +252,9 @@ export default function App() {
       break;
     case "da-luu":
       content = <Saved ids={saved} onSave={onSave} onAdd={onAdd} />;
+      break;
+    case "binh-chon":
+      content = <Poll key={id} token={id || undefined} />;
       break;
     case "playlist":
       content = <Playlist ids={playlist} setIds={setPlaylist} />;
@@ -364,6 +418,14 @@ export default function App() {
           </div>
           <div>
             <h3>Góc của chúng mình</h3>
+            <a href={href("binh-chon")}>Bình chọn kèo</a>
+            <a
+              href={import.meta.env.BASE_URL + "release.json"}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Phiên bản đang chạy
+            </a>
             <a href={href("nguon-va-dinh-chinh")}>Nguồn & đính chính</a>
             <a href={href("quyen-rieng-tu")}>Quyền riêng tư</a>
             <a href={href("bien-tap")}>

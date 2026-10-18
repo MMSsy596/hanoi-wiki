@@ -1,3 +1,5 @@
+import { SetlistBuilder } from "../components/SetlistBuilder";
+import { useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -58,6 +60,7 @@ export function Playlist({
   ids: string[];
   setIds: (ids: string[]) => void;
 }) {
+  const [share, setShare] = useState("");
   const songs = ids
     .map((id) => catalog.find((e) => e.id === id && e.kind === "song"))
     .filter((e): e is Entry => !!e);
@@ -76,6 +79,9 @@ export function Playlist({
           khoảng {songs.length * 5} phút dự trù.
         </p>
       </div>
+      <SetlistBuilder
+        onSave={(next) => setIds([...new Set([...ids, ...next])])}
+      />
       <div className="playlist-toolbar">
         <a href={href("bai-hat")} className="btn primary">
           <Music2 size={17} />
@@ -101,6 +107,28 @@ export function Playlist({
           Xuất danh sách
         </button>
       </div>
+      <button
+        className="btn secondary"
+        disabled={!songs.length}
+        onClick={() =>
+          setShare(
+            songs
+              .map(
+                (e, i) =>
+                  `${i + 1}. ${e.title} — ${e.artist} · ${e.mode}\nĐộ khó/âm vực chưa xác minh\n${e.sources[0]?.url ?? ""}`,
+              )
+              .join("\n\n"),
+          )
+        }
+      >
+        Tạo nội dung chia sẻ playlist
+      </button>
+      {share && (
+        <label>
+          Metadata playlist để gửi nhóm
+          <textarea readOnly value={share} rows={6} />
+        </label>
+      )}
       <div className="playlist">
         {songs.map((e, i) => (
           <article className="song-row" key={e.id}>
