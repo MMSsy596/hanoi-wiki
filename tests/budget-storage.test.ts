@@ -1,10 +1,39 @@
 import {it,expect} from 'vitest';
-import {emptyBudget,planFingerprint,budgetSummary} from '../src/domain/budget';
+import {emptyBudget,planFingerprint,budgetSummary,budgetForAppend,appendedBudgetGate} from '../src/domain/budget';
 import {validBudgetDraft,parseBudgetJSON,cloneBudget} from '../src/domain/budgetStorage';
 import {packBudget,unpackBudget} from '../src/domain/budgetShare';
 import {validPlan,totals} from '../src/domain/engine';
 import type {Plan} from '../src/domain/types';
 const p:Plan={version:1,title:'Kèo test',date:'2026-10-20',people:6,stops:[{id:'s',entryId:'v',title:'Stop',start:600,duration:120,cost:[70000,70000],note:''}]};
+it('P1-01 exact intent replaces an empty draft and survives detailed transfers',async()=>{
+ const old={...p,people:4,stops:[]};const next={...p,people:3,constraints:{budgetPerPerson:333333}};
+ for(const initial of [undefined,{...emptyBudget(old),budgetValue:123}]) {
+  const {budget}=budgetForAppend(old,initial,next,{}, {budgetValue:1000001,budgetBasis:'group',strictBudget:true});
+  expect(budgetSummary(next,budget,[]).budget).toBe(1000001);
+  const envelope={schema:'chot-keo-budget-v1' as const,plan:next,budget};
+  expect(parseBudgetJSON(JSON.stringify(envelope))).toEqual(envelope);
+  expect(await unpackBudget(await packBudget(envelope))).toEqual(envelope);
+ }
+});
+it('P1-01 occupied plan preserves original group envelope with an explicit warning',()=>{
+ const d={...emptyBudget(p),budgetValue:1000001,budgetMode:'group' as const};
+ const next={...p,people:3};const {budget,warning}=budgetForAppend(p,d,next,{}, {budgetValue:99,budgetBasis:'group',strictBudget:true});
+ expect(warning).toContain('Giữ nguyên quỹ');expect(budgetSummary(next,budget,[]).budget).toBe(1000001);
+});
+it('preserves even the largest valid per-person envelope when group size changes',()=>{
+ const old={...p,people:100};const d={...emptyBudget(old),budgetValue:1000000000};const next={...old,people:3};
+ const {budget}=budgetForAppend(old,d,next);expect(validBudgetDraft(budget,next)).toBe(true);expect(budgetSummary(next,budget,[]).budget).toBe(100000000000);
+});
+it('P1-02 atomic append gate uses current spend, extras, people and selections',()=>{
+ const d={...emptyBudget(p),budgetValue:300000,budgetMode:'group' as const,stops:[{stopId:'s',entryId:'v',selections:[{id:'fixed',quantity:1,manual:{label:'Phí nhóm',unit:'per_group_service' as const,minVnd:250000,maxVnd:250000}}]}]};
+ for(const [cost,allowed] of [[100000,false],[50000,true]] as const){
+  const next={...p,people:1,stops:[...p.stops,{...p.stops[0],id:'new',entryId:'new',cost:[cost,cost] as [number,number]}]};
+  const {budget}=budgetForAppend(p,d,next);const gate=appendedBudgetGate(p,d,next,budget,[],true);
+  expect(gate.allowed).toBe(allowed);expect(gate.existingKnown).toEqual([250000,250000]);expect(gate.combinedKnown[1]).toBe(250000+cost);
+  const changed={...budget,extras:[{id:'extra',quantity:1,manual:{label:'Phí thêm',unit:'per_group_service' as const,minVnd:1,maxVnd:1}}]};
+  expect(appendedBudgetGate(p,d,next,changed,[],true).allowed).toBe(false);
+ }
+});
 it('v1 totals retain per-person meaning',()=>{expect(validPlan(p)).toBe(true);expect(totals(p).max).toBe(420000)});
 it('budget basis roundtrip preserves non-divisible group funds',()=>{
  const d={...emptyBudget(p),budgetValue:1200001,budgetMode:'group' as const,budgetBasis:'group' as const};

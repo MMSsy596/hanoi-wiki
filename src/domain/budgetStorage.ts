@@ -16,7 +16,7 @@ export function validSelection(s:unknown):boolean {
  return true;
 }
 export function validBudgetDraft(v:unknown,p:Plan):v is BudgetDraft {
- if(!validPlan(p)||!object(v)||!keys(v,['version','fingerprint','budgetMode','budgetBasis','budgetValue','calendar','ticketCounts','stops','extras'])||v.version!==1||v.fingerprint!==planFingerprint(p)||!['group','per_person'].includes(String(v.budgetMode))||(v.budgetBasis!==undefined&&!['group','per_person'].includes(String(v.budgetBasis)))||!integer(v.budgetValue)||!['ordinary','holiday','unknown'].includes(String(v.calendar))||!Array.isArray(v.stops)||v.stops.length>30||!Array.isArray(v.extras)||v.extras.length>60)return false;
+ if(!validPlan(p)||!object(v)||!keys(v,['version','fingerprint','budgetMode','budgetBasis','budgetValue','calendar','ticketCounts','stops','extras'])||v.version!==1||v.fingerprint!==planFingerprint(p)||!['group','per_person'].includes(String(v.budgetMode))||(v.budgetBasis!==undefined&&!['group','per_person'].includes(String(v.budgetBasis)))||!integer(v.budgetValue,(v.budgetBasis??v.budgetMode)==='group'?100000000000:1000000000)||!['ordinary','holiday','unknown'].includes(String(v.calendar))||!Array.isArray(v.stops)||v.stops.length>30||!Array.isArray(v.extras)||v.extras.length>60)return false;
  if(v.ticketCounts!==undefined&&(!object(v.ticketCounts)||!keys(v.ticketCounts,[...ticketClasses])||!ticketClasses.every(k=>integer((v.ticketCounts as Record<string,unknown>)[k],100))))return false;
  const ids=new Set<string>();const stopIds=new Set<string>();let count=0;
  const check=(rows:unknown[])=>rows.every(s=>{count++;if(!validSelection(s)||ids.has((s as {id:string}).id))return false;ids.add((s as {id:string}).id);return true;});
