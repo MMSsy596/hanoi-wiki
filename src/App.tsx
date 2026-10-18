@@ -86,12 +86,15 @@ export default function App() {
       // Giữ bản hợp lệ gần nhất nếu một trường nhập đang ở trạng thái chưa hoàn chỉnh.
       if (validPlan(plan)) {
         localStorage.setItem("ck:plan", JSON.stringify(plan));
-        if(importedBudget&&validBudgetDraft(importedBudget,plan))localStorage.setItem(budgetStorageKey,JSON.stringify(importedBudget));
       }
     } catch {
       setStorageWarning(true);
     }
-  }, [saved, playlist, plan,importedBudget]);
+  }, [saved, playlist, plan]);
+  useEffect(()=>{
+    // Đổi dự trù chỉ ghi sidecar, không ghi lại một Plan cũ khi storage vừa được nhập từ nơi khác.
+    if(importedBudget&&validBudgetDraft(importedBudget,plan))try{localStorage.setItem(budgetStorageKey,JSON.stringify(importedBudget));}catch{setStorageWarning(true);}
+  },[plan,importedBudget]);
   useEffect(() => {
     if (!toast) return;
     const id = setTimeout(() => setToast(""), 4000);
