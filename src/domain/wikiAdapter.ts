@@ -33,6 +33,7 @@ export function toWikiEntry(e: Entry): WikiEntry {
       verifiedCapacity: e.verifiedCapacity ?? null,
       categoryIds: e.categoryIds ?? [],
       point: e.point,
+      geoVerification: e.geoVerification,
       geoQuality: e.geoQuality ?? "approximate",
       pointQuality: e.pointQuality ?? "neighborhood",
       precisionMeters: e.precisionMeters,

@@ -1,6 +1,6 @@
 import { timerRemaining } from "../domain/timer";
 import { entryRelations } from "../domain/scenarios";
-import { evidenceWarnings, sourceTypeLabels } from "../domain/evidence";
+import { evidenceWarnings, sourceTypeLabels, geoLabel } from "../domain/evidence";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -296,6 +296,7 @@ export function Detail({
                 <p>{e.address}</p>
                 <p className="muted">Khu vực quen gọi: {e.area}</p>
                 <MapLink entry={e} />
+                <p>{geoLabel(e)}</p>
                 <Notice>
                   Đã đối chiếu tên/địa chỉ qua nguồn website. Pin xấp xỉ; chưa
                   khảo sát thực địa. Kiểm tra giá và lịch hoạt động trước khi

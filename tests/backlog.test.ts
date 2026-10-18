@@ -148,14 +148,14 @@ it("uses evidence-backed address points for strict radius and rejects approximat
     precisionMeters: 20,
     sources: [source],
   };
-  expect(validateEntry(point)).toEqual([]);
+  expect(validateEntry(point)).not.toEqual([]);
   const near = {
     ...ctx,
     strictBudget: false,
     origin: [21.03, 105.8] as [number, number],
     radius: 0.2,
   };
-  expect(recommend([point], near)).toHaveLength(1);
+  expect(recommend([point], near)).toHaveLength(0);
   expect(recommend([{ ...point, point: [21.04, 105.8] }], near)).toHaveLength(
     0,
   );

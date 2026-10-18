@@ -1,5 +1,18 @@
 export type Kind = "activity" | "game" | "song" | "venue";
 export type Space = "indoor" | "outdoor" | "either";
+export interface GeoVerification {
+  venueId: string;
+  point: [number, number];
+  status: 'candidate' | 'review_required' | 'verified' | 'rejected';
+  pointType: 'entrance' | 'specific_poi' | 'address_point' | 'building' | 'area_centroid';
+  method: 'on_site' | 'operator_location' | 'official_map' | 'osm_candidate' | 'geocoded_address';
+  precisionMeters: number | null;
+  evidence: {url: string; checkedAt: string; supports: 'exact_point' | 'address' | 'entrance' | 'building'; note?: string}[];
+  reviewedAt?: string;
+  reviewer?: string;
+  reviewNotes?: string;
+  reviewAfterDays: number;
+}
 export interface Source {
   label: string;
   url: string;
@@ -54,6 +67,7 @@ export interface LegacyWikiFields {
   address?: string;
   point?: [number, number];
   geoQuality?: "approximate" | "verified";
+  geoVerification?: GeoVerification;
   sources: Source[];
   updated: string;
 }
@@ -103,6 +117,7 @@ export interface ActivityEntry extends WikiBase {
   tips: string[];
 }
 export interface VenueEntry extends WikiBase {
+  geoVerification?: GeoVerification;
   kind: "venue";
   address: string;
   area: string;
