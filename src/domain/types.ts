@@ -71,6 +71,7 @@ export type WikiBase = Pick<
   | "status"
   | "sources"
   | "updated"
+  | "categoryIds"
 >;
 export interface SongEntry extends WikiBase {
   kind: "song";

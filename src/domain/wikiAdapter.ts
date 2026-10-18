@@ -11,6 +11,7 @@ export function toWikiEntry(e: Entry): WikiEntry {
     status: e.status,
     sources: e.sources,
     updated: e.updated,
+    categoryIds: e.categoryIds,
   };
   if (e.kind === "song")
     return {
