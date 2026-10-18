@@ -1,4 +1,6 @@
 import { evidenceWarnings } from "../src/domain/evidence.ts";
+import {priceQuotes} from '../src/data/priceQuotes.ts';
+import {quoteErrors,quoteConflicts} from '../src/domain/pricing.ts';
 import { geoClaimErrors } from '../src/domain/evidence.ts';
 import { geoVerifications } from '../src/data/geoVerifications.ts';
 import { entryRelations, scenarios } from "../src/domain/scenarios.ts";
@@ -6,6 +8,12 @@ import { catalog, collections } from "../src/data/catalog.ts";
 import { validateEntry } from "../src/domain/engine.ts";
 const errors: string[] = [];
 const ids = new Set<string>();
+const quoteIds=new Set<string>();
+for(const q of priceQuotes) {
+ if(quoteIds.has(q.quoteId)||!catalog.some(e=>e.id===q.venueId&&e.kind==='venue'))errors.push('Quote trùng hoặc thiếu venue: '+q.quoteId);
+ quoteIds.add(q.quoteId);errors.push(...quoteErrors(q).map(s=>q.quoteId+': '+s));
+ if(quoteConflicts(q,priceQuotes).length)errors.push(q.quoteId+': quote giá xung đột cùng điều kiện');
+}
 const claimIds = new Set<string>();
 for (const g of geoVerifications) {
  if (claimIds.has(g.venueId) || !catalog.some(e=>e.id===g.venueId && e.kind==='venue')) errors.push('Claim trùng hoặc thiếu venue: '+g.venueId);

@@ -69,3 +69,7 @@ it('rejects invalid counts, cohort totals and insecure source',()=>{
  expect(quoteErrors({...q,sourceUrl:'javascript:alert(1)'},'2026-10-18')).not.toEqual([]);
 });
 it('split conserves every VND with deterministic remainder',()=>{expect(splitEvenly(10,3)).toEqual([4,3,3]);expect(splitEvenly(100,6).reduce((a,b)=>a+b,0)).toBe(100)});
+it('conflicting published rates are held even when only one is selected',()=>{
+ const r=estimateStopCost([s],[q,{...q,quoteId:'conflict',minVnd:80000,maxVnd:80000}],c);
+ expect(r.unknownItems[0].reason).toContain('xung đột');expect(r.completeness).toBe('unknown');
+});
