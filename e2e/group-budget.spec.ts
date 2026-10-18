@@ -81,6 +81,22 @@ test('P1-02 rechecks the current sidecar atomically when it changes after genera
  await add.click();
  await expect(page.getByRole('status').filter({hasText:'Kèo đã thay đổi. Tạo lại gợi ý'})).toBeVisible();
  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('ck:plan')!).stops.length)).toBe(0);
+ await expect(page.getByText('Đã thêm phương án này',{exact:true})).toHaveCount(0);
+ await page.getByRole('button',{name:'Ghép phác thảo theo lựa chọn'}).click();
+ await expect(page.getByRole('button',{name:'Thêm cả phác thảo vào kèo'}).first()).toBeEnabled();
+});
+test('P1-03 zero quantity cannot turn unknown venue into a strict-budget option',async({page})=>{
+ await openSeededPlan(page);const budget=page.locator('.group-budget');
+ await budget.locator('details summary').first().click();
+ await budget.getByRole('button',{name:'Thêm dự trù thủ công',exact:true}).click();
+ await budget.getByRole('combobox',{name:'Đơn vị khoản 1'}).selectOption('per_item');
+ await budget.getByRole('spinbutton',{name:'Đơn giá tối thiểu khoản 1'}).fill('50000');
+ await budget.getByRole('spinbutton',{name:'Đơn giá tối đa khoản 1'}).fill('50000');
+ await budget.getByRole('spinbutton',{name:'Số lượng khoản 1'}).fill('0');
+ await expect(budget.getByRole('status')).toContainText('1 khoản chưa rõ');
+ await page.getByRole('link',{name:'Chốt kèo',exact:true}).first().click();
+ await page.getByRole('button',{name:'Ghép phác thảo theo lựa chọn'}).click();
+ await expect(page.getByRole('button',{name:'Thêm cả phác thảo vào kèo'})).toHaveCount(0);
 });
 test('unit costs recompute without multiplying group fees; b1 remains readonly and clones breakdown',async({page})=>{
  await openSeededPlan(page);const budget=page.locator('.group-budget');

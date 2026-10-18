@@ -29,3 +29,14 @@ Kết quả fresh và SHA được ghi trong PR19 sau khi cập nhật stack. B�
 Các gate bắt buộc: npm ci; npm test; check:data; check:geo; review:content; stage:quotes; build; root browser; Chromium/Firefox/WebKit; Pages subpath; full artifact manifest qua HTTP. Browser automation không thay UAT thiết bị thật hoặc xác nhận nguồn giá.
 
 Human review độc lập và quyền merge/phát hành vẫn cần maintainer. iPhone/Android thật, Zalo/Messenger, khảo sát giá/geo/capacity, staging và production cho SHA mới là HOLD/NOT_RUN. Không báo các mục này PASS từ kết quả CI.
+
+## Post-fix review tại 8d51f4c — P1-03 và P2-06
+
+Baseline refresh: HEAD/origin PR19 cùng 8d51f4c, working tree sạch; 119 unit tests đạt trước khi sửa. Phạm vi theo HANOI_WIKI_POST_FIX_REVIEW_8D51F4C.md, không mở lại các finding đã đóng nếu không có bằng chứng mới.
+
+- P1-03 RED: 3 unit tests thất bại vì `unknownItems=[]` khi không có khoản active hoặc quantity 0, và mixed known+zero bị complete. Browser RED hiển thị 0 khoản chưa rõ thay vì 1. Fix: quantity 0 không cộng tiền và vẫn đánh dấu phạm vi chi phí chưa xác nhận; danh sách trống tạo unknown rõ ràng. Lớp tổng bảo vệ thêm nếu estimate chưa complete mà không có unknownItems. Strict preview/gate cuối cùng dùng cùng phép tổng nên không nhận venue chưa có giá như miễn phí. Mixed giữ phần tiền đã biết và trạng thái partial; quote miễn phí đã duyệt với quantity dương vẫn complete. Không thêm cờ xác nhận phạm vi hoặc đổi schema v1/b1.
+- P2-06 RED: component thật nhận callback false nhưng vẫn khóa nút/hiện đã thêm. Callback nay trả boolean xuyên App → Planner → ScenarioProposals, gồm các nhánh giới hạn số stop/giờ/ngân sách/revision. Chỉ ghi trạng thái added khi true. Toast lý do từ App vẫn giữ; tạo lại gợi ý sau từ chối vẫn dùng được. Test fixture tách khỏi production bundle kiểm false/true mà không phụ thuộc việc App remount danh sách; luồng App thật tiếp tục kiểm không ghi kèo khi revision đổi.
+- Ruling về hành vi: quantity 0 vẫn là bỏ khoản khỏi phép tính, nhưng không chứng nhận đã đủ chi phí tại venue. Muốn bỏ một khoản tùy chọn khỏi phạm vi, xóa dòng đó; quote 0đ active vẫn khác quantity 0. Giữ bảo thủ khi còn dòng không chọn, tránh tự giả định miễn phí.
+- Advisory về fallback checkedAt: chưa thay đổi ngày nghiên cứu hoặc nâng bất kỳ candidate nào thành approved. Ngày packet không được dùng thay evidence per-offer để duyệt; registry trống và hàng chờ vẫn HUMAN_REVIEW_REQUIRED. E2E với quote thật đã duyệt là gate của đợt duyệt giá đầu tiên, chưa được báo PASS.
+
+Kiểm tra bắt buộc của đợt này: npm ci, toàn bộ unit/browser, check:data/geo, content review, stage:quotes, root/Pages build, ba engine và full manifest qua HTTP. Số lượng và SHA fresh được ghi trong PR19; các kết quả cũ ở phần trên là lịch sử. Không merge/deploy hoặc tự duyệt giá/geo/settings/secrets.
