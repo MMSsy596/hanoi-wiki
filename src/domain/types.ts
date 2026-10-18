@@ -5,10 +5,25 @@ export interface Source {
   url: string;
   checked: string;
   scope: string;
+  evidence?: SourceEvidence;
 }
-export interface Entry {
+export interface SourceEvidence {
+  sourceType: "official" | "operator" | "directory" | "editorial" | "firsthand";
+  checkedAt: string;
+  supportsFacts: (
+    | "name"
+    | "address"
+    | "service"
+    | "price"
+    | "hours"
+    | "geo"
+    | "capacity"
+  )[];
+  verification: "unknown" | "sourced" | "directly_confirmed";
+  reviewAfterDays: number;
+}
+export interface LegacyWikiFields {
   id: string;
-  kind: Kind;
   title: string;
   summary: string;
   topic: string;
@@ -18,6 +33,12 @@ export interface Entry {
   emoji: string;
   color: string;
   people: [number, number];
+  suggestedGroupSize?: [number, number];
+  verifiedCapacity?: number | null;
+  pointQuality?: "neighborhood" | "address";
+  precisionMeters?: number;
+  parentVenueId?: string;
+  difficulty?: "unknown";
   duration: number;
   cost: [number, number] | null;
   space: Space;
@@ -36,7 +57,78 @@ export interface Entry {
   sources: Source[];
   updated: string;
 }
+// Dạng phẳng chỉ dùng làm adapter hiển thị/import v1, không phải mô hình nghiệp vụ mới.
+export type Entry = LegacyWikiFields & { kind: Kind };
+export type WikiBase = Pick<
+  LegacyWikiFields,
+  | "id"
+  | "title"
+  | "summary"
+  | "topic"
+  | "tags"
+  | "emoji"
+  | "color"
+  | "status"
+  | "sources"
+  | "updated"
+  | "categoryIds"
+>;
+export interface SongEntry extends WikiBase {
+  kind: "song";
+  artist: string;
+  era: string;
+  mode: string;
+  difficulty: "unknown";
+  estimatedMinutes: number;
+}
+export interface GameEntry extends WikiBase {
+  kind: "game";
+  groupSize: [number, number];
+  estimatedMinutes: number;
+  budgetPerPerson: [number, number] | null;
+  space: Space;
+  minAge: number;
+  instructions: string[];
+  tips: string[];
+  props: string[];
+}
+export interface ActivityEntry extends WikiBase {
+  kind: "activity";
+  groupSize: [number, number];
+  estimatedMinutes: number;
+  budgetPerPerson: [number, number] | null;
+  space: Space;
+  minAge: number;
+  instructions: string[];
+  tips: string[];
+}
+export interface VenueEntry extends WikiBase {
+  kind: "venue";
+  address: string;
+  area: string;
+  suggestedGroupSize: [number, number];
+  verifiedCapacity: number | null;
+  categoryIds: string[];
+  point?: [number, number];
+  geoQuality: "approximate" | "verified";
+  pointQuality: "neighborhood" | "address";
+  precisionMeters?: number;
+  parentVenueId?: string;
+  availability?: "seasonal";
+  suggestedMinutes: number;
+  pricePerPerson: [number, number] | null;
+  space: Space;
+  minAge: number;
+  tips: string[];
+}
+export type WikiEntry = SongEntry | GameEntry | ActivityEntry | VenueEntry;
+export interface VenueBuilding {
+  id: string;
+  title: string;
+  address: string;
+}
 export interface Context {
+  exploreUnknownCapacity?: boolean;
   categoryId?: string;
   people: number;
   budget: number;
@@ -65,4 +157,9 @@ export interface Plan {
   date: string;
   people: number;
   stops: Stop[];
+  constraints?: {
+    budgetPerPerson?: number;
+    bufferMinutes?: number;
+    minutes?: number;
+  };
 }

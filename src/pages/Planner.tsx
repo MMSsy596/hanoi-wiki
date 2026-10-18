@@ -1,5 +1,9 @@
+import { packPlan, unpackPlan } from "../domain/share";
+import { outlinePlan, scenarios } from "../domain/scenarios";
+import { recommendationGroups } from "../domain/discovery";
+import { planWarnings, reorderStops } from "../domain/planSafety";
 import { CategorySelect } from "../components/CategorySelect";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -34,8 +38,14 @@ const inputInteger = (value: string, min: number, max: number) =>
 export function Planner({
   onAdd,
   onToast,
+  onAppendOutline,
 }: {
-  onAdd: (e: Entry, people?: number) => void;
+  onAppendOutline?: (
+    entries: Entry[],
+    people: number,
+    constraints: Plan["constraints"],
+  ) => void;
+  onAdd: (e: Entry, people?: number, constraints?: Plan["constraints"]) => void;
   onToast: (s: string) => void;
 }) {
   const [context, setContext] = useState<Context>({
@@ -50,12 +60,21 @@ export function Planner({
     strictBudget: true,
   });
   const [show, setShow] = useState(false);
+  const [explore, setExplore] = useState(false);
   const [gps, setGps] = useState("");
+  const [scenario, setScenario] = useState("rain");
+  const [outline, setOutline] = useState<ReturnType<typeof outlinePlan>>();
   const patch = (v: Partial<Context>) => {
     setContext((c) => ({ ...c, ...v }));
     setShow(false);
+    setExplore(false);
+    setOutline(undefined);
   };
-  const suggestions = useMemo(() => recommend(catalog, context), [context]);
+  const groups = useMemo(
+    () => recommendationGroups(catalog, context),
+    [context],
+  );
+  const suggestions = groups.strict;
   function locate() {
     if (!navigator.geolocation) {
       setGps("Trình duyệt chưa hỗ trợ vị trí. Chọn khu vực thủ công nhé.");
@@ -85,6 +104,7 @@ export function Planner({
           onSubmit={(e) => {
             e.preventDefault();
             setShow(true);
+            if (!context.strictBudget) setExplore(true);
           }}
         >
           <h2>
@@ -212,7 +232,10 @@ export function Planner({
             <input
               type="checkbox"
               checked={context.strictBudget}
-              onChange={(e) => patch({ strictBudget: e.target.checked })}
+              onChange={(e) => {
+                patch({ strictBudget: e.target.checked });
+                setExplore(!e.target.checked);
+              }}
             />
             Chỉ nhận ý tưởng có dự trù trong ngân sách
           </label>
@@ -257,6 +280,80 @@ export function Planner({
           <h2>
             <span className="step-dot">2</span>Chọn ý tưởng, tạo kỷ niệm
           </h2>
+          <section className="panel">
+            <h3>Gợi ý kèo 2–3 điểm</h3>
+            <p>
+              <a className="text-link" href={href("binh-chon")}>
+                Cả hội chưa thống nhất? Bình chọn trên cùng thiết bị →
+              </a>
+            </p>
+            <label>
+              Bối cảnh cuộc hẹn
+              <select
+                value={scenario}
+                onChange={(e) => {
+                  setScenario(e.target.value);
+                  setOutline(undefined);
+                }}
+              >
+                {scenarios.map((s) => (
+                  <option value={s.id} key={s.id}>
+                    {s.title}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button
+              className="btn secondary"
+              onClick={() =>
+                setOutline(outlinePlan(catalog, context, scenario, explore))
+              }
+            >
+              Ghép phác thảo theo lựa chọn
+            </button>
+            {outline && (
+              <>
+                <ol>
+                  {outline.stops.map((e) => (
+                    <li key={e.id}>
+                      {e.title} · {e.duration} phút dự trù{" "}
+                      <button
+                        className="text-link"
+                        onClick={() =>
+                          onAdd(e, context.people, {
+                            budgetPerPerson: context.budget,
+                            minutes: context.minutes,
+                            bufferMinutes: 15,
+                          })
+                        }
+                      >
+                        Thêm điểm này vào kèo
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+                {outline.warnings.map((w) => (
+                  <p key={w} className="muted">
+                    {w}
+                  </p>
+                ))}
+                {onAppendOutline && outline.stops.length > 0 && (
+                  <button
+                    className="btn primary"
+                    onClick={() =>
+                      onAppendOutline(outline.stops, context.people, {
+                        budgetPerPerson: context.budget,
+                        minutes: context.minutes,
+                        bufferMinutes: 15,
+                      })
+                    }
+                  >
+                    Thêm cả phác thảo vào kèo
+                  </button>
+                )}
+              </>
+            )}
+          </section>
           {!show ? (
             <div className="planner-wait">
               <span>✳</span>
@@ -275,12 +372,13 @@ export function Planner({
             <>
               <div className="results-bar">
                 <span>
-                  <strong>{suggestions.length}</strong> ý tưởng khớp ràng buộc
+                  <strong>{suggestions.length}</strong> ý tưởng có dự trù trong
+                  ngân sách · {groups.exploratory.length} lựa chọn cần xác nhận
                 </span>
                 <a href={href("keo")}>Xem kèo của mình →</a>
               </div>
               {!suggestions.length ? (
-                <Empty text="Chưa có dữ liệu đủ điều kiện. Thử đổi không gian, tăng thời lượng hoặc cho phép mục chưa rõ giá. Tụi mình không tự nới điều kiện của bạn." />
+                <Empty text="Chưa có ý tưởng đáp ứng đủ ràng buộc đã biết. Quán chưa có giá hoặc sức chứa không nằm trong danh sách theo ngân sách. Bấm chế độ khám phá bên dưới để xem riêng, không tự nới điều kiện." />
               ) : (
                 suggestions.slice(0, 12).map(({ entry: e, reasons }, i) => (
                   <article className="suggestion-card" key={e.id}>
@@ -306,7 +404,11 @@ export function Planner({
                       <button
                         className="text-link"
                         onClick={() => {
-                          onAdd(e, context.people);
+                          onAdd(e, context.people, {
+                            budgetPerPerson: context.budget,
+                            minutes: context.minutes,
+                            bufferMinutes: 15,
+                          });
                         }}
                       >
                         <Plus size={15} />
@@ -315,6 +417,58 @@ export function Planner({
                     </div>
                   </article>
                 ))
+              )}
+              {groups.exploratory.length > 0 && (
+                <section className="panel" aria-label="Khám phá cần xác nhận">
+                  <h3>
+                    {groups.exploratory.length} lựa chọn chưa đủ giá / sức chứa
+                  </h3>
+                  {!explore ? (
+                    <button
+                      className="btn secondary"
+                      onClick={() => setExplore(true)}
+                    >
+                      Xem địa điểm chưa xác nhận giá
+                    </button>
+                  ) : (
+                    <>
+                      <p className="warning">
+                        Đây là lựa chọn để tìm hiểu. Chưa bảo đảm ngân sách hoặc
+                        sức chứa; cần liên hệ trước khi chốt.
+                      </p>
+                      {groups.exploratory
+                        .slice(0, 12)
+                        .map(({ entry: e, reasons }) => (
+                          <article className="suggestion-card" key={e.id}>
+                            <div>
+                              <h3>
+                                <a href={href(`chi-tiet/${e.id}`)}>
+                                  {e.emoji} {e.title}
+                                </a>
+                              </h3>
+                              <ul>
+                                {reasons.map((r) => (
+                                  <li key={r}>{r}</li>
+                                ))}
+                              </ul>
+                              <button
+                                className="text-link"
+                                onClick={() =>
+                                  onAdd(e, context.people, {
+                                    budgetPerPerson: context.budget,
+                                    minutes: context.minutes,
+                                    bufferMinutes: 15,
+                                  })
+                                }
+                              >
+                                Thêm vào lịch trình
+                              </button>
+                            </div>
+                          </article>
+                        ))}
+                    </>
+                  )}
+                </section>
               )}
               {context.origin && context.radius && (
                 <Notice>
@@ -344,8 +498,10 @@ export function PlanPage({
   const [share, setShare] = useState(""),
     [expense, setExpense] = useState(""),
     [payers, setPayers] = useState("");
+  const [dragIndex, setDragIndex] = useState<number | null>(null);
   const total = totals(plan),
-    errors = planErrors(plan);
+    errors = planErrors(plan),
+    warnings = planWarnings(plan, catalog);
   const patchStop = (id: string, p: Partial<Stop>) =>
     setPlan({
       ...plan,
@@ -354,23 +510,16 @@ export function PlanPage({
   function move(i: number, delta: number) {
     const list = [...plan.stops];
     [list[i], list[i + delta]] = [list[i + delta], list[i]];
-    let start = Math.min(...plan.stops.map((s) => s.start));
-    setPlan({
-      ...plan,
-      stops: list.map((s) => {
-        const next = { ...s, start };
-        start += s.duration + 15;
-        return next;
-      }),
-    });
+    setPlan({ ...plan, stops: reorderStops(plan.stops, i, delta) });
   }
+
   async function sharePlan() {
     if (errors.length) {
       onToast("Sửa các thời gian trùng trước khi chia sẻ nhé.");
       return;
     }
-    const encoded = encodePlan(plan);
-    if (encoded.length > 18000) {
+    const encoded = await packPlan(plan);
+    if (encoded.length > 4000) {
       onToast("Kèo quá dài để chia sẻ bằng link. Hãy xuất JSON.");
       return;
     }
@@ -462,11 +611,93 @@ export function PlanPage({
               </label>
             </div>
           </div>
+          {!shared && (
+            <div className="panel form-grid">
+              <label>
+                Ngân sách cả buổi / người (đ)
+                <input
+                  type="number"
+                  min="0"
+                  max="100000000"
+                  value={plan.constraints?.budgetPerPerson ?? ""}
+                  onChange={(e) =>
+                    setPlan({
+                      ...plan,
+                      constraints: {
+                        ...plan.constraints,
+                        budgetPerPerson:
+                          e.target.value === ""
+                            ? undefined
+                            : inputInteger(e.target.value, 0, 100000000),
+                      },
+                    })
+                  }
+                />
+              </label>
+              <label>
+                Khoảng đệm tự nhập (phút, không phải ETA)
+                <input
+                  type="number"
+                  min="0"
+                  max="240"
+                  value={plan.constraints?.bufferMinutes ?? 15}
+                  onChange={(e) =>
+                    setPlan({
+                      ...plan,
+                      constraints: {
+                        ...plan.constraints,
+                        bufferMinutes: inputInteger(e.target.value, 0, 240),
+                      },
+                    })
+                  }
+                />
+              </label>
+              <button
+                className="btn secondary"
+                onClick={() =>
+                  setPlan({
+                    ...plan,
+                    stops: [...plan.stops].sort((a, b) => a.start - b.start),
+                  })
+                }
+              >
+                Sắp điểm dừng theo giờ
+              </button>
+            </div>
+          )}
+          {warnings.length > 0 && (
+            <div className="warning" role="status">
+              <strong>Cần kiểm tra trước khi chốt</strong>
+              <ul>
+                {warnings.map((w) => (
+                  <li key={w}>{w}</li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="timeline">
             {plan.stops.map((s, i) => {
               const entry = catalog.find((e) => e.id === s.entryId);
               return (
-                <article className="stop-card" key={s.id}>
+                <article
+                  className="stop-card"
+                  key={s.id}
+                  draggable={!shared}
+                  onDragStart={() => setDragIndex(i)}
+                  onDragOver={(e) => {
+                    if (!shared) e.preventDefault();
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    if (!shared && dragIndex !== null && dragIndex !== i) {
+                      const list = [...plan.stops];
+                      const [item] = list.splice(dragIndex, 1);
+                      list.splice(i, 0, item);
+                      setPlan({ ...plan, stops: list });
+                    }
+                    setDragIndex(null);
+                  }}
+                >
                   <div className="stop-index">{i + 1}</div>
                   <div className="stop-top">
                     <span>
@@ -736,6 +967,23 @@ export function PlanPage({
               </label>
             )}
           </div>
+          <button
+            className="btn secondary"
+            onClick={() =>
+              download(
+                "keo-chia-se.txt",
+                `${plan.title} · ${plan.date} · ${plan.people} người\n` +
+                  plan.stops
+                    .map((s) => `${time(s.start)} ${s.title} — ${s.note}`)
+                    .join("\n") +
+                  "\n" +
+                  warnings.join("\n"),
+                "text/plain",
+              )
+            }
+          >
+            Xuất nội dung gửi nhóm
+          </button>
           <div className="panel split-panel">
             <h3>Chia tiền nhanh</h3>
             <p className="muted">
@@ -787,7 +1035,18 @@ export function SharedPlan({
   setPlan: (p: Plan) => void;
   onToast: (s: string) => void;
 }) {
-  const p = decodePlan(token);
+  const [p, setP] = useState<Plan | null | undefined>(undefined);
+  useEffect(() => {
+    let active = true;
+    setP(undefined);
+    void unpackPlan(token).then((next) => {
+      if (active) setP(next);
+    });
+    return () => {
+      active = false;
+    };
+  }, [token]);
+  if (p === undefined) return <p role="status">Đang đọc lịch trình…</p>;
   return p ? (
     <PlanPage plan={p} setPlan={setPlan} onToast={onToast} shared />
   ) : (

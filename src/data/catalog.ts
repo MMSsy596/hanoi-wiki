@@ -1,4 +1,8 @@
-import type { Entry, Kind, Source } from "../domain/types";
+import { toWikiEntry } from "../domain/wikiAdapter.ts";
+import { extraSongRows } from "./songExpansion.ts";
+import { extraGameRows } from "./gameExpansion.ts";
+import { legacyEvidence } from "../domain/evidence.ts";
+import type { Entry, Kind, Source, LegacyWikiFields } from "../domain/types";
 import { categories, categoryGroups, legacyCategories } from "./taxonomy.ts";
 import { venueSeeds } from "./venueSeeds.ts";
 export const areas = [
@@ -77,9 +81,9 @@ export const kindLabels: Record<Kind, string> = {
   venue: "Địa điểm",
 };
 const date = "2026-10-18";
-function base(
+function base<K extends Kind>(
   id: string,
-  kind: Kind,
+  kind: K,
   title: string,
   summary: string,
   topic: string,
@@ -91,7 +95,7 @@ function base(
   space: Entry["space"],
   steps: string[],
   tips: string[],
-): Entry {
+): LegacyWikiFields & { kind: K } {
   return {
     id,
     kind,
@@ -552,6 +556,7 @@ type GameRow = [
   string[],
 ];
 const gameRows: GameRow[] = [
+  ...extraGameRows,
   [
     "twenty-questions",
     "20 câu hỏi đoán đồ vật",
@@ -895,6 +900,7 @@ const games = gameRows.map((r) => ({
   props: r[5],
 }));
 const songRows = [
+  ...extraSongRows,
   ["nang-tho", "Nàng thơ", "Hoàng Dũng", "2k", "solo", "chill"],
   [
     "cu-chill-thoi",
@@ -1031,41 +1037,48 @@ const songRows = [
     "hoài niệm",
   ],
 ];
-const songs = songRows.map(([id, title, artist, era, mode, mood]) => ({
-  ...base(
-    id,
-    "song",
-    title,
-    `${artist} · ${mode} · Quen thuộc với thế hệ ${era}.`,
-    "karaoke",
-    "🎵",
-    [mood, era, mode, "karaoke"],
-    [1, 30],
-    5,
-    null,
-    "indoor",
-    [
-      "Tìm bản phát hợp pháp của nghệ sĩ để nghe và chọn tông phù hợp.",
-      "Xếp bài luân phiên trong playlist, thống nhất ai hát phần nào.",
+const songs = songRows.map(
+  ([id, title, artist, era, mode, mood, metadataUrl]) => ({
+    ...base(
+      id,
+      "song",
+      title,
+      `${artist} · ${mode} · Quen thuộc với thế hệ ${era}.`,
+      "karaoke",
+      "🎵",
+      [mood, era, mode, "karaoke"],
+      [1, 30],
+      5,
+      null,
+      "indoor",
+      [
+        "Tìm bản phát hợp pháp của nghệ sĩ để nghe và chọn tông phù hợp.",
+        "Xếp bài luân phiên trong playlist, thống nhất ai hát phần nào.",
+      ],
+      [
+        "Thế hệ chỉ là gợi ý biên tập, không giới hạn người nghe.",
+        "Chưa kiểm chứng âm vực/độ khó; không mặc định bài dễ hát.",
+      ],
+    ),
+    artist,
+    era,
+    mode,
+    sources: [
+      {
+        label: metadataUrl
+          ? "Apple Music — metadata bản phát"
+          : "Tìm trên YouTube",
+        url:
+          metadataUrl ??
+          `https://www.youtube.com/results?search_query=${encodeURIComponent(title + " " + artist + " official")}`,
+        checked: date,
+        scope: metadataUrl
+          ? "Tên bài/nghệ sĩ đối chiếu metadata Apple iTunes Search API. Thế hệ/cách hát/mood là biên tập; chưa xác minh âm vực, độ khó hoặc thời lượng."
+          : "Liên kết tìm bản chính thức; không phải bằng chứng độ khó hoặc bản quyền mọi kết quả.",
+      },
     ],
-    [
-      "Thế hệ chỉ là gợi ý biên tập, không giới hạn người nghe.",
-      "Chưa kiểm chứng âm vực/độ khó; không mặc định bài dễ hát.",
-    ],
-  ),
-  artist,
-  era,
-  mode,
-  sources: [
-    {
-      label: "Tìm trên YouTube",
-      url: `https://www.youtube.com/results?search_query=${encodeURIComponent(title + " " + artist + " official")}`,
-      checked: date,
-      scope:
-        "Liên kết tìm bản chính thức; không phải bằng chứng độ khó hoặc bản quyền mọi kết quả.",
-    },
-  ],
-}));
+  }),
+);
 function source(
   label: string,
   url: string,
@@ -1616,6 +1629,13 @@ const venueRows: VenueRow[] = [
     ),
   ],
 ];
+const buildingIds: Record<string, string> = {
+  "manwah-times-city": "times-city",
+  "gogi-times-city": "times-city",
+  "winmart-times-city": "times-city",
+  "gogi-royal-city": "royal-city",
+  "winmart-royal-city": "royal-city",
+};
 const venues = venueRows.map((r) => ({
   ...base(
     r[0],
@@ -1641,6 +1661,11 @@ const venues = venueRows.map((r) => ({
       ...(r[10]?.tips ?? []),
     ],
   ),
+  parentVenueId:
+    r[4].includes("Vincom Center Phạm Ngọc Thạch") &&
+    r[0] !== "vincom-pham-ngoc-thach"
+      ? "vincom-pham-ngoc-thach"
+      : buildingIds[r[0]],
   area: r[3],
   categoryIds: r[10]?.categoryIds ?? legacyCategories(r[0], r[7]),
   availability: r[10]?.availability,
@@ -1649,7 +1674,27 @@ const venues = venueRows.map((r) => ({
   geoQuality: "approximate" as const,
   sources: [r[9]],
 }));
-export const catalog: Entry[] = [...activities, ...games, ...songs, ...venues];
+export const catalog: Entry[] = [
+  ...activities,
+  ...games,
+  ...songs,
+  ...venues,
+].map((e) => ({
+  ...e,
+  ...(e.kind === "venue"
+    ? {
+        suggestedGroupSize: e.people,
+        verifiedCapacity: null,
+        pointQuality: "neighborhood" as const,
+      }
+    : {}),
+  ...(e.kind === "song" ? { difficulty: "unknown" as const } : {}),
+  sources: e.sources.map((s: Source) => ({
+    ...s,
+    evidence: s.evidence ?? legacyEvidence(s, e.kind === "venue"),
+  })),
+}));
+export const wikiCatalog = catalog.map(toWikiEntry);
 export const collections = [
   {
     id: "rain",

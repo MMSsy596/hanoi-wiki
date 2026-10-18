@@ -39,6 +39,15 @@ export function Places({
         ),
     [query, area, origin, category],
   );
+  const clusters = Array.from(
+    entries
+      .reduce((map, e) => {
+        const key = e.point!.join(",");
+        map.set(key, [...(map.get(key) ?? []), e]);
+        return map;
+      }, new Map<string, Entry[]>())
+      .values(),
+  );
   const current = entries.find((e) => e.id === selected) ?? entries[0];
   function locate() {
     if (!navigator.geolocation) {
@@ -218,11 +227,33 @@ export function Places({
               <text x="55" y="150" fill="#738878" fontSize="12">
                 Cầu Giấy
               </text>
-              {entries.map((e, i) => {
+              {clusters.map((cluster, i) => {
+                const e =
+                  cluster.find((e) => e.id === current?.id) ?? cluster[0];
+                const activate = () =>
+                  setSelected(
+                    cluster[
+                      (cluster.findIndex((x) => x.id === current?.id) + 1) %
+                        cluster.length
+                    ].id,
+                  );
                 const x = ((e.point![1] - 105.75) / 0.15) * 480 + 20,
                   y = ((21.09 - e.point![0]) / 0.13) * 430 + 25;
                 return (
-                  <g key={e.id} transform={`translate(${x},${y})`}>
+                  <g
+                    key={e.id}
+                    transform={`translate(${x},${y})`}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Chọn cụm ${cluster.length} địa điểm gần ${e.title}`}
+                    onClick={activate}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        activate();
+                      }
+                    }}
+                  >
                     <circle
                       r={current?.id === e.id ? 22 : 17}
                       fill={current?.id === e.id ? "#d87951" : "#205947"}
@@ -236,7 +267,7 @@ export function Places({
                       fontSize="13"
                       fontWeight="bold"
                     >
-                      {i + 1}
+                      {cluster.length > 1 ? `${cluster.length}+` : i + 1}
                     </text>
                   </g>
                 );

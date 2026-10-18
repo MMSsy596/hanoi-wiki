@@ -1,3 +1,4 @@
+import { hasFact, sourceErrors, trustedGeo } from "./evidence.ts";
 import { categories, matchesCategory } from "../data/taxonomy.ts";
 import type { Context, Entry, Plan, Stop } from "./types";
 export const normalize = (s: string) =>
@@ -80,11 +81,15 @@ export function distanceKm(a: [number, number], b: [number, number]) {
 }
 export function recommend(entries: Entry[], c: Context) {
   if (
-    ![c.people, c.budget, c.minutes, c.age].every(Number.isFinite) ||
+    ![c.people, c.budget, c.minutes, c.age].every(Number.isSafeInteger) ||
     c.people < 1 ||
+    c.people > 100 ||
     c.budget < 0 ||
+    c.budget > 100000000 ||
     c.minutes < 1 ||
-    c.age < 0
+    c.minutes > 1440 ||
+    c.age < 0 ||
+    c.age > 100
   )
     return [];
   return entries
@@ -93,8 +98,11 @@ export function recommend(entries: Entry[], c: Context) {
         e.status === "published" &&
         e.availability !== "seasonal" &&
         matchesCategory(e, c.categoryId ?? "all") &&
-        c.people >= e.people[0] &&
-        c.people <= e.people[1] &&
+        (e.kind === "venue"
+          ? e.verifiedCapacity != null
+            ? c.people <= e.verifiedCapacity
+            : (c.exploreUnknownCapacity ?? !c.strictBudget)
+          : c.people >= e.people[0] && c.people <= e.people[1]) &&
         e.minAge <= c.age &&
         e.duration <= c.minutes &&
         (c.kind === "any" ? e.kind !== "song" : c.kind === e.kind) &&
@@ -104,13 +112,15 @@ export function recommend(entries: Entry[], c: Context) {
         (!c.origin ||
           !c.radius ||
           e.kind !== "venue" ||
-          (e.geoQuality === "verified" &&
+          (trustedGeo(e) &&
             !!e.point &&
             distanceKm(c.origin, e.point) <= c.radius)),
     )
     .map((e) => {
       const reasons = [
-        `Hợp nhóm ${c.people} người`,
+        e.kind === "venue" && e.verifiedCapacity == null
+          ? `Chưa xác nhận sức chứa cho ${c.people} người — liên hệ trước`
+          : `Hợp nhóm ${c.people} người`,
         e.cost
           ? `Ngân sách dự kiến ${money(e.cost[0])}–${money(e.cost[1])}/người`
           : "Chi phí chưa rõ — hỏi địa điểm trước",
@@ -125,10 +135,12 @@ export function recommend(entries: Entry[], c: Context) {
         reasons.push("Trong nhà, có phương án ngày mưa");
       }
       if (e.cost && e.cost[1] <= c.budget) score += 10;
-      if (c.origin && e.point && e.geoQuality === "verified") {
+      if (c.origin && e.point && (trustedGeo(e) || c.exploreUnknownCapacity)) {
         const km = distanceKm(c.origin, e.point);
         score += Math.max(0, 10 - km);
-        reasons.push(`~${km.toFixed(1)} km đường chim bay`);
+        reasons.push(
+          `~${km.toFixed(1)} km đường chim bay${trustedGeo(e) ? "" : " tới pin xấp xỉ, chưa xác minh"}`,
+        );
       }
       return { entry: e, score, reasons: reasons.slice(0, 3) };
     })
@@ -180,11 +192,35 @@ export function validPlan(v: unknown): v is Plan {
   const exactKeys = (o: object, allowed: string[]) =>
     Object.keys(o).every((k) => allowed.includes(k));
   if (
-    !exactKeys(p, ["version", "title", "date", "people", "stops"]) ||
+    !exactKeys(p, [
+      "version",
+      "title",
+      "date",
+      "people",
+      "stops",
+      "constraints",
+    ]) ||
     typeof p.date !== "string" ||
     !/^\d{4}-\d{2}-\d{2}$/.test(p.date)
   )
     return false;
+  if (p.constraints !== undefined) {
+    const c = p.constraints;
+    if (
+      !c ||
+      typeof c !== "object" ||
+      Array.isArray(c) ||
+      !exactKeys(c, ["budgetPerPerson", "bufferMinutes", "minutes"]) ||
+      Object.entries(c).some(
+        ([key, value]) =>
+          value !== undefined &&
+          (!Number.isSafeInteger(value) ||
+            value < 0 ||
+            value > (key === "budgetPerPerson" ? 100000000 : 1440)),
+      )
+    )
+      return false;
+  }
   const parsedDate = new Date(p.date + "T00:00:00Z");
   if (
     !Number.isFinite(parsedDate.getTime()) ||
@@ -324,6 +360,8 @@ export function validateEntry(e: Entry) {
   )
     out.push("Số người/thời lượng/độ tuổi không hợp lệ");
   if (e.cost !== null && !range(e.cost, 0)) out.push("Chi phí không hợp lệ");
+  if (e.kind === "venue" && e.cost !== null && !hasFact(e, "price"))
+    out.push("Giá địa điểm thiếu bằng chứng theo người");
   if (
     !Array.isArray(e.sources) ||
     e.sources.some(
@@ -337,6 +375,30 @@ export function validateEntry(e: Entry) {
     )
   )
     out.push("Nguồn không hợp lệ");
+  if (Array.isArray(e.sources)) {
+    if (new Set(e.sources.map((s) => s?.url)).size !== e.sources.length)
+      out.push("URL nguồn bị trùng");
+    for (const source of e.sources)
+      if (source && typeof source === "object")
+        out.push(...sourceErrors(source));
+  }
+  if (
+    e.kind === "venue" &&
+    e.verifiedCapacity != null &&
+    (!Number.isInteger(e.verifiedCapacity) ||
+      e.verifiedCapacity < 1 ||
+      !hasFact(e, "capacity"))
+  )
+    out.push("Sức chứa thiếu bằng chứng");
+  if (
+    e.geoQuality === "verified" &&
+    (!hasFact(e, "geo") ||
+      e.pointQuality !== "address" ||
+      !Number.isFinite(e.precisionMeters) ||
+      e.precisionMeters! < 1 ||
+      e.precisionMeters! > 100)
+  )
+    out.push("Tọa độ kiểm chứng thiếu bằng chứng vị trí/độ chính xác");
   if (
     e.kind === "venue" &&
     (!text(e.address) ||
@@ -373,8 +435,9 @@ export function download(
 }
 const escapeIcs = (s: string) =>
   s
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
     .replace(/\\/g, "\\\\")
-    .replace(/\n/g, "\\n")
+    .replace(/\r\n|\r|\n/g, "\\n")
     .replace(/,/g, "\\,")
     .replace(/;/g, "\\;");
 export function calendar(p: Plan) {
@@ -394,7 +457,7 @@ export function calendar(p: Plan) {
       };
       return [
         "BEGIN:VEVENT",
-        `UID:${s.id}@chotkeo.local`,
+        `UID:${Array.from(new TextEncoder().encode(s.id), (b) => b.toString(16).padStart(2, "0")).join("")}@chotkeo.local`,
         `DTSTAMP:${new Date()
           .toISOString()
           .replace(/[-:]/g, "")
@@ -407,5 +470,23 @@ export function calendar(p: Plan) {
       ];
     }),
     "END:VCALENDAR",
-  ].join("\r\n");
+  ]
+    .map((line) => {
+      const parts: string[] = [];
+      let part = "";
+      let bytes = 0;
+      for (const char of line) {
+        const n = new TextEncoder().encode(char).length;
+        if (bytes + n > 75) {
+          parts.push(part);
+          part = " ";
+          bytes = 1;
+        }
+        part += char;
+        bytes += n;
+      }
+      parts.push(part);
+      return parts.join("\r\n");
+    })
+    .join("\r\n");
 }

@@ -1,3 +1,4 @@
+import { evidenceWarnings } from "../domain/evidence";
 import { useState } from "react";
 import { Check, Download, ExternalLink, FileJson, Upload } from "lucide-react";
 import { catalog } from "../data/catalog";
@@ -58,11 +59,11 @@ export function Editorial() {
         {[
           ["Nội dung", catalog.length],
           [
-            "Địa điểm có nguồn",
+            "Địa điểm có nguồn tham khảo",
             catalog.filter((e) => e.kind === "venue").length,
           ],
           [
-            "Pin kiểm chứng",
+            "Pin có bằng chứng địa chỉ",
             catalog.filter((e) => e.geoQuality === "verified").length,
           ],
           [
@@ -76,6 +77,36 @@ export function Editorial() {
           </div>
         ))}
       </div>
+      <section className="panel">
+        <h2>Chất lượng dữ liệu và lịch đối chiếu</h2>
+        <p>
+          {
+            catalog.filter(
+              (e) =>
+                e.kind === "venue" &&
+                e.sources.some(
+                  (s) => s.evidence?.verification === "directly_confirmed",
+                ),
+            ).length
+          }{" "}
+          địa điểm xác nhận trực tiếp;{" "}
+          {
+            catalog.filter(
+              (e) => e.kind === "venue" && evidenceWarnings(e).length,
+            ).length
+          }{" "}
+          địa điểm tới hạn/chưa phân loại nguồn. Có nguồn khác với đã xác nhận
+          giá, giờ hoặc còn mở.
+        </p>
+        <a
+          className="text-link"
+          href={import.meta.env.BASE_URL + "verification-queue.json"}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Mở hàng đợi kiểm chứng 20 địa điểm
+        </a>
+      </section>
       <div className="editor-layout">
         <section className="panel">
           <h2>
@@ -159,7 +190,10 @@ export function Editorial() {
             <li>Kiểm tra tên trùng, giá và chất lượng tọa độ.</li>
             <li>Tạo pull request cập nhật catalog trong repo.</li>
             <li>Review nội dung và chạy CI trước khi hợp nhất.</li>
-            <li>GitHub Actions đóng gói và phát hành bản tĩnh.</li>
+            <li>
+              CI kiểm tra/bản dựng; Cloudflare có gate phát hành và đối chiếu
+              SHA riêng.
+            </li>
           </ol>
           <a
             className="btn secondary"
@@ -204,9 +238,10 @@ export function Policy({ privacy = false }: { privacy?: boolean }) {
           </p>
           <h2>Những gì lưu trên thiết bị</h2>
           <p>
-            Ý tưởng đã lưu, playlist và lịch trình nằm trong localStorage của
-            trình duyệt. Xóa dữ liệu trang sẽ xóa chúng. Bạn có thể xuất JSON
-            lịch trình để sao lưu trước. Không có đồng bộ giữa thiết bị.
+            Ý tưởng đã lưu, playlist, bình chọn cục bộ và lịch trình nằm trong
+            localStorage của trình duyệt. Xóa dữ liệu trang sẽ xóa chúng. Bạn có
+            thể xuất JSON lịch trình để sao lưu trước. Không có đồng bộ giữa
+            thiết bị.
           </p>
           <h2>Vị trí là lựa chọn của bạn</h2>
           <p>
@@ -222,7 +257,11 @@ export function Policy({ privacy = false }: { privacy?: boolean }) {
             địa chỉ nhà, số điện thoại hoặc thông tin nhạy cảm.
           </p>
           <h2>Dịch vụ bên ngoài</h2>
-          <p>Phông chữ tải từ Google Fonts khi có mạng; dịch vụ này nhận yêu cầu tải phông của trình duyệt. Khi không có mạng, giao diện dùng phông hệ thống.</p>
+          <p>
+            Phông chữ tải từ Google Fonts khi có mạng; dịch vụ này nhận yêu cầu
+            tải phông của trình duyệt. Khi không có mạng, giao diện dùng phông
+            hệ thống.
+          </p>
           <p>
             GitHub/Cloudflare có thể xử lý log truy cập theo chính sách riêng.
             Khi bạn chủ động mở bản đồ OpenStreetMap, tìm nhạc YouTube hoặc chỉ
@@ -243,11 +282,11 @@ export function Policy({ privacy = false }: { privacy?: boolean }) {
           </p>
           <h2>Chúng mình kiểm tra điều gì?</h2>
           <p>
-            Mỗi địa điểm có trang nguồn chính thức và ngày đối chiếu tên/địa
-            chỉ. Nhãn “nguồn website” không có nghĩa đã khảo sát tại chỗ hay xác
-            nhận còn mở. Tọa độ ban đầu được gắn nhãn xấp xỉ, không dùng cho bán
-            kính chính xác. Tên khu vực là tên quen gọi, không khẳng định địa
-            giới hành chính hiện hành.
+            Mỗi địa điểm có nguồn tham khảo (cơ sở, danh bạ hoặc bài biên tập)
+            và ngày đối chiếu tên/địa chỉ. Nhãn “nguồn website” không có nghĩa
+            đã khảo sát tại chỗ hay xác nhận còn mở. Tọa độ ban đầu được gắn
+            nhãn xấp xỉ, không dùng cho bán kính chính xác. Tên khu vực là tên
+            quen gọi, không khẳng định địa giới hành chính hiện hành.
           </p>
           <h2>Giá và thời gian</h2>
           <p>

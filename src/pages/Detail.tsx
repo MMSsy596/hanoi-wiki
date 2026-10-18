@@ -1,4 +1,7 @@
-import { useEffect, useState } from "react";
+import { timerRemaining } from "../domain/timer";
+import { entryRelations } from "../domain/scenarios";
+import { evidenceWarnings, sourceTypeLabels } from "../domain/evidence";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   Bookmark,
@@ -24,20 +27,20 @@ import {
 export function Timer({ minutes }: { minutes: number }) {
   const [seconds, setSeconds] = useState(minutes * 60),
     [running, setRunning] = useState(false);
+  const deadline = useRef(0);
   useEffect(() => {
     if (!running) return;
-    const id = setInterval(
-      () =>
-        setSeconds((v) => {
-          if (v <= 1) {
-            setRunning(false);
-            return 0;
-          }
-          return v - 1;
-        }),
-      1000,
-    );
-    return () => clearInterval(id);
+    const update = () => {
+      const next = timerRemaining(deadline.current, performance.now());
+      setSeconds(next);
+      if (!next) setRunning(false);
+    };
+    const id = setInterval(update, 250);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", update);
+    };
   }, [running]);
   return (
     <div className="timer">
@@ -55,7 +58,12 @@ export function Timer({ minutes }: { minutes: number }) {
       </div>
       <button
         className="btn secondary"
-        onClick={() => setRunning(!running)}
+        onClick={() => {
+          if (running)
+            setSeconds(timerRemaining(deadline.current, performance.now()));
+          else deadline.current = performance.now() + seconds * 1000;
+          setRunning(!running);
+        }}
         disabled={seconds === 0}
       >
         {running ? <Pause size={16} /> : <Play size={16} />}{" "}
@@ -117,10 +125,20 @@ export function Detail({
           </div>
           <h1>{e.title}</h1>
           <p className="lead">{e.summary}</p>
+          {e.kind === "venue" && (
+            <p className="muted">
+              Có nguồn tham khảo · chưa xác nhận trực tiếp sức chứa/giá.{" "}
+              {evidenceWarnings(e).join("; ")}
+            </p>
+          )}
           <div className="detail-stats">
             <span>
               <Users size={18} />
-              {e.people[0]}–{e.people[1]} người
+              {e.kind === "venue"
+                ? e.verifiedCapacity == null
+                  ? "Sức chứa chưa xác nhận"
+                  : `Tối đa ${e.verifiedCapacity} người`
+                : `${e.people[0]}–${e.people[1]} người`}
             </span>
             <span>
               <Clock3 size={18} />
@@ -192,7 +210,15 @@ export function Detail({
                   <ExternalLink size={14} />
                 </a>
                 <small>
-                  {s.scope} Đối chiếu website: {s.checked}.
+                  {s.scope} Đối chiếu website: {s.checked}.{" "}
+                  {s.evidence
+                    ? sourceTypeLabels[s.evidence.sourceType]
+                    : "Chưa phân loại nguồn"}{" "}
+                  ·{" "}
+                  {s.evidence?.verification === "directly_confirmed"
+                    ? "Xác nhận trực tiếp"
+                    : "Có nguồn, chưa xác nhận trực tiếp"}
+                  .
                 </small>
               </div>
             ))}
@@ -241,6 +267,32 @@ export function Detail({
               <>
                 <hr />
                 <h3>Hẹn ở đây</h3>
+                {e.parentVenueId && (
+                  <a
+                    className="text-link"
+                    href={href(`chi-tiet/${e.parentVenueId}`)}
+                  >
+                    Trong cùng tòa nhà:{" "}
+                    {catalog.find((x) => x.id === e.parentVenueId)?.title}
+                  </a>
+                )}
+                {catalog.some((x) => x.parentVenueId === e.id) && (
+                  <div>
+                    <h4>Trong cùng tòa nhà</h4>
+                    <ul>
+                      {catalog
+                        .filter((x) => x.parentVenueId === e.id)
+                        .map((x) => (
+                          <li key={x.id}>
+                            <a href={href(`chi-tiet/${x.id}`)}>{x.title}</a>
+                          </li>
+                        ))}
+                    </ul>
+                    <p className="muted">
+                      Pin chung khu vực; tầng/cửa vào chưa xác minh.
+                    </p>
+                  </div>
+                )}
                 <p>{e.address}</p>
                 <p className="muted">Khu vực quen gọi: {e.area}</p>
                 <MapLink entry={e} />
@@ -258,7 +310,14 @@ export function Detail({
         <SectionTitle title="Có thể hội mình cũng thích" link="kham-pha" />
         <div className="entry-grid">
           {catalog
-            .filter((x) => x.topic === e.topic && x.id !== e.id)
+            .filter(
+              (x) =>
+                x.id !== e.id &&
+                (entryRelations(catalog).some(
+                  (r) => r.fromId === e.id && r.toId === x.id,
+                ) ||
+                  x.topic === e.topic),
+            )
             .slice(0, 4)
             .map((x) => (
               <EntryCard
