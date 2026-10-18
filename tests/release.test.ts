@@ -14,6 +14,8 @@ it('hashes complete public artifacts and detects partial, altered and other rele
   await expect(verifyRelease(manifest,'https://example.org/',probe())).resolves.toBe(8);
   for(const path of ['sw.js','sitemap.xml','dia-diem/a/index.html']) await expect(verifyRelease(manifest,'https://example.org/',probe(path))).rejects.toThrow(/Hash/);
   await expect(verifyRelease(manifest,'https://example.org/',probe(undefined,404))).rejects.toThrow();
+  const partial=async(url:URL)=>url.pathname.endsWith('/sw.js')?new Response('',{status:404}):probe()(url);
+  await expect(verifyRelease(manifest,'https://example.org/',partial)).rejects.toThrow(/HTTP 404: sw.js/);
   await expect(verifyRelease({...manifest,sha:'b'.repeat(40)},'https://example.org/',probe())).rejects.toThrow(/SHA/);
   await rm(join(dir,'sw.js')); await expect(createManifest(dir,'a'.repeat(40),'2026-10-18T00:00:00Z',1)).rejects.toThrow();
  } finally {await rm(dir,{recursive:true,force:true});}

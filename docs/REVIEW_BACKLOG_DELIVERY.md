@@ -41,3 +41,4 @@ Rollback: checkout commit đã nghiệm thu trong nhánh khôi phục sạch, `n
 ## Dữ liệu bản đồ ứng viên
 
 `src/data/geoReviewCandidates.json` là phần dữ liệu ứng viên được trích từ OpenStreetMap qua Overpass, © OpenStreetMap contributors, ODbL 1.0. Bản public `/geo-review-candidates.json` giữ source URL/license và định danh địa vật để đối chiếu; không phải nguồn tọa độ confirmed của app. Không sử dụng dữ liệu Google Places hoặc tải ảnh của quán.
+`n## Nâng cấp tiếp theo theo B82D016`n`nĐã thay chính sách geo từ metadata sang hồ sơ duyệt còn hạn; điểm tòa nhà tách riêng cửa vào. URL canonical public và link công cụ root-aware; release manifest cuối build kiểm toàn bộ public assets. Proposal ghép hoạt động/quán, tổng known/unknown, đổi điểm và giới hạn ngày; nguồn định kỳ được triage read-only. Xem NEXT_PHASE_DELIVERY.md cho kết quả thực thi và các mục HOLD_EXTERNAL. Không nâng 0 pin thật thành verified hoặc bật dedicated CI secrets khi chưa được cấp.

@@ -34,6 +34,7 @@ export function toWikiEntry(e: Entry): WikiEntry {
       categoryIds: e.categoryIds ?? [],
       point: e.point,
       geoVerification: e.geoVerification,
+      buildingPoint: e.buildingPoint,
       geoQuality: e.geoQuality ?? "approximate",
       pointQuality: e.pointQuality ?? "neighborhood",
       precisionMeters: e.precisionMeters,

@@ -68,6 +68,7 @@ export interface LegacyWikiFields {
   point?: [number, number];
   geoQuality?: "approximate" | "verified";
   geoVerification?: GeoVerification;
+  buildingPoint?: [number,number];
   sources: Source[];
   updated: string;
 }
@@ -118,6 +119,7 @@ export interface ActivityEntry extends WikiBase {
 }
 export interface VenueEntry extends WikiBase {
   geoVerification?: GeoVerification;
+  buildingPoint?: [number,number];
   kind: "venue";
   address: string;
   area: string;

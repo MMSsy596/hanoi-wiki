@@ -1,6 +1,14 @@
 import {test,expect} from '@playwright/test';
+import {readFile} from 'node:fs/promises';
+import {verifyRelease} from '../scripts/release-lib.mjs';
 const base=process.env.E2E_BASE_PATH??'/';
 const site=process.env.PUBLIC_SITE_URL??'https://chot-keo-wiki.motoyugi15.workers.dev';
+test('entire served artifact matches the local final manifest',async({},info)=>{
+ test.setTimeout(120000);
+ const expected=JSON.parse(await readFile('dist/release.json','utf8'));
+ const count=await verifyRelease(expected,new URL(base,String(info.project.use.baseURL)).href);
+ expect(count).toBe(Object.keys(expected.assets).length);
+});
 test('scenario options append once and preserve existing manually reordered times',async({page})=>{
  await page.goto(base+'#/chot-keo');
  await page.getByRole('button',{name:'Ghép phác thảo theo lựa chọn'}).click();

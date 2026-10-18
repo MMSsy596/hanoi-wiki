@@ -52,6 +52,12 @@ jobs:
           VITE_BASE_PATH: /hanoi-wiki/
           PUBLIC_SITE_URL: https://mmssy596.github.io/hanoi-wiki
           RELEASE_SHA: ${{ github.sha }}
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser -- e2e/next-phase.spec.ts
+        env:
+          VITE_BASE_PATH: /hanoi-wiki/
+          E2E_BASE_PATH: /hanoi-wiki/
+          PUBLIC_SITE_URL: https://mmssy596.github.io/hanoi-wiki
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -66,11 +72,26 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: output/pages
+      - name: Verify deployed Pages artifact
+        env:
+          DEPLOYED_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          mkdir -p dist
+          tar -xf output/pages/artifact.tar -C dist
+          node scripts/verify-release.mjs "$DEPLOYED_URL"
 
   cloudflare:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ENABLE_CLOUDFLARE == 'true'

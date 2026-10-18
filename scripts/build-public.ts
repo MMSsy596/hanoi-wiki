@@ -1,5 +1,6 @@
 import {pathForEntry,canonicalForEntry} from '../src/domain/routes.ts';
 import { verificationQueue } from '../src/domain/verificationQueue.ts';
+import {execFileSync} from 'node:child_process';
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { catalog } from "../src/data/catalog.ts";
 import { evidenceWarnings } from "../src/domain/evidence.ts";
@@ -53,7 +54,9 @@ await writeFile(
   "dist/geo-review-candidates.json",
   JSON.stringify(geoCandidates, null, 2),
 );
-const queue = verificationQueue(catalog, geoCandidates);
+// Snapshot build dùng ngày commit để cùng mã nguồn tạo cùng artifact; kiểm tra runtime vẫn dùng ngày hiện tại.
+const buildDate=new Date(process.env.SOURCE_DATE_EPOCH?Number(process.env.SOURCE_DATE_EPOCH)*1000:Number(execFileSync('git',['show','-s','--format=%ct',process.env.RELEASE_SHA??'HEAD'],{encoding:'utf8'}).trim())*1000).toISOString().slice(0,10);
+const queue = verificationQueue(catalog, geoCandidates,buildDate);
 await writeFile(
   "dist/verification-queue.json",
   JSON.stringify(

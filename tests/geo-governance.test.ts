@@ -2,6 +2,8 @@ import { expect, it } from 'vitest';
 import { catalog } from '../src/data/catalog';
 import { trustedGeo } from '../src/domain/evidence';
 import type { Entry, GeoVerification } from '../src/domain/types';
+import {applyGeoVerification,geoVerifications} from '../src/data/geoVerifications';
+import {geoLabel} from '../src/domain/evidence';
 const venue = catalog.find(e=>e.kind==='venue')!;
 const claim: GeoVerification = {
  venueId:venue.id, point:[21.03,105.8], status:'verified', pointType:'entrance', method:'operator_location', precisionMeters:20,
@@ -21,4 +23,17 @@ it('trusts reviewed exact claim only while current and consistent',()=>{
  }
  expect(trustedGeo(reviewed(),'2027-02-01')).toBe(false);
  expect(trustedGeo({...reviewed(),point:[21.04,105.8]},'2026-10-18')).toBe(false);
+});
+it('retains reviewed building claims without promoting venue entrance coordinates',()=>{
+ const building={...claim,pointType:'building' as const};
+ geoVerifications.push(building);
+ try {
+  const e=applyGeoVerification(venue);
+  expect(e.geoVerification).toEqual(building);
+  expect(e.buildingPoint).toEqual(building.point);
+  expect(e.point).toEqual(venue.point);
+  expect(trustedGeo(e,'2026-10-18')).toBe(false);
+  expect(geoLabel(e,'2026-10-18')).toContain('Điểm tòa nhà');
+  expect(geoLabel(e,'2027-02-01')).toContain('Pin xấp xỉ');
+ } finally {geoVerifications.pop();}
 });
