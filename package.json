@@ -11,6 +11,7 @@
     "check:data": "node --experimental-strip-types scripts/check-data.ts",
     "test:browser": "playwright test",
     "review:content": "node --experimental-strip-types scripts/content-review.mjs",
+    "preflight": "node scripts/release-preflight.mjs",
     "verify:release": "node scripts/verify-release.mjs"
   },
   "dependencies": {
