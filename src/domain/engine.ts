@@ -108,7 +108,7 @@ export function recommend(entries: Entry[], c: Context) {
         (c.kind === "any" ? e.kind !== "song" : c.kind === e.kind) &&
         (c.space === "any" || e.space === "either" || e.space === c.space) &&
         (c.area === "all" || !e.area || e.area === c.area) &&
-        (!c.strictBudget || (e.cost !== null && e.cost[1] <= c.budget)) &&
+        (!c.strictBudget || (e.cost !== null && e.cost[1] * (c.budgetMode==='group'?c.people:1) <= c.budget)) &&
         (!c.origin ||
           !c.radius ||
           e.kind !== "venue" ||
@@ -134,7 +134,7 @@ export function recommend(entries: Entry[], c: Context) {
         score += 3;
         reasons.push("Trong nhà, có phương án ngày mưa");
       }
-      if (e.cost && e.cost[1] <= c.budget) score += 10;
+      if (e.cost && e.cost[1]*(c.budgetMode==='group'?c.people:1) <= c.budget) score += 10;
       if (c.origin && e.point && (trustedGeo(e) || c.exploreUnknownCapacity)) {
         const km = distanceKm(c.origin, e.point);
         score += Math.max(0, 10 - km);

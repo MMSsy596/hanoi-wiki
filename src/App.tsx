@@ -1,6 +1,9 @@
 import {parseRoute,pathForEntry} from './domain/routes';
 import type {BudgetDraft} from './domain/budget';
 import {validBudgetDraft} from './domain/budgetStorage';
+import {budgetStorageKey} from './domain/budgetStorage';
+import {emptyBudget,planFingerprint} from './domain/budget';
+import type {PriceSelection} from './domain/pricing';
 import { Poll } from "./pages/Poll";
 import { useEffect, useState } from "react";
 import { nextStopStart } from "./domain/planSafety";
@@ -152,6 +155,13 @@ export default function App() {
       saved.includes(id) ? "Đã bỏ lưu ý tưởng." : "Đã cất vào túi ý tưởng!",
     );
   }
+  function carryBudget(next:Plan,selections?:Record<string,PriceSelection[]>) {
+    let draft=importedBudget&&validBudgetDraft(importedBudget,plan)?importedBudget:undefined;
+    if(!draft)try{const stored=JSON.parse(localStorage.getItem(budgetStorageKey)??'null');if(validBudgetDraft(stored,plan))draft=stored;}catch{/* Không đọc được storage; dùng bản trong phiên nếu có. */}
+    if(!draft&&!selections)return;
+    const base=draft??emptyBudget(plan);
+    setImportedBudget({...base,fingerprint:planFingerprint(next),stops:[...base.stops.filter(s=>next.stops.some(p=>p.id===s.stopId&&p.entryId===s.entryId)),...next.stops.filter(s=>!plan.stops.some(p=>p.id===s.id)&&selections?.[s.entryId]).map(s=>({stopId:s.id,entryId:s.entryId,selections:selections![s.entryId].map(choice=>({...choice,id:crypto.randomUUID()}))}))]});
+  }
   function onAdd(
     e: Entry,
     people = plan.people,
@@ -178,18 +188,21 @@ export default function App() {
       setToast("Kèo đã kín ngày. Hãy chỉnh thời gian trước khi thêm.");
       return;
     }
-    setPlan({
+    const addedPlan={
       ...plan,
       people,
       constraints: constraints ?? plan.constraints,
       stops: [...plan.stops, makeStop(e, start)],
-    });
+    };
+    carryBudget(addedPlan);
+    setPlan(addedPlan);
     setToast("Đã thêm vào kèo của mình!");
   }
   function onAppendOutline(
     entries: Entry[],
     people: number,
     constraints: Plan["constraints"],
+    selections?:Record<string,PriceSelection[]>,
   ) {
     if (plan.stops.length + entries.length > 30) {
       setToast("Mỗi kèo tối đa 30 điểm dừng.");
@@ -205,7 +218,9 @@ export default function App() {
       setToast("Không đủ thời gian trong ngày để thêm cả phác thảo.");
       return;
     }
-    setPlan({ ...plan, people, constraints, stops: [...plan.stops, ...next] });
+    const combined={...plan,people,constraints,stops:[...plan.stops,...next]};
+    carryBudget(combined,selections);
+    setPlan(combined);
     setToast("Đã thêm phác thảo. Kiểm tra cảnh báo trong kèo trước khi chốt.");
   }
   const props = { saved, onSave, onAdd };
@@ -271,7 +286,7 @@ export default function App() {
       );
       break;
     case "keo":
-      content = <PlanPage plan={plan} setPlan={setPlan} onToast={setToast} initialBudget={importedBudget&&validBudgetDraft(importedBudget,plan)?importedBudget:undefined}/>;
+      content = <PlanPage plan={plan} setPlan={setPlan} onToast={setToast} initialBudget={importedBudget&&validBudgetDraft(importedBudget,plan)?importedBudget:undefined} onDraftChange={setImportedBudget}/>;
       break;
     case "chia-se":
     case "chia-se-du-tru":

@@ -3,6 +3,9 @@ import {BudgetTransfer} from '../components/BudgetTransfer';
 import {useBudgetDraft} from '../domain/useBudgetDraft';
 import type {BudgetDraft} from '../domain/budget';
 import {cloneBudget} from '../domain/budgetStorage';
+import {validBudgetDraft,budgetStorageKey} from '../domain/budgetStorage';
+import type {PriceSelection} from '../domain/pricing';
+import {nextStopStart} from '../domain/planSafety';
 import {unpackBudget} from '../domain/budgetShare';
 import {emptyBudget,budgetSummary} from '../domain/budget';
 import {priceQuotes} from '../data/priceQuotes';
@@ -55,6 +58,7 @@ export function Planner({
     entries: Entry[],
     people: number,
     constraints: Plan["constraints"],
+    selections?:Record<string,PriceSelection[]>,
   ) => void;
   onAdd: (e: Entry, people?: number, constraints?: Plan["constraints"]) => void;
   onToast: (s: string) => void;
@@ -71,6 +75,8 @@ export function Planner({
     strictBudget: true,
   });
   const [show, setShow] = useState(false);
+  const [budgetView,setBudgetView]=useState<'group'|'per_person'>('per_person');
+  const displayedGroupBudget=context.budget*(context.budgetMode==='group'?1:context.people);
   const [explore, setExplore] = useState(false);
   const [gps, setGps] = useState("");
   const patch = (v: Partial<Context>) => {
@@ -83,6 +89,12 @@ export function Planner({
     [context],
   );
   const suggestions = groups.strict;
+  const proposalPricing=useMemo(()=>{
+    try{const draft=JSON.parse(localStorage.getItem(budgetStorageKey)??'null');
+      if(validBudgetDraft(draft,plan))return {quotes:priceQuotes,selectionsByVenue:Object.fromEntries(draft.stops.map(s=>[s.entryId,s.selections])),date:plan.date,start:nextStopStart(plan.stops,plan.constraints?.bufferMinutes??15),calendar:draft.calendar,ticketCounts:draft.ticketCounts};
+    }catch{/* Không có sidecar hợp lệ thì không tự chọn giá. */}
+    return undefined;
+  },[plan]);
   function locate() {
     if (!navigator.geolocation) {
       setGps("Trình duyệt chưa hỗ trợ vị trí. Chọn khu vực thủ công nhé.");
@@ -131,17 +143,19 @@ export function Planner({
               />
             </label>
             <label>
-              Ngân sách mỗi người (đ)
+              {budgetView==='group'?'Ngân sách cả nhóm (đ)':'Ngân sách mỗi người (đ)'}
               <input
                 type="number"
                 min="0"
                 max="100000000"
                 step="10000"
                 required
-                value={context.budget}
-                onChange={(e) => patch({ budget: +e.target.value })}
+                value={budgetView==='group'?displayedGroupBudget:Math.floor(displayedGroupBudget/Math.max(1,context.people))}
+                onChange={(e) => patch({ budget: +e.target.value,budgetMode:budgetView })}
               />
             </label>
+            <label>Phạm vi ngân sách<select value={budgetView} onChange={e=>setBudgetView(e.target.value as 'group'|'per_person')}><option value="per_person">Đầu người</option><option value="group">Cả nhóm</option></select></label>
+            {budgetView==='per_person'&&displayedGroupBudget%Math.max(1,context.people)!==0&&<small>Giữ nguyên quỹ nhóm {money(displayedGroupBudget)}; số bình quân hiển thị làm tròn xuống, chưa thay đổi ngân sách.</small>}
             <label>
               Có bao nhiêu thời gian?
               <select
@@ -291,7 +305,7 @@ export function Planner({
             <span className="step-dot">2</span>Chọn ý tưởng, tạo kỷ niệm
           </h2>
           <p><a className="text-link" href={href('binh-chon')}>Cả hội chưa thống nhất? Bình chọn trên cùng thiết bị →</a></p>
-          <ScenarioProposals key={JSON.stringify([context,explore])} context={context} explore={explore} plan={plan} onAppend={onAppendOutline}/>
+          <ScenarioProposals key={JSON.stringify([context,explore,proposalPricing])} context={context} explore={explore} plan={plan} pricing={proposalPricing} onAppend={onAppendOutline}/>
           {!show ? (
             <div className="planner-wait">
               <span>✳</span>
@@ -343,7 +357,7 @@ export function Planner({
                         className="text-link"
                         onClick={() => {
                           onAdd(e, context.people, {
-                            budgetPerPerson: context.budget,
+                            budgetPerPerson: context.budgetMode==='group'?Math.floor(context.budget/context.people):context.budget,
                             minutes: context.minutes,
                             bufferMinutes: 15,
                           });
@@ -393,7 +407,7 @@ export function Planner({
                                 className="text-link"
                                 onClick={() =>
                                   onAdd(e, context.people, {
-                                    budgetPerPerson: context.budget,
+                                    budgetPerPerson: context.budgetMode==='group'?Math.floor(context.budget/context.people):context.budget,
                                     minutes: context.minutes,
                                     bufferMinutes: 15,
                                   })
@@ -429,6 +443,7 @@ export function PlanPage({
   shared = false,
   initialBudget,
   onBudgetClone,
+  onDraftChange,
 }: {
   plan: Plan;
   setPlan: (p: Plan) => void;
@@ -436,12 +451,14 @@ export function PlanPage({
   shared?: boolean;
   initialBudget?:BudgetDraft;
   onBudgetClone?:(p:Plan,d:BudgetDraft)=>void;
+  onDraftChange?:(d:BudgetDraft)=>void;
 }) {
   const [share, setShare] = useState(""),
     [expense, setExpense] = useState(""),
     [payers, setPayers] = useState("");
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const {draft:budgetDraft,setDraft:setBudgetDraft,storageError:budgetStorageError}=useBudgetDraft(plan,shared,initialBudget);
+  useEffect(()=>{if(!shared&&validBudgetDraft(budgetDraft,plan))onDraftChange?.(budgetDraft);},[budgetDraft,plan,shared]);
   const detailed=budgetSummary(plan,budgetDraft,priceQuotes);
   const total = {min:detailed.min,max:detailed.max,unknown:detailed.unknown.length},
     errors = planErrors(plan),

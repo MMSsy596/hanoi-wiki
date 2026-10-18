@@ -145,6 +145,7 @@ export interface VenueBuilding {
   address: string;
 }
 export interface Context {
+  budgetMode?:'group'|'per_person';
   exploreUnknownCapacity?: boolean;
   categoryId?: string;
   people: number;
