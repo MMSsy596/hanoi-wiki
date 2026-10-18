@@ -11,3 +11,5 @@ Packet gốc được giữ nguyên trong seed-candidates-2026-10-18.json. 14 ve
 Giữ HOLD_UNIT/HOLD_BRANCH cho Playik, Cộng và KOMBO như packet. Không gán giá món phụ thành giá bữa. Giá từ trang hãng không chứng minh branch áp dụng, đã hỏi trực tiếp hoặc còn đủ chỗ. Không có geo/capacity/hours được promote. 0 giá được human reviewer duyệt; mục tiêu 7 venue còn HOLD_EXTERNAL.
 
 Review từng dòng CSV: định danh cơ sở, đúng chi nhánh, đơn vị/block, cohort, hiệu lực, phạm vi combo, loại ngày, source/checkedAt, reviewer và quyết định. Sau đó tạo data PR riêng vào priceQuotes.ts; giữ các HOLD ngoài registry. Không merge content candidate chỉ vì unit test xanh.
+
+Sau review b97c209: pipeline gắn `provenance: unknown` cho mọi feed nghiên cứu, kể cả feed tự nhận nguồn operator hoặc reviewer. Người duyệt phải chủ động xác định loại nguồn, chi nhánh, ngày duyệt và phạm vi áp dụng trong data PR; 34 quote và 3 venue draft tiếp tục HOLD. URL mở được hoặc ngày nghiên cứu mới không làm nguồn trở thành công bố của cơ sở.
