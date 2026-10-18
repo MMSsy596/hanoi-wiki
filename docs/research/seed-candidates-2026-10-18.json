@@ -1,0 +1,744 @@
+{
+  "schema": "hanoi-wiki-research-candidate-v1",
+  "baselineCommit": "90099e008b2868980468a0e8cadb486d33d23491",
+  "researchedOn": "2026-10-18",
+  "publicationStatus": "RESEARCH_ONLY_DO_NOT_DIRECT_IMPORT",
+  "currency": "VND",
+  "sourceUrls": {
+    "vanmieu": "https://www.vanmieu.gov.vn/vi/introduction/visitor-information",
+    "hoalo": "https://hoalo.vn/Home/Ve",
+    "ethno": "https://vme.org.vn/vi/p/ve-vao-cong-9.html",
+    "ethno_hours": "https://vme.org.vn/vi",
+    "fineart": "https://vnfam.vn/vi/tham-quan",
+    "women": "https://baotangphunu.org.vn/tham-quan/",
+    "women_broken": "https://baotangphunu.org.vn/tham-quan-ja/",
+    "lotte_sky": "https://www.lottecenter.com.vn/vn/hanoi-sky/",
+    "lotte_promo": "https://www.lottecenter.com.vn/vn/a-little-extra-love-yeu-chieu-nang-them-mot-chut-voi-uu-dai-giam-20-tai-lotte-hanoi-sky/",
+    "lotte_aqua": "https://lotteworld.vn/ticket/",
+    "lotte_aqua_map": "https://lotteworld.vn/plan/",
+    "lotte_aqua_old": "https://lotteworld.vn/blog/2023/08/11/nguoi-dan-xep-hang-cho-kham-pha-thuy-cung-lon-nhat-ha-noi-voi-dien-tich-hon-9-000-m2/",
+    "vin_aqua": "https://vinwonders.com/vi/vinke-vinpearl-aquarium-price-and-regulations/",
+    "vin_aqua_old": "https://static.vinwonders.com/production/0Kloc0qE-VKATC.pdf",
+    "playik": "https://playik.vn/",
+    "kombo": "https://kombo.vn/thuc-don",
+    "kombo_branches": "https://kombo.vn/thuc-don/page/3",
+    "cong": "https://congcaphe.com/product/556/cot-dua-ca-phe",
+    "highlands": "https://www.highlandscoffee.com.vn/vn/ca-phe-truyen-thong.html"
+  },
+  "venues": [
+    {
+      "venueId": "van-mieu",
+      "name": "Văn Miếu – Quốc Tử Giám",
+      "catalogStatus": "existing",
+      "area": "Đống Đa",
+      "sourceUrls": [
+        "https://www.vanmieu.gov.vn/vi/introduction/visitor-information"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "offers": [
+        {
+          "id": "VM-ADULT",
+          "label": "Vé tham quan phổ thông người lớn",
+          "priceVnd": 70000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://www.vanmieu.gov.vn/vi/introduction/visitor-information",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "adult_standard_day_visit",
+          "conditions": [
+            "Giá tham quan thường, không gồm tour đêm."
+          ]
+        },
+        {
+          "id": "VM-STUDENT",
+          "label": "Vé ưu tiên học sinh/sinh viên",
+          "priceVnd": 35000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://www.vanmieu.gov.vn/vi/introduction/visitor-information",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "student_with_valid_card",
+          "conditions": [
+            "Yêu cầu giấy tờ theo chính sách."
+          ]
+        },
+        {
+          "id": "VM-CHILD",
+          "label": "Trẻ em dưới 16 tuổi",
+          "priceVnd": 0,
+          "unit": "per_ticket",
+          "sourceUrl": "https://www.vanmieu.gov.vn/vi/introduction/visitor-information",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "child_under_16",
+          "conditions": [
+            "Phải đủ điều kiện miễn phí theo chính sách."
+          ]
+        }
+      ],
+      "openingHours": "08:00-17:00 hàng ngày; tour đêm khác vé"
+    },
+    {
+      "venueId": "hoa-lo",
+      "name": "Di tích Nhà tù Hỏa Lò",
+      "catalogStatus": "existing",
+      "area": "Hoàn Kiếm",
+      "sourceUrls": [
+        "https://hoalo.vn/Home/Ve"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "offers": [
+        {
+          "id": "HL-ADULT",
+          "label": "Vé tham quan ban ngày",
+          "priceVnd": 50000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://hoalo.vn/Home/Ve",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "adult_standard",
+          "conditions": [
+            "Không gồm thuyết minh âm thanh/tour đêm."
+          ]
+        },
+        {
+          "id": "HL-REDUCED",
+          "label": "Giảm 50% (số tiền suy ra từ chính sách)",
+          "priceVnd": 25000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://hoalo.vn/Home/Ve",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "student_senior_or_eligible",
+          "conditions": [
+            "Chỉ áp dụng đối tượng chính sách; con số 25.000 là phép tính từ 50.000 × 50%, không phải giá niêm yết riêng."
+          ],
+          "derived": true
+        }
+      ],
+      "openingHours": "08:00-17:00 hàng ngày"
+    },
+    {
+      "venueId": "bao-tang-dan-toc-hoc",
+      "name": "Bảo tàng Dân tộc học Việt Nam",
+      "catalogStatus": "existing",
+      "area": "Cầu Giấy",
+      "sourceUrls": [
+        "https://vme.org.vn/vi/p/ve-vao-cong-9.html",
+        "https://vme.org.vn/vi"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "offers": [
+        {
+          "id": "ETH-ADULT",
+          "label": "Vé người lớn",
+          "priceVnd": 40000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://vme.org.vn/vi/p/ve-vao-cong-9.html",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "adult_standard"
+        },
+        {
+          "id": "ETH-STUDENT",
+          "label": "Vé sinh viên",
+          "priceVnd": 20000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://vme.org.vn/vi/p/ve-vao-cong-9.html",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "student_with_card"
+        },
+        {
+          "id": "ETH-PUPIL",
+          "label": "Vé học sinh",
+          "priceVnd": 10000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://vme.org.vn/vi/p/ve-vao-cong-9.html",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "pupil_with_card"
+        },
+        {
+          "id": "ETH-GUIDE",
+          "label": "Thuyết minh tiếng Việt trong nhà / mỗi đoàn",
+          "priceVnd": 200000,
+          "unit": "per_group_service",
+          "sourceUrl": "https://vme.org.vn/vi/p/ve-vao-cong-9.html",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "optional",
+          "conditions": [
+            "Khoản phụ, cần chọn thủ công; không mặc định đi kèm vé."
+          ]
+        }
+      ],
+      "openingHours": "08:30-17:30, đóng cửa thứ Hai và Tết Nguyên đán"
+    },
+    {
+      "venueId": "bao-tang-phu-nu",
+      "name": "Bảo tàng Phụ nữ Việt Nam",
+      "catalogStatus": "existing",
+      "area": "Hoàn Kiếm",
+      "sourceUrls": [
+        "https://baotangphunu.org.vn/tham-quan/",
+        "https://baotangphunu.org.vn/tham-quan-ja/"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "offers": [],
+      "openingHours": "08:00-17:00 hàng ngày",
+      "researchState": "HOLD_PRICE",
+      "warnings": [
+        "Trang tiếng Nhật hiển thị 00.000 VND, không phải báo giá hợp lệ; trang tiếng Việt không đưa bảng giá rõ."
+      ],
+      "factsCanPublish": [
+        "address",
+        "opening_hours_as_published"
+      ]
+    },
+    {
+      "venueId": "bao-tang-my-thuat",
+      "name": "Bảo tàng Mỹ thuật Việt Nam",
+      "catalogStatus": "new_candidate",
+      "area": "Ba Đình",
+      "sourceUrls": [
+        "https://vnfam.vn/vi/tham-quan"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "offers": [
+        {
+          "id": "FINE-ADULT",
+          "label": "Vé người lớn",
+          "priceVnd": 40000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://vnfam.vn/vi/tham-quan",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "adult_standard"
+        },
+        {
+          "id": "FINE-STUDENT",
+          "label": "Vé học sinh, sinh viên",
+          "priceVnd": 20000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://vnfam.vn/vi/tham-quan",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "student_with_card"
+        },
+        {
+          "id": "FINE-CHILD",
+          "label": "Vé 6–16 tuổi",
+          "priceVnd": 10000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://vnfam.vn/vi/tham-quan",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "child_6_to_16"
+        },
+        {
+          "id": "FINE-GUIDE",
+          "label": "Tham quan có hướng dẫn viên, tối đa 25 người/đoàn",
+          "priceVnd": 150000,
+          "unit": "per_group_service",
+          "sourceUrl": "https://vnfam.vn/vi/tham-quan",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "optional",
+          "conditions": [
+            "Dịch vụ cần liên hệ/đặt trước; không suy là có chỗ."
+          ],
+          "serviceLimitPeople": 25
+        }
+      ],
+      "address": "66 Nguyễn Thái Học, Ba Đình, Hà Nội",
+      "openingHours": "08:30-17:00 thứ Ba–Chủ nhật, đóng thứ Hai",
+      "researchState": "NEW_VENUE_REVIEW_REQUIRED"
+    },
+    {
+      "venueId": "lotte-hanoi-sky",
+      "name": "LOTTE Hanoi Sky – Đài quan sát",
+      "catalogStatus": "existing",
+      "area": "Ba Đình",
+      "sourceUrls": [
+        "https://www.lottecenter.com.vn/vn/hanoi-sky/",
+        "https://www.lottecenter.com.vn/vn/a-little-extra-love-yeu-chieu-nang-them-mot-chut-voi-uu-dai-giam-20-tai-lotte-hanoi-sky/"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "offers": [
+        {
+          "id": "SKY-ADULT-WD",
+          "label": "Vé thường người lớn ngày trong tuần",
+          "priceVnd": 230000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://www.lottecenter.com.vn/vn/hanoi-sky/",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "age_over_12",
+          "dayClass": "weekday_excluding_holidays",
+          "conditions": [
+            "Trang chính thức chỉ nêu giá vé thường thứ Hai–Sáu."
+          ]
+        },
+        {
+          "id": "SKY-CHILD-WD",
+          "label": "Vé thường trẻ em 3–12 tuổi ngày trong tuần",
+          "priceVnd": 170000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://www.lottecenter.com.vn/vn/hanoi-sky/",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "age_3_to_12",
+          "dayClass": "weekday_excluding_holidays"
+        },
+        {
+          "id": "SKY-DRINK-COMBO",
+          "label": "Combo vé vào cửa + 1 đồ uống Welcome Menu, người lớn",
+          "priceVnd": 280000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://www.lottecenter.com.vn/vn/hanoi-sky/",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "age_over_12",
+          "dayClass": "all_days",
+          "includes": [
+            "entry_ticket",
+            "one_welcome_drink"
+          ],
+          "conditions": [
+            "Là gói THAY THẾ vé lẻ, không cộng vé thường thêm lần nữa."
+          ]
+        }
+      ],
+      "openingHours": "09:30-22:30 hàng ngày",
+      "warnings": [
+        "Không áp giá thường weekday cho cuối tuần/lễ. Giá combo/all-in không được cộng chồng lên vé đã bao gồm."
+      ]
+    },
+    {
+      "venueId": "lotte-world-aquarium",
+      "name": "LOTTE World Aquarium Hanoi",
+      "catalogStatus": "existing",
+      "area": "Tây Hồ",
+      "sourceUrls": [
+        "https://lotteworld.vn/ticket/",
+        "https://lotteworld.vn/plan/",
+        "https://lotteworld.vn/blog/2023/08/11/nguoi-dan-xep-hang-cho-kham-pha-thuy-cung-lon-nhat-ha-noi-voi-dien-tich-hon-9-000-m2/"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "offers": [],
+      "openingHours": "09:30-22:00 hàng ngày",
+      "researchState": "HOLD_PRICE",
+      "warnings": [
+        "Bảng giá hiện hành trên /ticket hiển thị dưới dạng ảnh, chưa lấy được con số chắc chắn. Blog 2023 có giá lịch sử: TUYỆT ĐỐI KHÔNG dùng làm giá 2026.",
+        "Có chính sách đoàn từ 20 người, phải xin báo giá riêng."
+      ]
+    },
+    {
+      "venueId": "vinpearl-aquarium-times-city",
+      "name": "Vinpearl Aquarium Times City",
+      "catalogStatus": "new_candidate",
+      "area": "Hai Bà Trưng",
+      "sourceUrls": [
+        "https://vinwonders.com/vi/vinke-vinpearl-aquarium-price-and-regulations/",
+        "https://static.vinwonders.com/production/0Kloc0qE-VKATC.pdf"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "offers": [
+        {
+          "id": "VIN-AQUA-ADULT-WD",
+          "label": "Thủy cung, cao từ 140cm, ngày thường",
+          "priceVnd": 210000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://vinwonders.com/vi/vinke-vinpearl-aquarium-price-and-regulations/",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "height_cm_gte_140",
+          "dayClass": "weekday_excluding_holidays"
+        },
+        {
+          "id": "VIN-AQUA-ADULT-WE",
+          "label": "Thủy cung, cao từ 140cm, cuối tuần/lễ",
+          "priceVnd": 270000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://vinwonders.com/vi/vinke-vinpearl-aquarium-price-and-regulations/",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "height_cm_gte_140",
+          "dayClass": "weekend_or_holiday"
+        },
+        {
+          "id": "VIN-AQUA-CHILD-WD",
+          "label": "Thủy cung, cao 80–dưới 140cm, ngày thường",
+          "priceVnd": 160000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://vinwonders.com/vi/vinke-vinpearl-aquarium-price-and-regulations/",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "height_80_to_under_140",
+          "dayClass": "weekday_excluding_holidays"
+        },
+        {
+          "id": "VIN-AQUA-CHILD-WE",
+          "label": "Thủy cung, cao 80–dưới 140cm, cuối tuần/lễ",
+          "priceVnd": 210000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://vinwonders.com/vi/vinke-vinpearl-aquarium-price-and-regulations/",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "height_80_to_under_140",
+          "dayClass": "weekend_or_holiday"
+        }
+      ],
+      "address": "B1, Vincom Mega Mall Times City, 458 Minh Khai, Hà Nội",
+      "parentVenueId": "times-city",
+      "researchState": "NEW_VENUE_REVIEW_REQUIRED",
+      "warnings": [
+        "PDF bản đồ VinWonders lưu trên CDN ghi giá cũ khác bảng web hiện hành; dùng bảng web làm ứng viên, không trộn hai biểu giá."
+      ]
+    },
+    {
+      "venueId": "vinke-times-city",
+      "name": "VinKE Times City",
+      "catalogStatus": "new_candidate",
+      "area": "Hai Bà Trưng",
+      "sourceUrls": [
+        "https://vinwonders.com/vi/vinke-vinpearl-aquarium-price-and-regulations/"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "offers": [
+        {
+          "id": "VINKE-ADULT-WD",
+          "label": "VinKE, cao từ 140cm, ngày thường",
+          "priceVnd": 190000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://vinwonders.com/vi/vinke-vinpearl-aquarium-price-and-regulations/",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "height_cm_gte_140",
+          "dayClass": "weekday_excluding_holidays"
+        },
+        {
+          "id": "VINKE-ADULT-WE",
+          "label": "VinKE, cao từ 140cm, cuối tuần/lễ",
+          "priceVnd": 240000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://vinwonders.com/vi/vinke-vinpearl-aquarium-price-and-regulations/",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "height_cm_gte_140",
+          "dayClass": "weekend_or_holiday"
+        },
+        {
+          "id": "VINAQUA-COMBO-ADULT-WD",
+          "label": "Combo VinKE + Thủy cung, cao từ 140cm, ngày thường",
+          "priceVnd": 300000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://vinwonders.com/vi/vinke-vinpearl-aquarium-price-and-regulations/",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "height_cm_gte_140",
+          "dayClass": "weekday_excluding_holidays",
+          "includes": [
+            "vinke",
+            "aquarium"
+          ],
+          "conditions": [
+            "Không cộng riêng 2 vé nếu đã mua combo."
+          ]
+        },
+        {
+          "id": "VINAQUA-COMBO-ADULT-WE",
+          "label": "Combo VinKE + Thủy cung, cao từ 140cm, cuối tuần/lễ",
+          "priceVnd": 380000,
+          "unit": "per_ticket",
+          "sourceUrl": "https://vinwonders.com/vi/vinke-vinpearl-aquarium-price-and-regulations/",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "height_cm_gte_140",
+          "dayClass": "weekend_or_holiday",
+          "includes": [
+            "vinke",
+            "aquarium"
+          ],
+          "conditions": [
+            "Không cộng riêng 2 vé nếu đã mua combo."
+          ]
+        }
+      ],
+      "address": "B1, Vincom Mega Mall Times City, 458 Minh Khai, Hà Nội",
+      "parentVenueId": "times-city",
+      "researchState": "NEW_VENUE_REVIEW_REQUIRED"
+    },
+    {
+      "venueId": "playik-tran-duy-hung",
+      "name": "Playik · Trần Duy Hưng",
+      "catalogStatus": "existing",
+      "area": "Cầu Giấy",
+      "sourceUrls": [
+        "https://playik.vn/"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "offers": [
+        {
+          "id": "PLAYIK-KOI-PRICE-playik-tran-duy-hung",
+          "label": "Bảng giá Koi 1–3 người, Music Box T2–T5, 14–19h",
+          "priceVnd": 60000,
+          "unit": "unconfirmed",
+          "sourceUrl": "https://playik.vn/",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "room_category_koi_1_to_3",
+          "dayClass": "monday_to_thursday",
+          "timeSlot": "14:00-19:00",
+          "conditions": [
+            "Trang công bố ô giá 60k nhưng không xác định rõ đơn vị per-room/per-hour/per-session từ văn bản; BLOCK phép tính.",
+            "Cần xác nhận hạng phòng và giá có áp dụng ở đúng chi nhánh."
+          ],
+          "quoteStatus": "HOLD_UNIT_AND_BRANCH"
+        },
+        {
+          "id": "PLAYIK-KAMI-PRICE-playik-tran-duy-hung",
+          "label": "Bảng giá Kami 4–6 người, Music Box T2–T5, 14–19h",
+          "priceVnd": 130000,
+          "unit": "unconfirmed",
+          "sourceUrl": "https://playik.vn/",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "room_category_kami_4_to_6",
+          "dayClass": "monday_to_thursday",
+          "timeSlot": "14:00-19:00",
+          "conditions": [
+            "Chưa được xác nhận đơn vị và tính sẵn phòng."
+          ],
+          "quoteStatus": "HOLD_UNIT_AND_BRANCH"
+        }
+      ],
+      "warnings": [
+        "Giá hãng đăng chỉ là bảng ô theo khung giờ; cần xác nhận đơn vị trước khi dùng engine.",
+        "Dải 1–3/4–6 người là phân loại phòng do hãng quảng bá, KHÔNG nâng thành verifiedCapacity địa điểm."
+      ]
+    },
+    {
+      "venueId": "playik-nguyen-trai",
+      "name": "Playik · Nguyễn Trãi",
+      "catalogStatus": "existing",
+      "area": "Thanh Xuân",
+      "sourceUrls": [
+        "https://playik.vn/"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "offers": [
+        {
+          "id": "PLAYIK-KOI-PRICE-playik-nguyen-trai",
+          "label": "Bảng giá Koi 1–3 người, Music Box T2–T5, 14–19h",
+          "priceVnd": 60000,
+          "unit": "unconfirmed",
+          "sourceUrl": "https://playik.vn/",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "room_category_koi_1_to_3",
+          "dayClass": "monday_to_thursday",
+          "timeSlot": "14:00-19:00",
+          "conditions": [
+            "Trang công bố ô giá 60k nhưng không xác định rõ đơn vị per-room/per-hour/per-session từ văn bản; BLOCK phép tính.",
+            "Cần xác nhận hạng phòng và giá có áp dụng ở đúng chi nhánh."
+          ],
+          "quoteStatus": "HOLD_UNIT_AND_BRANCH"
+        },
+        {
+          "id": "PLAYIK-KAMI-PRICE-playik-nguyen-trai",
+          "label": "Bảng giá Kami 4–6 người, Music Box T2–T5, 14–19h",
+          "priceVnd": 130000,
+          "unit": "unconfirmed",
+          "sourceUrl": "https://playik.vn/",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "room_category_kami_4_to_6",
+          "dayClass": "monday_to_thursday",
+          "timeSlot": "14:00-19:00",
+          "conditions": [
+            "Chưa được xác nhận đơn vị và tính sẵn phòng."
+          ],
+          "quoteStatus": "HOLD_UNIT_AND_BRANCH"
+        }
+      ],
+      "warnings": [
+        "Giá hãng đăng chỉ là bảng ô theo khung giờ; cần xác nhận đơn vị trước khi dùng engine.",
+        "Dải 1–3/4–6 người là phân loại phòng do hãng quảng bá, KHÔNG nâng thành verifiedCapacity địa điểm."
+      ]
+    },
+    {
+      "venueId": "playik-bach-mai",
+      "name": "Playik · Bạch Mai",
+      "catalogStatus": "existing",
+      "area": "Hai Bà Trưng",
+      "sourceUrls": [
+        "https://playik.vn/"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "offers": [
+        {
+          "id": "PLAYIK-KOI-PRICE-playik-bach-mai",
+          "label": "Bảng giá Koi 1–3 người, Music Box T2–T5, 14–19h",
+          "priceVnd": 60000,
+          "unit": "unconfirmed",
+          "sourceUrl": "https://playik.vn/",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "room_category_koi_1_to_3",
+          "dayClass": "monday_to_thursday",
+          "timeSlot": "14:00-19:00",
+          "conditions": [
+            "Trang công bố ô giá 60k nhưng không xác định rõ đơn vị per-room/per-hour/per-session từ văn bản; BLOCK phép tính.",
+            "Cần xác nhận hạng phòng và giá có áp dụng ở đúng chi nhánh."
+          ],
+          "quoteStatus": "HOLD_UNIT_AND_BRANCH"
+        },
+        {
+          "id": "PLAYIK-KAMI-PRICE-playik-bach-mai",
+          "label": "Bảng giá Kami 4–6 người, Music Box T2–T5, 14–19h",
+          "priceVnd": 130000,
+          "unit": "unconfirmed",
+          "sourceUrl": "https://playik.vn/",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "room_category_kami_4_to_6",
+          "dayClass": "monday_to_thursday",
+          "timeSlot": "14:00-19:00",
+          "conditions": [
+            "Chưa được xác nhận đơn vị và tính sẵn phòng."
+          ],
+          "quoteStatus": "HOLD_UNIT_AND_BRANCH"
+        }
+      ],
+      "warnings": [
+        "Giá hãng đăng chỉ là bảng ô theo khung giờ; cần xác nhận đơn vị trước khi dùng engine.",
+        "Dải 1–3/4–6 người là phân loại phòng do hãng quảng bá, KHÔNG nâng thành verifiedCapacity địa điểm."
+      ]
+    },
+    {
+      "venueId": "kombo-le-van-thiem",
+      "name": "KOMBO · Lê Văn Thiêm",
+      "catalogStatus": "existing",
+      "area": "Thanh Xuân",
+      "sourceUrls": [
+        "https://kombo.vn/thuc-don",
+        "https://kombo.vn/thuc-don/page/3"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "offers": [
+        {
+          "id": "KOMBO-WATER",
+          "label": "Nước khoáng",
+          "priceVnd": 15000,
+          "unit": "per_item",
+          "sourceUrl": "https://kombo.vn/thuc-don",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "optional_order",
+          "conditions": [
+            "Giá món riêng, không phải giá trọn bữa.",
+            "Giá menu hãng, cần xác nhận cơ sở trước khi gán."
+          ],
+          "quoteStatus": "HOLD_BRANCH_APPLICABILITY"
+        },
+        {
+          "id": "KOMBO-EGG",
+          "label": "Trứng ốp la",
+          "priceVnd": 10000,
+          "unit": "per_item",
+          "sourceUrl": "https://kombo.vn/thuc-don",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "optional_order",
+          "conditions": [
+            "Món phụ, không phải cơm niêu.",
+            "Chưa có giá món chính trong dữ liệu có thể trích xuất."
+          ],
+          "quoteStatus": "HOLD_BRANCH_APPLICABILITY"
+        }
+      ],
+      "researchState": "PARTIAL_MENU_ONLY",
+      "warnings": [
+        "Không tính 25.000đ/người bằng cách cộng hai món phụ rồi gọi là bữa ăn."
+      ]
+    },
+    {
+      "venueId": "cong-truc-bach",
+      "name": "Cộng Cà Phê · Trúc Bạch",
+      "catalogStatus": "existing",
+      "area": "Ba Đình",
+      "sourceUrls": [
+        "https://congcaphe.com/product/556/cot-dua-ca-phe"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "offers": [
+        {
+          "id": "CONG-COCONUT-S",
+          "label": "Cốt Dừa Cà Phê size nhỏ",
+          "priceVnd": 59000,
+          "unit": "per_item",
+          "sourceUrl": "https://congcaphe.com/product/556/cot-dua-ca-phe",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "optional_order",
+          "conditions": [
+            "Menu công bố tại website hãng, cần xác nhận đồ uống được bán/giá tại chi nhánh."
+          ],
+          "quoteStatus": "HOLD_BRANCH_APPLICABILITY"
+        },
+        {
+          "id": "CONG-COCONUT-L",
+          "label": "Cốt Dừa Cà Phê size lớn",
+          "priceVnd": 69000,
+          "unit": "per_item",
+          "sourceUrl": "https://congcaphe.com/product/556/cot-dua-ca-phe",
+          "evidenceStatus": "operator_published_not_personally_confirmed",
+          "eligibility": "optional_order",
+          "conditions": [
+            "Không nhầm với sản phẩm cà phê hòa tan 33.000đ/hộp tại shop online."
+          ],
+          "quoteStatus": "HOLD_BRANCH_APPLICABILITY"
+        }
+      ],
+      "warnings": [
+        "Món mua lẻ, chỉ tính vào nhóm nếu người dùng chọn số lượng. Không quy thành chi phí mỗi người mặc định."
+      ]
+    }
+  ],
+  "promotions": [
+    {
+      "id": "PROMO-SKY-2026-10-20",
+      "venueId": "lotte-hanoi-sky",
+      "label": "LOTTE Hanoi Sky giảm 20% vé thường cho khách nữ đúng ngày 20/10/2026",
+      "startDate": "2026-10-20",
+      "endDate": "2026-10-20",
+      "priceVnd": 184000,
+      "originalVnd": 230000,
+      "unit": "per_eligible_ticket",
+      "eligible": "Khách hàng nữ, vé tiêu chuẩn, đúng ngày 20/10; không áp combo/dịch vụ cộng thêm",
+      "sourceUrl": "https://www.lottecenter.com.vn/vn/a-little-extra-love-yeu-chieu-nang-them-mot-chut-voi-uu-dai-giam-20-tai-lotte-hanoi-sky/",
+      "evidenceStatus": "operator_published",
+      "application": "MANUAL_OPT_IN_ONLY",
+      "autoApply": false
+    },
+    {
+      "id": "PROMO-PLAYIK-STUDENT",
+      "venueId": null,
+      "brand": "Playik",
+      "label": "Playik công bố giảm 15% cho học sinh/sinh viên",
+      "startDate": null,
+      "endDate": null,
+      "percentage": 15,
+      "eligible": "Xuất trình giấy tờ hợp lệ; điều kiện giá/phòng/cơ sở phải kiểm tra",
+      "sourceUrl": "https://playik.vn/",
+      "evidenceStatus": "operator_published",
+      "application": "HOLD_PRICE_UNIT_AND_BRANCH; MANUAL_OPT_IN_ONLY",
+      "autoApply": false
+    }
+  ],
+  "unmatchedBrandPrices": [
+    {
+      "id": "HIGHLANDS-PHIN-SUA",
+      "brand": "Highlands Coffee",
+      "venueId": null,
+      "product": "Phin Sữa Đá",
+      "priceVnd": 29000,
+      "unit": "per_item",
+      "sourceUrl": "https://www.highlandscoffee.com.vn/vn/ca-phe-truyen-thong.html",
+      "status": "NO_MATCHED_HANOI_BRANCH_YET",
+      "note": "Giá sản phẩm của hãng; không tạo venue giả hoặc mặc định áp dụng tại mọi chi nhánh."
+    }
+  ],
+  "mandatoryRules": [
+    "Chỉ copy dữ liệu sang seed thật sau review fact-level và check branch.",
+    "priceVnd is not per_person without unit and quantity.",
+    "operator_published != verified quote for user booking; NEVER upgrade geo/capacity.",
+    "HOLD_* quote cannot be used by automatic calculator.",
+    "Shared/group cost must be apportioned, unknown remains unknown.",
+    "Tour/meal/combo inclusions must not be double counted.",
+    "Recheck after reviewAfterDays and for requested event date."
+  ]
+}
