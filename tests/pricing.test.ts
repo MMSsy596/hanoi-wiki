@@ -5,6 +5,10 @@ const q:PriceQuote={quoteId:'ticket',venueId:'v',serviceId:'admission',displayNa
 const c:PricingContext={venueId:'v',people:4,ticketCounts:{standard:4,student:0,child:0,senior:0,unspecified:0},date:'2026-10-20',start:600,duration:90,calendar:'ordinary',today:'2026-10-18'};
 const s:PriceSelection={id:'s',quoteId:'ticket',quantity:4};
 const cost=(quote:PriceQuote=q,sel:PriceSelection=s,ctx:PricingContext=c)=>estimateStopCost([sel],[quote],ctx);
+it('P2-04 approval rejects unknown source, branch, unit and missing hourly block',()=>{
+ for(const patch of [{provenance:'unknown' as const},{applicableBranchId:undefined},{unit:'unknown' as const},{unit:'per_room_hour' as const,billingBlockMinutes:undefined}])expect(quoteErrors({...q,...patch},c.today)).not.toEqual([]);
+ expect(quoteErrors(q,c.today)).toEqual([]);
+});
 it('P2-03 holds otherwise identical room prices with different blocks',()=>{
  const room={...q,unit:'per_room_hour' as const,billingBlockMinutes:30,minVnd:100000,maxVnd:100000};
  const other={...room,quoteId:'other-block',billingBlockMinutes:60};

@@ -41,6 +41,7 @@ export function quoteErrors(q:PriceQuote,today=localToday()):string[] {
  for(const d of [q.validFrom,q.validUntil])if(d!==undefined&&!validDate(d))errors.push('Ngày hiệu lực sai');
  if(q.validFrom&&q.validUntil&&q.validFrom>q.validUntil)errors.push('Khoảng hiệu lực sai');
  if(q.publishState==='approved_reference'&&(!text(q.reviewedBy)||!validDate(q.reviewedAt)||q.reviewedAt>today||q.reviewedAt<q.checkedAt||q.applicableBranchId!==q.venueId||!['operator_published','official_publication','editorial_estimate'].includes(q.provenance)))errors.push('Thiếu quyết định duyệt đúng chi nhánh');
+ if(q.publishState==='approved_reference'&&(q.unit==='unknown'||(typeof q.unit==='string'&&q.unit.endsWith('_hour')&&!q.billingBlockMinutes)))errors.push('Chưa rõ đơn vị/block, không thể duyệt giá');
  return errors;
 }
 export function quoteConflicts(q:PriceQuote,others:PriceQuote[]) {
