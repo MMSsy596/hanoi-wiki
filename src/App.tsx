@@ -224,10 +224,10 @@ export default function App() {
     constraints: Plan["constraints"],
     selections?:Record<string,PriceSelection[]>,
     request?:PlannerBudgetRequest,
-  ) {
+  ):boolean {
     if (plan.stops.length + entries.length > 30) {
       setToast("Mỗi kèo tối đa 30 điểm dừng.");
-      return;
+      return false;
     }
     let start = nextStopStart(plan.stops, constraints?.bufferMinutes ?? 15);
     const next = entries.map((e) => {
@@ -237,10 +237,10 @@ export default function App() {
     });
     if (next.some((s) => s.start + s.duration > 1440)) {
       setToast("Không đủ thời gian trong ngày để thêm cả phác thảo.");
-      return;
+      return false;
     }
     const combined={...plan,people,constraints,stops:[...plan.stops,...next]};
-    commitAppend(combined,selections,request);
+    return commitAppend(combined,selections,request);
   }
   const props = { saved, onSave, onAdd };
   const initialCategory = new URLSearchParams(query).get("category") ?? "all";

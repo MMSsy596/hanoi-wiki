@@ -62,7 +62,7 @@ export function Planner({
     constraints: Plan["constraints"],
     selections?:Record<string,PriceSelection[]>,
     request?:PlannerBudgetRequest,
-  ) => void;
+  ) => boolean;
   onAdd: (e: Entry, people?: number, constraints?: Plan["constraints"],request?:PlannerBudgetRequest) => void;
   onToast: (s: string) => void;
 }) {

@@ -8,7 +8,7 @@ import {scenarios} from '../domain/scenarios';
 import {nextStopStart} from '../domain/planSafety';
 import {money} from '../domain/engine';
 import type {Context,Entry,Plan} from '../domain/types';
-export function ScenarioProposals({context,explore,plan,onAppend,pricing,budgetRequest}:{context:Context;explore:boolean;plan:Plan;pricing?:ProposalPricing;budgetRequest?:PlannerBudgetRequest;onAppend?:(entries:Entry[],people:number,constraints:Plan['constraints'],selections?:Record<string,PriceSelection[]>,request?:PlannerBudgetRequest)=>void}) {
+export function ScenarioProposals({context,explore,plan,onAppend,pricing,budgetRequest}:{context:Context;explore:boolean;plan:Plan;pricing?:ProposalPricing;budgetRequest?:PlannerBudgetRequest;onAppend?:(entries:Entry[],people:number,constraints:Plan['constraints'],selections?:Record<string,PriceSelection[]>,request?:PlannerBudgetRequest)=>boolean}) {
  const [scenario,setScenario]=useState('rain');
  const [buffer,setBuffer]=useState(15);
  const [options,setOptions]=useState<ScenarioProposal[]>();
@@ -45,7 +45,7 @@ export function ScenarioProposals({context,explore,plan,onAppend,pricing,budgetR
      })}</select></label>
     </li>)}</ol>
     {p.warnings.map(w=><p key={w} className="muted">{w}</p>)}
-    {onAppend && <button className="btn primary" disabled={!!reason} onClick={()=>{onAppend(proposalEntries(p,catalog),context.people,{budgetPerPerson:context.budgetMode==='group'?Math.floor(context.budget/context.people):context.budget,minutes:context.minutes,bufferMinutes:buffer},pricing?Object.fromEntries(p.legs.filter(l=>l.venueId&&l.groupEstimate).map(l=>[l.venueId!,pricing.selectionsByVenue[l.venueId!]])):undefined,budgetRequest?{...budgetRequest,strictBudget:!explore}:undefined);setAdded(a=>[...a,key]);}}>Thêm cả phác thảo vào kèo</button>}
+    {onAppend && <button className="btn primary" disabled={!!reason} onClick={()=>{const committed=onAppend(proposalEntries(p,catalog),context.people,{budgetPerPerson:context.budgetMode==='group'?Math.floor(context.budget/context.people):context.budget,minutes:context.minutes,bufferMinutes:buffer},pricing?Object.fromEntries(p.legs.filter(l=>l.venueId&&l.groupEstimate).map(l=>[l.venueId!,pricing.selectionsByVenue[l.venueId!]])):undefined,budgetRequest?{...budgetRequest,strictBudget:!explore}:undefined);if(committed)setAdded(a=>[...a,key]);}}>Thêm cả phác thảo vào kèo</button>}
     {reason && <p role="status">{reason}</p>}
    </article>;
   })}
