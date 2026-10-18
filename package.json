@@ -9,6 +9,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run tests",
     "check:data": "node --experimental-strip-types scripts/check-data.ts",
+    "test:pilot": "playwright test --config playwright.pilot.config.ts",
     "test:browser": "playwright test",
     "review:content": "node --experimental-strip-types scripts/content-review.mjs",
     "preflight": "node scripts/release-preflight.mjs",
