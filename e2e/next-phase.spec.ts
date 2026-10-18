@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {catalog} from '../src/data/catalog';
 import {readFile} from 'node:fs/promises';
 import {verifyRelease} from '../scripts/release-lib.mjs';
 const base=process.env.E2E_BASE_PATH??'/';
@@ -41,7 +42,7 @@ test('canonical detail navigation, reload and legacy migration stay coherent',as
 test('all public sitemap pages serve matching static canonical without JavaScript',async({request})=>{
  const xml=await (await request.get(base+'sitemap.xml')).text();
  const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
- expect(urls).toHaveLength(228);
+ expect(urls).toHaveLength(catalog.filter(e=>e.status==='published').length+1);
  for(let i=1;i<urls.length;i+=8) await Promise.all(urls.slice(i,i+8).map(async path=>{
   const response=await request.get(path); expect(response.ok()).toBe(true);
   const html=await response.text(); expect(html).toContain('<h1>'); expect(html).toContain('href="'+new URL(site).origin+path+'"');

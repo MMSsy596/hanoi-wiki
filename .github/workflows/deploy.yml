@@ -57,7 +57,7 @@ jobs:
           PUBLIC_SITE_URL: https://mmssy596.github.io/hanoi-wiki
           RELEASE_SHA: ${{ github.sha }}
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser -- e2e/next-phase.spec.ts
+      - run: npm run test:browser -- e2e/next-phase.spec.ts e2e/group-budget.spec.ts
         env:
           VITE_BASE_PATH: /hanoi-wiki/
           E2E_BASE_PATH: /hanoi-wiki/

@@ -45,9 +45,10 @@ export function budgetSummary(p:Plan,d:BudgetDraft,quotes:PriceQuote[]) {
   return {knownMinVnd:(stop.cost?.[0]??0)*p.people,knownMaxVnd:(stop.cost?.[1]??0)*p.people,unknownItems:stop.cost?[]:[{label:stop.title,reason:'Chưa có giá hoặc dự trù'}],conditionalItems:[],breakdown:stop.cost?[{label:stop.title+' · dự trù cũ/người',unit:'per_person',quantity:p.people,lineMinVnd:stop.cost[0]*p.people,lineMaxVnd:stop.cost[1]*p.people,provenance:'editorial_estimate'}]:[],completeness:stop.cost?'complete_reference_only':'unknown',warnings:[]} satisfies CostEstimate;
  });
  if(d.extras.length)estimates.push(estimateStopCost(d.extras,quotes,{venueId:'extras',people:p.people,date:p.date,start:0,duration:1,calendar:d.calendar}));
- const min=estimates.reduce((n,e)=>n+e.knownMinVnd,0),max=estimates.reduce((n,e)=>n+e.knownMaxVnd,0);
+ let min=estimates.reduce((n,e)=>n+e.knownMinVnd,0),max=estimates.reduce((n,e)=>n+e.knownMaxVnd,0);
  // Không để một estimate chưa đủ thông tin trở thành miễn phí khi tổng hợp/gate strict.
  const unknown=estimates.flatMap(e=>e.unknownItems.length?e.unknownItems:e.completeness!=='complete_reference_only'?[{label:'Chi phí',reason:'Chưa đủ dữ liệu để xác định chi phí'}]:[]);let budget=0;
+ if(!Number.isSafeInteger(min)||!Number.isSafeInteger(max)){min=0;max=0;unknown.push({label:'Tổng nhóm',reason:'Vượt giới hạn số nguyên an toàn; không xuất tổng làm tròn sai'});}
  try{budget=groupBudget(d.budgetValue,d.budgetBasis??d.budgetMode,p.people);}catch{unknown.push({label:'Ngân sách',reason:'Cần số nguyên VND hợp lệ trong giới hạn'});}
  return {min,max,unknown,budget,remaining:budget-max,perPerson:[Math.ceil(min/p.people),Math.ceil(max/p.people)],breakdown:estimates.flatMap(e=>e.breakdown),warnings:[...new Set(estimates.flatMap(e=>e.warnings))]};
 }

@@ -43,7 +43,9 @@ export function Places({
   const clusters = Array.from(
     entries
       .reduce((map, e) => {
-        const key = (e.buildingPoint??e.point)!.join(",");
+        const point=e.buildingPoint??e.point;
+        if(!point)return map;
+        const key = point.join(",");
         map.set(key, [...(map.get(key) ?? []), e]);
         return map;
       }, new Map<string, Entry[]>())
@@ -291,11 +293,12 @@ export function Places({
               <p>{current.address}</p>
               <p>{geoLabel(current)}</p>
               <MapLink entry={current} />
-              <button className="text-link" onClick={() => setLive(!live)}>
+              {!currentPoint&&<p>Chưa có pin để vẽ bản đồ. Bạn vẫn có thể tìm theo địa chỉ và khu vực.</p>}
+              {currentPoint&&<button className="text-link" onClick={() => setLive(!live)}>
                 {live ? "Ẩn bản đồ OSM" : "Mở bản đồ nền OpenStreetMap"}
                 <ArrowUpRight size={15} />
-              </button>
-              {live && (
+              </button>}
+              {live && currentPoint && (
                 <>
                   <iframe
                     title={`Bản đồ OSM gần ${current.title}`}

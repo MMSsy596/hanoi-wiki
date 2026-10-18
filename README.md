@@ -101,3 +101,11 @@ Chốt kèo có các phương án ghép hoạt động/địa điểm, đổi t�
 
 Chi tiết: [bàn giao](docs/NEXT_PHASE_DELIVERY.md), [quy trình geo](docs/GEO_VERIFICATION_PROTOCOL.md), [phương án lịch trình](docs/SCENARIO_PROPOSALS.md), [đối chiếu nội dung](docs/CONTENT_REVIEW_RUNBOOK.md).
 
+## Dự trù nhóm theo đơn vị — seed pack 90099e0
+
+Kèo của mình có bảng dự trù theo người, phòng/sân/bàn theo block, món và phí cố định cho nhóm. Chọn khoản, số lượng và điều kiện; tổng nhóm/bình quân tính lại theo lịch trình. Khoản chưa rõ không được tính thành miễn phí. Dự trù tự nhập luôn mang nhãn của nhóm, chưa phải giá cơ sở xác nhận.
+
+JSON dự trù và link `b1` chứa lịch trình cùng các khoản chi tiết; link chỉ đọc, người nhận lưu bản sao để sửa. JSON/link v1/z1 tiếp tục dùng với `Stop.cost` theo đầu người. Dữ liệu chi tiết lưu riêng trên trình duyệt; xuất JSON để sao lưu.
+
+`npm run stage:quotes` chỉ tạo báo cáo nghiên cứu trong `output`, không cập nhật catalog hoặc duyệt giá. Registry giá production đang trống, 34 đề xuất giá cần người duyệt nguồn. Xem [bàn giao đợt này](docs/GROUP_BUDGET_DELIVERY.md), [thiết kế chi phí](docs/ADR_GROUP_COST.md) và [hàng chờ batch 01](docs/research/BATCH_01_REVIEW.md).
+

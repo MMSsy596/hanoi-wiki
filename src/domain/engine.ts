@@ -399,7 +399,6 @@ export function validateEntry(e: Entry) {
     e.kind === "venue" &&
     (!text(e.address) ||
       !text(e.area) ||
-      !e.point ||
       !["approximate", "verified"].includes(e.geoQuality ?? "") ||
       !e.sources?.length)
   )
