@@ -1,0 +1,1564 @@
+{
+  "schema": "hanoi-wiki-research-candidate-v1",
+  "researchedOn": "2026-10-18",
+  "publicationStatus": "RESEARCH_ONLY_DO_NOT_DIRECT_IMPORT",
+  "currency": "VND",
+  "venues": [
+    {
+      "venueId": "vikings-net-tran-vy",
+      "name": "Vikings NET VIK Trần Vỹ",
+      "category": "gaming",
+      "address": "15 Nguyễn Khả Trạc, Phú Diễn, Hà Nội",
+      "area": "Phú Diễn",
+      "sourceUrls": [
+        "https://www.vikings.vn/cyber/net-vik-tran-vy"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-001",
+      "dedupeKey": "Vikings NET VIK Trần Vỹ|15 Nguyễn Khả Trạc, Phú Diễn, Hà Nội",
+      "offers": [
+        {
+          "id": "B02-vikings-net-tran-vy-1",
+          "serviceId": "vikings-net-tran-vy-1",
+          "label": "Stream Room",
+          "priceVnd": 26900,
+          "unit": "unknown",
+          "branchId": "vikings-net-tran-vy",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/net-vik-tran-vy",
+          "evidenceId": "B02-001",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-net-tran-vy-2",
+          "serviceId": "vikings-net-tran-vy-2",
+          "label": "Super Zone",
+          "priceVnd": 14500,
+          "unit": "unknown",
+          "branchId": "vikings-net-tran-vy",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/net-vik-tran-vy",
+          "evidenceId": "B02-001",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-net-tran-vy-3",
+          "serviceId": "vikings-net-tran-vy-3",
+          "label": "Private Zone",
+          "priceVnd": 19500,
+          "unit": "unknown",
+          "branchId": "vikings-net-tran-vy",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/net-vik-tran-vy",
+          "evidenceId": "B02-001",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-net-tran-vy-4",
+          "serviceId": "vikings-net-tran-vy-4",
+          "label": "Team Room",
+          "priceVnd": 23900,
+          "unit": "unknown",
+          "branchId": "vikings-net-tran-vy",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/net-vik-tran-vy",
+          "evidenceId": "B02-001",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-net-tran-vy-5",
+          "serviceId": "vikings-net-tran-vy-5",
+          "label": "Master Zone",
+          "priceVnd": 17500,
+          "unit": "unknown",
+          "branchId": "vikings-net-tran-vy",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/net-vik-tran-vy",
+          "evidenceId": "B02-001",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        }
+      ],
+      "catalogMatch": null,
+      "parentVenueId": null,
+      "dedupeDecision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+    },
+    {
+      "venueId": "vikings-ha-dong",
+      "name": "Vikings Net Hà Đông",
+      "category": "gaming",
+      "address": "102 Trần Phú, Hà Đông, Hà Nội",
+      "area": "Hà Đông",
+      "sourceUrls": [
+        "https://www.vikings.vn/cyber/net-ha-dong"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-002",
+      "dedupeKey": "Vikings Net Hà Đông|102 Trần Phú, Hà Đông, Hà Nội",
+      "offers": [
+        {
+          "id": "B02-vikings-net-ha-dong-1",
+          "serviceId": "vikings-net-ha-dong-1",
+          "label": "Stream Room",
+          "priceVnd": 26900,
+          "unit": "unknown",
+          "branchId": "vikings-ha-dong",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/net-ha-dong",
+          "evidenceId": "B02-002",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-net-ha-dong-2",
+          "serviceId": "vikings-net-ha-dong-2",
+          "label": "Pro Zone",
+          "priceVnd": 12500,
+          "unit": "unknown",
+          "branchId": "vikings-ha-dong",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/net-ha-dong",
+          "evidenceId": "B02-002",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-net-ha-dong-3",
+          "serviceId": "vikings-net-ha-dong-3",
+          "label": "Super Zone",
+          "priceVnd": 14500,
+          "unit": "unknown",
+          "branchId": "vikings-ha-dong",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/net-ha-dong",
+          "evidenceId": "B02-002",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-net-ha-dong-4",
+          "serviceId": "vikings-net-ha-dong-4",
+          "label": "Private Zone",
+          "priceVnd": 19500,
+          "unit": "unknown",
+          "branchId": "vikings-ha-dong",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/net-ha-dong",
+          "evidenceId": "B02-002",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-net-ha-dong-5",
+          "serviceId": "vikings-net-ha-dong-5",
+          "label": "Master Zone",
+          "priceVnd": 17500,
+          "unit": "unknown",
+          "branchId": "vikings-ha-dong",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/net-ha-dong",
+          "evidenceId": "B02-002",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        }
+      ],
+      "catalogMatch": {
+        "id": "vikings-ha-dong",
+        "address": "102 Trần Phú, Hà Nội",
+        "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+      },
+      "parentVenueId": null,
+      "dedupeDecision": "NO_NEW_CATALOG_ROW"
+    },
+    {
+      "venueId": "vikings-bach-dang",
+      "name": "Vikings Bạch Đằng",
+      "category": "gaming",
+      "address": "64 Bạch Đằng, Hồng Hà, Hà Nội",
+      "area": "Hồng Hà",
+      "sourceUrls": [
+        "https://www.vikings.vn/cyber/bach-dang"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-003",
+      "dedupeKey": "Vikings Bạch Đằng|64 Bạch Đằng, Hồng Hà, Hà Nội",
+      "offers": [
+        {
+          "id": "B02-vikings-bach-dang-1",
+          "serviceId": "vikings-bach-dang-1",
+          "label": "Stream Room",
+          "priceVnd": 24900,
+          "unit": "unknown",
+          "branchId": "vikings-bach-dang",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/bach-dang",
+          "evidenceId": "B02-003",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-bach-dang-2",
+          "serviceId": "vikings-bach-dang-2",
+          "label": "Standard Zone",
+          "priceVnd": 10500,
+          "unit": "unknown",
+          "branchId": "vikings-bach-dang",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/bach-dang",
+          "evidenceId": "B02-003",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-bach-dang-3",
+          "serviceId": "vikings-bach-dang-3",
+          "label": "Pro Zone",
+          "priceVnd": 12500,
+          "unit": "unknown",
+          "branchId": "vikings-bach-dang",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/bach-dang",
+          "evidenceId": "B02-003",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-bach-dang-4",
+          "serviceId": "vikings-bach-dang-4",
+          "label": "Competitive Zone",
+          "priceVnd": 18900,
+          "unit": "unknown",
+          "branchId": "vikings-bach-dang",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/bach-dang",
+          "evidenceId": "B02-003",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-bach-dang-5",
+          "serviceId": "vikings-bach-dang-5",
+          "label": "Super Zone",
+          "priceVnd": 14500,
+          "unit": "unknown",
+          "branchId": "vikings-bach-dang",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/bach-dang",
+          "evidenceId": "B02-003",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        }
+      ],
+      "catalogMatch": null,
+      "parentVenueId": null,
+      "dedupeDecision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+    },
+    {
+      "venueId": "vikings-cau-giay",
+      "name": "Vikings Cầu Giấy",
+      "category": "gaming",
+      "address": "Số 20 ngõ 165 Cầu Giấy, Hà Nội",
+      "area": "Cầu Giấy",
+      "sourceUrls": [
+        "https://www.vikings.vn/cyber/cau-giay"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-004",
+      "dedupeKey": "Vikings Cầu Giấy|Số 20 ngõ 165 Cầu Giấy, Hà Nội",
+      "offers": [
+        {
+          "id": "B02-vikings-cau-giay-1",
+          "serviceId": "vikings-cau-giay-1",
+          "label": "Stream Room",
+          "priceVnd": 24000,
+          "unit": "unknown",
+          "branchId": "vikings-cau-giay",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/cau-giay",
+          "evidenceId": "B02-004",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-cau-giay-2",
+          "serviceId": "vikings-cau-giay-2",
+          "label": "Standard Zone",
+          "priceVnd": 10000,
+          "unit": "unknown",
+          "branchId": "vikings-cau-giay",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/cau-giay",
+          "evidenceId": "B02-004",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-cau-giay-3",
+          "serviceId": "vikings-cau-giay-3",
+          "label": "Pro Zone",
+          "priceVnd": 12000,
+          "unit": "unknown",
+          "branchId": "vikings-cau-giay",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/cau-giay",
+          "evidenceId": "B02-004",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-cau-giay-4",
+          "serviceId": "vikings-cau-giay-4",
+          "label": "Competitive Zone",
+          "priceVnd": 18000,
+          "unit": "unknown",
+          "branchId": "vikings-cau-giay",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/cau-giay",
+          "evidenceId": "B02-004",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-cau-giay-5",
+          "serviceId": "vikings-cau-giay-5",
+          "label": "Super Zone",
+          "priceVnd": 14000,
+          "unit": "unknown",
+          "branchId": "vikings-cau-giay",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/cau-giay",
+          "evidenceId": "B02-004",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        }
+      ],
+      "catalogMatch": {
+        "id": "vikings-cau-giay",
+        "address": "Số 20, ngõ 165 Cầu Giấy, Hà Nội",
+        "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+      },
+      "parentVenueId": null,
+      "dedupeDecision": "NO_NEW_CATALOG_ROW"
+    },
+    {
+      "venueId": "vikings-giai-phong",
+      "name": "Vikings Giải Phóng",
+      "category": "gaming",
+      "address": "Tầng 4, 697 Giải Phóng, Hà Nội",
+      "area": null,
+      "sourceUrls": [
+        "https://www.vikings.vn/cyber/giai-phong"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-005",
+      "dedupeKey": "Vikings Giải Phóng|Tầng 4, 697 Giải Phóng, Hà Nội",
+      "offers": [
+        {
+          "id": "B02-vikings-giai-phong-1",
+          "serviceId": "vikings-giai-phong-1",
+          "label": "Stream Room",
+          "priceVnd": 24000,
+          "unit": "unknown",
+          "branchId": "vikings-giai-phong",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/giai-phong",
+          "evidenceId": "B02-005",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-giai-phong-2",
+          "serviceId": "vikings-giai-phong-2",
+          "label": "Standard Zone",
+          "priceVnd": 10000,
+          "unit": "unknown",
+          "branchId": "vikings-giai-phong",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/giai-phong",
+          "evidenceId": "B02-005",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-giai-phong-3",
+          "serviceId": "vikings-giai-phong-3",
+          "label": "Pro Zone",
+          "priceVnd": 12000,
+          "unit": "unknown",
+          "branchId": "vikings-giai-phong",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/giai-phong",
+          "evidenceId": "B02-005",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-giai-phong-4",
+          "serviceId": "vikings-giai-phong-4",
+          "label": "Competitive Zone",
+          "priceVnd": 18000,
+          "unit": "unknown",
+          "branchId": "vikings-giai-phong",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/giai-phong",
+          "evidenceId": "B02-005",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-giai-phong-5",
+          "serviceId": "vikings-giai-phong-5",
+          "label": "Super Zone",
+          "priceVnd": 14000,
+          "unit": "unknown",
+          "branchId": "vikings-giai-phong",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/giai-phong",
+          "evidenceId": "B02-005",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        }
+      ],
+      "catalogMatch": null,
+      "parentVenueId": null,
+      "dedupeDecision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+    },
+    {
+      "venueId": "vikings-doan-tran-nghiep",
+      "name": "Vikings Net Đoàn Trần Nghiệp",
+      "category": "gaming",
+      "address": "15 Đoàn Trần Nghiệp, Hai Bà Trưng, Hà Nội",
+      "area": "Hai Bà Trưng",
+      "sourceUrls": [
+        "https://www.vikings.vn/cyber/doan-tran-nghiep"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-006",
+      "dedupeKey": "Vikings Net Đoàn Trần Nghiệp|15 Đoàn Trần Nghiệp, Hai Bà Trưng, Hà Nội",
+      "offers": [
+        {
+          "id": "B02-vikings-doan-tran-nghiep-1",
+          "serviceId": "vikings-doan-tran-nghiep-1",
+          "label": "Stream Room",
+          "priceVnd": 24900,
+          "unit": "unknown",
+          "branchId": "vikings-doan-tran-nghiep",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/doan-tran-nghiep",
+          "evidenceId": "B02-006",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        }
+      ],
+      "catalogMatch": {
+        "id": "vikings-doan-tran-nghiep",
+        "address": "15 Đoàn Trần Nghiệp, Hà Nội",
+        "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+      },
+      "parentVenueId": null,
+      "dedupeDecision": "NO_NEW_CATALOG_ROW"
+    },
+    {
+      "venueId": "vikings-hoang-hoa-tham",
+      "name": "Vikings Hoàng Hoa Thám",
+      "category": "gaming",
+      "address": "Tầng 5, 6, 7, 713 Hoàng Hoa Thám, Hà Nội",
+      "area": null,
+      "sourceUrls": [
+        "https://www.vikings.vn/cyber/hoang-hoa-tham"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-007",
+      "dedupeKey": "Vikings Hoàng Hoa Thám|Tầng 5, 6, 7, 713 Hoàng Hoa Thám, Hà Nội",
+      "offers": [
+        {
+          "id": "B02-vikings-hoang-hoa-tham-1",
+          "serviceId": "vikings-hoang-hoa-tham-1",
+          "label": "Stream Room",
+          "priceVnd": 26900,
+          "unit": "unknown",
+          "branchId": "vikings-hoang-hoa-tham",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/hoang-hoa-tham",
+          "evidenceId": "B02-007",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-hoang-hoa-tham-2",
+          "serviceId": "vikings-hoang-hoa-tham-2",
+          "label": "Pro Zone",
+          "priceVnd": 12500,
+          "unit": "unknown",
+          "branchId": "vikings-hoang-hoa-tham",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/hoang-hoa-tham",
+          "evidenceId": "B02-007",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-hoang-hoa-tham-3",
+          "serviceId": "vikings-hoang-hoa-tham-3",
+          "label": "Competitive Zone",
+          "priceVnd": 19500,
+          "unit": "unknown",
+          "branchId": "vikings-hoang-hoa-tham",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/hoang-hoa-tham",
+          "evidenceId": "B02-007",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-hoang-hoa-tham-4",
+          "serviceId": "vikings-hoang-hoa-tham-4",
+          "label": "Super Zone",
+          "priceVnd": 14500,
+          "unit": "unknown",
+          "branchId": "vikings-hoang-hoa-tham",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/hoang-hoa-tham",
+          "evidenceId": "B02-007",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        },
+        {
+          "id": "B02-vikings-hoang-hoa-tham-5",
+          "serviceId": "vikings-hoang-hoa-tham-5",
+          "label": "Private Zone",
+          "priceVnd": 19500,
+          "unit": "unknown",
+          "branchId": "vikings-hoang-hoa-tham",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://www.vikings.vn/cyber/hoang-hoa-tham",
+          "evidenceId": "B02-007",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_UNIT",
+          "conditions": [
+            "Cần hỏi đơn vị theo máy hay phòng, block tính tiền, tài khoản và phụ thu; không tự suy từ tên Room."
+          ],
+          "eligibility": "unspecified"
+        }
+      ],
+      "catalogMatch": null,
+      "parentVenueId": null,
+      "dedupeDecision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+    },
+    {
+      "venueId": "96-ceramics-dang-van-ngu",
+      "name": "96 Ceramics Đặng Văn Ngữ",
+      "category": "workshop",
+      "address": "28 Đặng Văn Ngữ, Kim Liên, Hà Nội",
+      "area": "Đống Đa",
+      "sourceUrls": [
+        "https://96ceramics.com/"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-008",
+      "dedupeKey": "96 Ceramics Đặng Văn Ngữ|28 Đặng Văn Ngữ, Kim Liên, Hà Nội",
+      "offers": [],
+      "catalogMatch": {
+        "id": "96-ceramics-dang-van-ngu",
+        "address": "28 Đặng Văn Ngữ, Hà Nội",
+        "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+      },
+      "parentVenueId": null,
+      "dedupeDecision": "NO_NEW_CATALOG_ROW"
+    },
+    {
+      "venueId": "96-ceramics-van-cao",
+      "name": "96 Ceramics Văn Cao",
+      "category": "workshop",
+      "address": "Số 1 ngách 24 ngõ 97 Văn Cao, Ngọc Hà, Hà Nội",
+      "area": "Ba Đình",
+      "sourceUrls": [
+        "https://96ceramics.com/"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-009",
+      "dedupeKey": "96 Ceramics Văn Cao|Số 1 ngách 24 ngõ 97 Văn Cao, Ngọc Hà, Hà Nội",
+      "offers": [],
+      "catalogMatch": {
+        "id": "96-ceramics-van-cao",
+        "address": "Số 1 ngách 24 ngõ 97 Văn Cao, Hà Nội",
+        "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+      },
+      "parentVenueId": null,
+      "dedupeDecision": "NO_NEW_CATALOG_ROW"
+    },
+    {
+      "venueId": "lich-su-trang-tien",
+      "name": "Bảo tàng Lịch sử Quốc gia – Tràng Tiền",
+      "category": "culture",
+      "address": "1 Tràng Tiền, Hà Nội",
+      "area": "Hoàn Kiếm",
+      "sourceUrls": [
+        "https://baotanglichsu.vn/vi/Articles/3108/ve-va-le-phi"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-010",
+      "dedupeKey": "Bảo tàng Lịch sử Quốc gia – Tràng Tiền|1 Tràng Tiền, Hà Nội",
+      "offers": [
+        {
+          "id": "B02-lich-su-trang-tien-1",
+          "serviceId": "lich-su-trang-tien-1",
+          "label": "Người lớn – cả hai cơ sở",
+          "priceVnd": 40000,
+          "unit": "per_ticket",
+          "branchId": "lich-su-trang-tien",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://baotanglichsu.vn/vi/Articles/3108/ve-va-le-phi",
+          "evidenceId": "B02-010",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_HUMAN_REVIEW",
+          "conditions": [
+            "Cần người duyệt đối chiếu phạm vi và điều kiện tại cơ sở."
+          ],
+          "eligibility": "adult_standard"
+        },
+        {
+          "id": "B02-lich-su-trang-tien-2",
+          "serviceId": "lich-su-trang-tien-2",
+          "label": "Sinh viên có thẻ – cả hai cơ sở",
+          "priceVnd": 20000,
+          "unit": "per_ticket",
+          "branchId": "lich-su-trang-tien",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://baotanglichsu.vn/vi/Articles/3108/ve-va-le-phi",
+          "evidenceId": "B02-010",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_HUMAN_REVIEW",
+          "conditions": [
+            "Cần người duyệt đối chiếu phạm vi và điều kiện tại cơ sở."
+          ],
+          "eligibility": "student_with_card"
+        },
+        {
+          "id": "B02-lich-su-trang-tien-3",
+          "serviceId": "lich-su-trang-tien-3",
+          "label": "Học sinh có thẻ – cả hai cơ sở",
+          "priceVnd": 10000,
+          "unit": "per_ticket",
+          "branchId": "lich-su-trang-tien",
+          "checkedAt": "2026-10-18",
+          "sourceUrl": "https://baotanglichsu.vn/vi/Articles/3108/ve-va-le-phi",
+          "evidenceId": "B02-010",
+          "evidenceStatus": "operator_readable_human_review_required",
+          "quoteStatus": "HOLD_HUMAN_REVIEW",
+          "conditions": [
+            "Cần người duyệt đối chiếu phạm vi và điều kiện tại cơ sở."
+          ],
+          "eligibility": "pupil_with_card"
+        }
+      ],
+      "catalogMatch": null,
+      "parentVenueId": null,
+      "dedupeDecision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+    },
+    {
+      "venueId": "lich-su-tran-quang-khai",
+      "name": "Bảo tàng Lịch sử Quốc gia – Trần Quang Khải",
+      "category": "culture",
+      "address": "216 Trần Quang Khải, Hà Nội",
+      "area": "Hoàn Kiếm",
+      "sourceUrls": [
+        "https://baotanglichsu.vn/vi/Articles/3108/ve-va-le-phi"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-011",
+      "dedupeKey": "Bảo tàng Lịch sử Quốc gia – Trần Quang Khải|216 Trần Quang Khải, Hà Nội",
+      "offers": [],
+      "catalogMatch": null,
+      "parentVenueId": null,
+      "dedupeDecision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+    },
+    {
+      "venueId": "vincom-ba-trieu",
+      "name": "Vincom Center Bà Triệu",
+      "category": "mall",
+      "address": "191 Bà Triệu, Hà Nội",
+      "area": "Hai Bà Trưng",
+      "sourceUrls": [
+        "https://vincom.com.vn/"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-012",
+      "dedupeKey": "Vincom Center Bà Triệu|191 Bà Triệu, Hà Nội",
+      "offers": [],
+      "catalogMatch": {
+        "id": "vincom-ba-trieu",
+        "address": "191 Bà Triệu, Hà Nội",
+        "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+      },
+      "parentVenueId": null,
+      "dedupeDecision": "NO_NEW_CATALOG_ROW"
+    },
+    {
+      "venueId": "vincom-smart-city",
+      "name": "Vincom Mega Mall Smart City",
+      "category": "mall",
+      "address": "KĐT Vinhomes Smart City, Đại Mỗ, Hà Nội",
+      "area": "Nam Từ Liêm",
+      "sourceUrls": [
+        "https://vincom.com.vn/"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-013",
+      "dedupeKey": "Vincom Mega Mall Smart City|KĐT Vinhomes Smart City, Đại Mỗ, Hà Nội",
+      "offers": [],
+      "catalogMatch": null,
+      "parentVenueId": null,
+      "dedupeDecision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+    },
+    {
+      "venueId": "vincom-pham-ngoc-thach",
+      "name": "Vincom Center Phạm Ngọc Thạch",
+      "category": "mall",
+      "address": "2 Phạm Ngọc Thạch, Kim Liên, Hà Nội",
+      "area": "Đống Đa",
+      "sourceUrls": [
+        "https://vincom.com.vn/"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-014",
+      "dedupeKey": "Vincom Center Phạm Ngọc Thạch|2 Phạm Ngọc Thạch, Kim Liên, Hà Nội",
+      "offers": [],
+      "catalogMatch": {
+        "id": "vincom-pham-ngoc-thach",
+        "address": "Vincom Center Phạm Ngọc Thạch, 2 Phạm Ngọc Thạch, Hà Nội",
+        "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+      },
+      "parentVenueId": null,
+      "dedupeDecision": "NO_NEW_CATALOG_ROW"
+    },
+    {
+      "venueId": "vincom-metropolis",
+      "name": "Vincom Center Metropolis",
+      "category": "mall",
+      "address": "29 Liễu Giai, Hà Nội",
+      "area": "Ba Đình",
+      "sourceUrls": [
+        "https://vincom.com.vn/"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-015",
+      "dedupeKey": "Vincom Center Metropolis|29 Liễu Giai, Hà Nội",
+      "offers": [],
+      "catalogMatch": {
+        "id": "vincom-metropolis",
+        "address": "29 Liễu Giai, Hà Nội",
+        "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+      },
+      "parentVenueId": null,
+      "dedupeDecision": "NO_NEW_CATALOG_ROW"
+    },
+    {
+      "venueId": "vincom-tran-duy-hung",
+      "name": "Vincom Center Trần Duy Hưng",
+      "category": "mall",
+      "address": "119 Trần Duy Hưng, Hà Nội",
+      "area": "Cầu Giấy",
+      "sourceUrls": [
+        "https://vincom.com.vn/"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-016",
+      "dedupeKey": "Vincom Center Trần Duy Hưng|119 Trần Duy Hưng, Hà Nội",
+      "offers": [],
+      "catalogMatch": {
+        "id": "vincom-tran-duy-hung",
+        "address": "119 Trần Duy Hưng, Hà Nội",
+        "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+      },
+      "parentVenueId": null,
+      "dedupeDecision": "NO_NEW_CATALOG_ROW"
+    },
+    {
+      "venueId": "cong-thai-ha",
+      "name": "Cộng Thái Hà",
+      "category": "cafe",
+      "address": null,
+      "area": null,
+      "sourceUrls": [
+        "https://congcaphe.com/stores"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-017",
+      "dedupeKey": "Cộng Thái Hà|ADDRESS_UNCONFIRMED",
+      "offers": [],
+      "catalogMatch": {
+        "id": "cong-thai-ha",
+        "address": "8 Thái Hà, Hà Nội",
+        "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+      },
+      "parentVenueId": null,
+      "dedupeDecision": "NO_NEW_CATALOG_ROW"
+    },
+    {
+      "venueId": "cong-quan-su",
+      "name": "Cộng Quán Sứ",
+      "category": "cafe",
+      "address": null,
+      "area": null,
+      "sourceUrls": [
+        "https://congcaphe.com/stores"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-018",
+      "dedupeKey": "Cộng Quán Sứ|ADDRESS_UNCONFIRMED",
+      "offers": [],
+      "catalogMatch": null,
+      "parentVenueId": null,
+      "dedupeDecision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+    },
+    {
+      "venueId": "cong-tran-huy-lieu",
+      "name": "Cộng Trần Huy Liệu",
+      "category": "cafe",
+      "address": null,
+      "area": null,
+      "sourceUrls": [
+        "https://congcaphe.com/stores"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-019",
+      "dedupeKey": "Cộng Trần Huy Liệu|ADDRESS_UNCONFIRMED",
+      "offers": [],
+      "catalogMatch": null,
+      "parentVenueId": null,
+      "dedupeDecision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+    },
+    {
+      "venueId": "cong-nguyen-van-huyen",
+      "name": "Cộng Nguyễn Văn Huyên",
+      "category": "cafe",
+      "address": null,
+      "area": null,
+      "sourceUrls": [
+        "https://congcaphe.com/stores"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-020",
+      "dedupeKey": "Cộng Nguyễn Văn Huyên|ADDRESS_UNCONFIRMED",
+      "offers": [],
+      "catalogMatch": null,
+      "parentVenueId": null,
+      "dedupeDecision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+    },
+    {
+      "venueId": "cong-hoang-cau",
+      "name": "Cộng Hoàng Cầu",
+      "category": "cafe",
+      "address": null,
+      "area": null,
+      "sourceUrls": [
+        "https://congcaphe.com/stores"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-021",
+      "dedupeKey": "Cộng Hoàng Cầu|ADDRESS_UNCONFIRMED",
+      "offers": [],
+      "catalogMatch": null,
+      "parentVenueId": null,
+      "dedupeDecision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+    },
+    {
+      "venueId": "bhd-the-garden",
+      "name": "BHD Star The Garden",
+      "category": "cinema",
+      "address": "Tầng 4 TTTM The Garden, The Manor, Mễ Trì, Hà Nội",
+      "area": "Từ Liêm",
+      "sourceUrls": [
+        "https://www.bhdstar.vn/rap-phim/bhd-star-the-garden/"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-022",
+      "dedupeKey": "BHD Star The Garden|Tầng 4 TTTM The Garden, The Manor, Mễ Trì, Hà Nội",
+      "offers": [],
+      "catalogMatch": null,
+      "parentVenueId": null,
+      "dedupeDecision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+    },
+    {
+      "venueId": "bhd-pham-ngoc-thach",
+      "name": "BHD Star Phạm Ngọc Thạch",
+      "category": "cinema",
+      "address": "Tầng 8 Vincom, 2 Phạm Ngọc Thạch, Kim Liên, Hà Nội",
+      "area": "Đống Đa",
+      "sourceUrls": [
+        "https://www.bhdstar.vn/rap-phim/bhd-star-pham-ngoc-thach/"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-023",
+      "dedupeKey": "BHD Star Phạm Ngọc Thạch|Tầng 8 Vincom, 2 Phạm Ngọc Thạch, Kim Liên, Hà Nội",
+      "offers": [],
+      "catalogMatch": null,
+      "parentVenueId": null,
+      "dedupeDecision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+    },
+    {
+      "venueId": "bhd-discovery",
+      "name": "BHD Star Discovery",
+      "category": "cinema",
+      "address": "Tầng 8 TTTM Discovery, 302 Cầu Giấy, Hà Nội",
+      "area": "Cầu Giấy",
+      "sourceUrls": [
+        "https://www.bhdstar.vn/rap-phim/bhd-star-discovery/"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-024",
+      "dedupeKey": "BHD Star Discovery|Tầng 8 TTTM Discovery, 302 Cầu Giấy, Hà Nội",
+      "offers": [],
+      "catalogMatch": null,
+      "parentVenueId": null,
+      "dedupeDecision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+    },
+    {
+      "venueId": "cgv-ba-trieu",
+      "name": "CGV Vincom Center Bà Triệu",
+      "category": "cinema",
+      "address": "191 Bà Triệu, Hà Nội",
+      "area": "Hai Bà Trưng",
+      "sourceUrls": [
+        "https://vincom.com.vn/vincom-center-ba-trieu/gioi-thieu"
+      ],
+      "geoVerified": false,
+      "capacityVerified": false,
+      "point": null,
+      "cost": null,
+      "evidenceId": "B02-025",
+      "dedupeKey": "CGV Vincom Center Bà Triệu|191 Bà Triệu, Hà Nội",
+      "offers": [],
+      "catalogMatch": null,
+      "parentVenueId": "vincom-ba-trieu",
+      "dedupeDecision": "SERVICE_WITHIN_EXISTING_BUILDING_HOLD"
+    }
+  ],
+  "promotions": [],
+  "unmatchedBrandPrices": [],
+  "sourceObservations": [
+    {
+      "evidenceId": "B02-001",
+      "sourceUrl": "https://www.vikings.vn/cyber/net-vik-tran-vy",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Tên, địa chỉ chi nhánh và số VND theo phân khu; đơn vị thời gian/tài nguyên chưa đủ rõ.",
+      "summarySha256": "5abff1ab40ea8fe1494089bf5a64a92e48a6b9a3893fd7c4a2104eb94ef6540e",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-002",
+      "sourceUrl": "https://www.vikings.vn/cyber/net-ha-dong",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Tên, địa chỉ chi nhánh và số VND theo phân khu; đơn vị thời gian/tài nguyên chưa đủ rõ.",
+      "summarySha256": "5abff1ab40ea8fe1494089bf5a64a92e48a6b9a3893fd7c4a2104eb94ef6540e",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-003",
+      "sourceUrl": "https://www.vikings.vn/cyber/bach-dang",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Tên, địa chỉ chi nhánh và số VND theo phân khu; đơn vị thời gian/tài nguyên chưa đủ rõ.",
+      "summarySha256": "5abff1ab40ea8fe1494089bf5a64a92e48a6b9a3893fd7c4a2104eb94ef6540e",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-004",
+      "sourceUrl": "https://www.vikings.vn/cyber/cau-giay",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Tên, địa chỉ chi nhánh và số VND theo phân khu; đơn vị thời gian/tài nguyên chưa đủ rõ.",
+      "summarySha256": "5abff1ab40ea8fe1494089bf5a64a92e48a6b9a3893fd7c4a2104eb94ef6540e",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-005",
+      "sourceUrl": "https://www.vikings.vn/cyber/giai-phong",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Tên, địa chỉ chi nhánh và số VND theo phân khu; đơn vị thời gian/tài nguyên chưa đủ rõ.",
+      "summarySha256": "5abff1ab40ea8fe1494089bf5a64a92e48a6b9a3893fd7c4a2104eb94ef6540e",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-006",
+      "sourceUrl": "https://www.vikings.vn/cyber/doan-tran-nghiep",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Tên, địa chỉ chi nhánh và số VND theo phân khu; đơn vị thời gian/tài nguyên chưa đủ rõ.",
+      "summarySha256": "5abff1ab40ea8fe1494089bf5a64a92e48a6b9a3893fd7c4a2104eb94ef6540e",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-007",
+      "sourceUrl": "https://www.vikings.vn/cyber/hoang-hoa-tham",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Tên, địa chỉ chi nhánh và số VND theo phân khu; đơn vị thời gian/tài nguyên chưa đủ rõ.",
+      "summarySha256": "5abff1ab40ea8fe1494089bf5a64a92e48a6b9a3893fd7c4a2104eb94ef6540e",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-008",
+      "sourceUrl": "https://96ceramics.com/",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Trang cơ sở công bố hai địa chỉ và hoạt động nặn, tô gốm; chưa trích được giá workshop.",
+      "summarySha256": "5b11278418317b3cf0273b45cae80a523372207f1a22e440f210444926f14643",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-009",
+      "sourceUrl": "https://96ceramics.com/",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Trang cơ sở công bố hai địa chỉ và hoạt động nặn, tô gốm; chưa trích được giá workshop.",
+      "summarySha256": "5b11278418317b3cf0273b45cae80a523372207f1a22e440f210444926f14643",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-010",
+      "sourceUrl": "https://baotanglichsu.vn/vi/Articles/3108/ve-va-le-phi",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Vé người lớn 40000, sinh viên 20000, học sinh 10000; một vé gồm cả hai cơ sở, không cộng hai lần.",
+      "summarySha256": "92b81c9657be5d0bd1a9f6ead10f36225c7f8aef5435a55da3b1d35031588280",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-011",
+      "sourceUrl": "https://baotanglichsu.vn/vi/Articles/3108/ve-va-le-phi",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Cơ sở thứ hai cùng quyền lợi vé Tràng Tiền; không tạo giá độc lập để tránh tính trùng.",
+      "summarySha256": "42b20d9d85aced19b9cd823351cd601c61624929a8afe87ff225fafd5775d67c",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-012",
+      "sourceUrl": "https://vincom.com.vn/",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Danh mục hệ thống công bố tên và địa chỉ; chưa xác định chi phí dịch vụ, không suy vé miễn phí.",
+      "summarySha256": "6f56566199b1bebb7616329c250d1d79d83567364e891a90252f65b7f39e2ad1",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-013",
+      "sourceUrl": "https://vincom.com.vn/",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Danh mục hệ thống công bố tên và địa chỉ; chưa xác định chi phí dịch vụ, không suy vé miễn phí.",
+      "summarySha256": "6f56566199b1bebb7616329c250d1d79d83567364e891a90252f65b7f39e2ad1",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-014",
+      "sourceUrl": "https://vincom.com.vn/",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Danh mục hệ thống công bố tên và địa chỉ; chưa xác định chi phí dịch vụ, không suy vé miễn phí.",
+      "summarySha256": "6f56566199b1bebb7616329c250d1d79d83567364e891a90252f65b7f39e2ad1",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-015",
+      "sourceUrl": "https://vincom.com.vn/",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Danh mục hệ thống công bố tên và địa chỉ; chưa xác định chi phí dịch vụ, không suy vé miễn phí.",
+      "summarySha256": "6f56566199b1bebb7616329c250d1d79d83567364e891a90252f65b7f39e2ad1",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-016",
+      "sourceUrl": "https://vincom.com.vn/",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Danh mục hệ thống công bố tên và địa chỉ; chưa xác định chi phí dịch vụ, không suy vé miễn phí.",
+      "summarySha256": "6f56566199b1bebb7616329c250d1d79d83567364e891a90252f65b7f39e2ad1",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-017",
+      "sourceUrl": "https://congcaphe.com/stores",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Danh mục Hà Nội có nhãn chi nhánh; địa chỉ đầy đủ và giá riêng chi nhánh chưa đọc được.",
+      "summarySha256": "5772ad5e534e2995520680c3c2a47fe79c027e33ca7c8d9f51025f19299ca1e4",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-018",
+      "sourceUrl": "https://congcaphe.com/stores",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Danh mục Hà Nội có nhãn chi nhánh; địa chỉ đầy đủ và giá riêng chi nhánh chưa đọc được.",
+      "summarySha256": "5772ad5e534e2995520680c3c2a47fe79c027e33ca7c8d9f51025f19299ca1e4",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-019",
+      "sourceUrl": "https://congcaphe.com/stores",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Danh mục Hà Nội có nhãn chi nhánh; địa chỉ đầy đủ và giá riêng chi nhánh chưa đọc được.",
+      "summarySha256": "5772ad5e534e2995520680c3c2a47fe79c027e33ca7c8d9f51025f19299ca1e4",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-020",
+      "sourceUrl": "https://congcaphe.com/stores",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Danh mục Hà Nội có nhãn chi nhánh; địa chỉ đầy đủ và giá riêng chi nhánh chưa đọc được.",
+      "summarySha256": "5772ad5e534e2995520680c3c2a47fe79c027e33ca7c8d9f51025f19299ca1e4",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-021",
+      "sourceUrl": "https://congcaphe.com/stores",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Danh mục Hà Nội có nhãn chi nhánh; địa chỉ đầy đủ và giá riêng chi nhánh chưa đọc được.",
+      "summarySha256": "5772ad5e534e2995520680c3c2a47fe79c027e33ca7c8d9f51025f19299ca1e4",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-022",
+      "sourceUrl": "https://www.bhdstar.vn/rap-phim/bhd-star-the-garden/",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Địa chỉ và điều kiện vé U22/trẻ em đọc được; bảng giá theo suất là ảnh, chưa trích thành giá số.",
+      "summarySha256": "df38ceb2823d7c7e0795a81eafda3502776cebcb52a7d1c60a28e527395ccdf9",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-023",
+      "sourceUrl": "https://www.bhdstar.vn/rap-phim/bhd-star-pham-ngoc-thach/",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Địa chỉ và điều kiện vé U22/trẻ em đọc được; bảng giá theo suất là ảnh, chưa trích thành giá số.",
+      "summarySha256": "df38ceb2823d7c7e0795a81eafda3502776cebcb52a7d1c60a28e527395ccdf9",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-024",
+      "sourceUrl": "https://www.bhdstar.vn/rap-phim/bhd-star-discovery/",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Địa chỉ và điều kiện vé U22/trẻ em đọc được; bảng giá theo suất là ảnh, chưa trích thành giá số.",
+      "summarySha256": "df38ceb2823d7c7e0795a81eafda3502776cebcb52a7d1c60a28e527395ccdf9",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "evidenceId": "B02-025",
+      "sourceUrl": "https://vincom.com.vn/vincom-center-ba-trieu/gioi-thieu",
+      "accessedOn": "2026-10-18",
+      "sourceType": "operator_publication",
+      "httpReachable": "TOOL_READABLE",
+      "pageReadable": true,
+      "factExtracted": "Trang chủ địa điểm xác nhận có CGV; nguồn chủ rạp timeout; không có giá theo suất.",
+      "summarySha256": "7ba24e4d84497e76e947093eda0e524df5bdc2ac0f96d361fded4ffa04724cde",
+      "hashScope": "curated_summary_not_page_bytes",
+      "operatorEvidence": true,
+      "humanReviewed": false,
+      "reviewer": "",
+      "decision": "HOLD",
+      "validFrom": null,
+      "validUntil": null
+    }
+  ],
+  "reviewPolicy": "No automatic approval; tool access dates are not human review dates; no geo or capacity verification."
+}
