@@ -219,13 +219,13 @@ test("changing context invalidates a generated outline", async ({ page }) => {
     .getByRole("button", { name: "Ghép phác thảo theo lựa chọn" })
     .click();
   await expect(
-    page.getByRole("button", { name: "Thêm cả phác thảo vào kèo" }),
+    page.getByRole("button", { name: "Thêm cả phác thảo vào kèo" }).first(),
   ).toBeVisible();
   await page
     .getByRole("spinbutton", { name: "Hội mình có mấy người?" })
     .fill("12");
   await expect(
-    page.getByRole("button", { name: "Thêm cả phác thảo vào kèo" }),
+    page.getByRole("button", { name: "Thêm cả phác thảo vào kèo" }).first(),
   ).toHaveCount(0);
 });
 test("legacy end-to-end smoke remains compatible", async ({ page }) => {

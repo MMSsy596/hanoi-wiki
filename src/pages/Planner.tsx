@@ -1,5 +1,5 @@
+import {ScenarioProposals} from '../components/ScenarioProposals';
 import { packPlan, unpackPlan } from "../domain/share";
-import { outlinePlan, scenarios } from "../domain/scenarios";
 import { recommendationGroups } from "../domain/discovery";
 import { planWarnings, reorderStops } from "../domain/planSafety";
 import { CategorySelect } from "../components/CategorySelect";
@@ -39,7 +39,9 @@ export function Planner({
   onAdd,
   onToast,
   onAppendOutline,
+  plan,
 }: {
+  plan:Plan;
   onAppendOutline?: (
     entries: Entry[],
     people: number,
@@ -62,13 +64,10 @@ export function Planner({
   const [show, setShow] = useState(false);
   const [explore, setExplore] = useState(false);
   const [gps, setGps] = useState("");
-  const [scenario, setScenario] = useState("rain");
-  const [outline, setOutline] = useState<ReturnType<typeof outlinePlan>>();
   const patch = (v: Partial<Context>) => {
     setContext((c) => ({ ...c, ...v }));
     setShow(false);
     setExplore(false);
-    setOutline(undefined);
   };
   const groups = useMemo(
     () => recommendationGroups(catalog, context),
@@ -280,80 +279,8 @@ export function Planner({
           <h2>
             <span className="step-dot">2</span>Chọn ý tưởng, tạo kỷ niệm
           </h2>
-          <section className="panel">
-            <h3>Gợi ý kèo 2–3 điểm</h3>
-            <p>
-              <a className="text-link" href={href("binh-chon")}>
-                Cả hội chưa thống nhất? Bình chọn trên cùng thiết bị →
-              </a>
-            </p>
-            <label>
-              Bối cảnh cuộc hẹn
-              <select
-                value={scenario}
-                onChange={(e) => {
-                  setScenario(e.target.value);
-                  setOutline(undefined);
-                }}
-              >
-                {scenarios.map((s) => (
-                  <option value={s.id} key={s.id}>
-                    {s.title}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button
-              className="btn secondary"
-              onClick={() =>
-                setOutline(outlinePlan(catalog, context, scenario, explore))
-              }
-            >
-              Ghép phác thảo theo lựa chọn
-            </button>
-            {outline && (
-              <>
-                <ol>
-                  {outline.stops.map((e) => (
-                    <li key={e.id}>
-                      {e.title} · {e.duration} phút dự trù{" "}
-                      <button
-                        className="text-link"
-                        onClick={() =>
-                          onAdd(e, context.people, {
-                            budgetPerPerson: context.budget,
-                            minutes: context.minutes,
-                            bufferMinutes: 15,
-                          })
-                        }
-                      >
-                        Thêm điểm này vào kèo
-                      </button>
-                    </li>
-                  ))}
-                </ol>
-                {outline.warnings.map((w) => (
-                  <p key={w} className="muted">
-                    {w}
-                  </p>
-                ))}
-                {onAppendOutline && outline.stops.length > 0 && (
-                  <button
-                    className="btn primary"
-                    onClick={() =>
-                      onAppendOutline(outline.stops, context.people, {
-                        budgetPerPerson: context.budget,
-                        minutes: context.minutes,
-                        bufferMinutes: 15,
-                      })
-                    }
-                  >
-                    Thêm cả phác thảo vào kèo
-                  </button>
-                )}
-              </>
-            )}
-          </section>
+          <p><a className="text-link" href={href('binh-chon')}>Cả hội chưa thống nhất? Bình chọn trên cùng thiết bị →</a></p>
+          <ScenarioProposals key={JSON.stringify([context,explore])} context={context} explore={explore} plan={plan} onAppend={onAppendOutline}/>
           {!show ? (
             <div className="planner-wait">
               <span>✳</span>

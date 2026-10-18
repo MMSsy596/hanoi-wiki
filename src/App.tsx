@@ -249,6 +249,7 @@ export default function App() {
     case "chot-keo":
       content = (
         <Planner
+          plan={plan}
           onAdd={onAdd}
           onAppendOutline={onAppendOutline}
           onToast={setToast}
