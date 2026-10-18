@@ -141,6 +141,7 @@ export function Places({
                   <a href={href(`chi-tiet/${e.id}`)}>{e.title}</a>
                 </h3>
                 <p>{e.address}</p>
+                <small>{geoLabel(e)}</small>
                 <small>
                   {e.availability === "seasonal"
                     ? "Theo mùa / dịp Tết · Xem lịch trước khi đi"

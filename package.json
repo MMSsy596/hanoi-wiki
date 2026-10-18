@@ -8,6 +8,7 @@
     "build": "npm run check:data && tsc --noEmit && vite build && node --experimental-strip-types scripts/build-public.ts && node scripts/build-offline.mjs && node --experimental-strip-types scripts/check-public.ts && node scripts/build-release.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run tests",
+    "check:geo": "node --experimental-strip-types scripts/check-geo-review.mjs",
     "check:data": "node --experimental-strip-types scripts/check-data.ts",
     "test:pilot": "playwright test --config playwright.pilot.config.ts",
     "test:browser": "playwright test",
