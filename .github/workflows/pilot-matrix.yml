@@ -1,8 +1,6 @@
 name: Pilot browser matrix
 on:
-  pull_request:
-  push:
-    branches: [main]
+  workflow_call:
   workflow_dispatch:
   schedule:
     - cron: '43 3 * * 3'

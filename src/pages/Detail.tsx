@@ -1,3 +1,4 @@
+import {CorrectionDownload} from '../components/CorrectionDownload';
 import { timerRemaining } from "../domain/timer";
 import { entryRelations } from "../domain/scenarios";
 import { evidenceWarnings, sourceTypeLabels, geoLabel } from "../domain/evidence";
@@ -222,14 +223,7 @@ export function Detail({
                 </small>
               </div>
             ))}
-            <a
-              className="text-link"
-              target="_blank"
-              rel="noreferrer"
-              href={`https://github.com/MMSsy596/hanoi-wiki/issues/new?title=${encodeURIComponent("Đính chính: " + e.title)}&body=${encodeURIComponent("Mã nội dung: " + e.id + "\nThông tin cần sửa:\nNguồn đối chiếu:")}`}
-            >
-              Báo thông tin cần sửa ↗
-            </a>
+            <CorrectionDownload entryId={e.id} title={e.title}/>
           </section>
         </div>
         <aside className="detail-aside">
