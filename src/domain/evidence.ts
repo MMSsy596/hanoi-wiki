@@ -1,4 +1,4 @@
-import type { Entry, Source, SourceEvidence } from "./types";
+import type { Entry, Source, SourceEvidence, GeoVerification } from "./types";
 export const localToday = () =>
   new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Ho_Chi_Minh",
@@ -105,16 +105,43 @@ export function sourceErrors(s: Source, today = localToday()) {
   return errors;
 }
 
-export function trustedGeo(e: Entry) {
+export function geoClaimErrors(g: GeoVerification, venueId: string, today = localToday()): string[] {
+  const errors: string[] = [];
+  if (!g || g.venueId !== venueId || !Array.isArray(g.point) || g.point.length !== 2 || !g.point.every(Number.isFinite) || g.point[0] < 20.8 || g.point[0] > 21.2 || g.point[1] < 105.65 || g.point[1] > 105.95) errors.push('Claim sai địa điểm hoặc tọa độ Hà Nội');
+  if (!g || !['candidate','review_required','verified','rejected'].includes(g.status) || !['entrance','specific_poi','address_point','building','area_centroid'].includes(g.pointType) || !['on_site','operator_location','official_map','osm_candidate','geocoded_address'].includes(g.method) || !Number.isInteger(g.reviewAfterDays) || g.reviewAfterDays < 1 || g.reviewAfterDays > 365) errors.push('Claim sai phân loại/hạn review');
+  if (!g || !Array.isArray(g.evidence) || !g.evidence.length) return [...errors,'Thiếu hồ sơ bằng chứng'];
+  const urls = new Set<string>();
+  for (const s of g.evidence) {
+    let validUrl = false;
+    try { const u=new URL(s.url); validUrl=u.protocol==='https:' && !u.username && !u.password; } catch { /* URL sai được trả về validator. */ }
+    if (!validUrl || urls.has(s.url) || !validDate(s.checkedAt) || s.checkedAt > today || !['exact_point','address','entrance','building'].includes(s.supports)) errors.push('Bằng chứng claim không hợp lệ');
+    urls.add(s.url);
+  }
+  if (g.status === 'verified') {
+    if (!validDate(g.reviewedAt) || g.reviewedAt > today || !g.reviewer?.trim() || !g.reviewNotes?.trim() || g.reviewer.length > 80 || !Number.isFinite(g.precisionMeters) || g.precisionMeters! < 1 || g.precisionMeters! > 100 || !['on_site','operator_location','official_map'].includes(g.method) || !g.evidence.some(s=>s.supports==='exact_point' && !!s.note?.trim()) || g.evidence.some(s=>s.checkedAt > g.reviewedAt!)) errors.push('Thiếu quyết định review tọa độ cụ thể');
+  }
+  return errors;
+}
+export function trustedGeo(e: Entry, today = localToday()) {
+  const g=e.geoVerification;
   return (
+    !!g && !geoClaimErrors(g,e.id,today).length && g.status === 'verified' &&
+    ['entrance','specific_poi','address_point'].includes(g.pointType) &&
+    new Date(g.reviewedAt!+'T00:00:00Z').getTime()+g.reviewAfterDays*86400000 >= new Date(today+'T00:00:00Z').getTime() &&
     e.geoQuality === "verified" &&
     e.pointQuality === "address" &&
     Number.isFinite(e.precisionMeters) &&
     e.precisionMeters! >= 1 &&
     e.precisionMeters! <= 100 &&
     !!e.point &&
-    hasFact(e, "geo")
+    e.point.every((n,i)=>n===g.point[i]) && e.precisionMeters===g.precisionMeters
   );
+}
+
+export function geoLabel(e: Entry) {
+  if (trustedGeo(e)) return e.geoVerification?.pointType==='entrance' ? 'Lối vào đã xác minh' : 'Điểm địa chỉ đã xác minh';
+  if (e.geoVerification?.pointType==='building' && e.geoVerification.status==='verified' && !geoClaimErrors(e.geoVerification,e.id).length) return 'Điểm tòa nhà · chưa xác minh lối vào';
+  return 'Pin xấp xỉ · chưa đủ hồ sơ còn hạn';
 }
 
 export const sourceTypeLabels = {

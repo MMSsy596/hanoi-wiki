@@ -1,4 +1,5 @@
 import { CategorySelect } from "../components/CategorySelect";
+import { geoLabel, trustedGeo } from '../domain/evidence';
 import { categories, matchesCategory } from "../data/taxonomy";
 import { useMemo, useState } from "react";
 import { ArrowUpRight, LocateFixed, MapPin, Plus } from "lucide-react";
@@ -75,6 +76,7 @@ export function Places({
         </p>
       </div>
       <div className="places-toolbar">
+        <p>{entries.filter(e=>trustedGeo(e)).length} điểm đạt chuẩn bán kính chính xác. Các điểm khác vẫn khám phá theo khu vực.</p>
         <CategorySelect value={category} onChange={setCategory} />
         <label className="sr-only" htmlFor="place-search">
           Tìm địa điểm
@@ -284,6 +286,7 @@ export function Places({
                 {current.emoji} {current.title}
               </h3>
               <p>{current.address}</p>
+              <p>{geoLabel(current)}</p>
               <MapLink entry={current} />
               <button className="text-link" onClick={() => setLive(!live)}>
                 {live ? "Ẩn bản đồ OSM" : "Mở bản đồ nền OpenStreetMap"}

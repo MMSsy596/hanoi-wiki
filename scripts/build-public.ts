@@ -1,3 +1,4 @@
+import { verificationQueue } from '../src/domain/verificationQueue.ts';
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -54,35 +55,7 @@ await writeFile(
   "dist/geo-review-candidates.json",
   JSON.stringify(geoCandidates, null, 2),
 );
-const queue = catalog
-  .filter(
-    (e) =>
-      e.kind === "venue" &&
-      geoCandidates.candidates.some(
-        (c: { venueId: string }) => c.venueId === e.id,
-      ),
-  )
-  .slice(0, 20)
-  .map((e) => ({
-    mapCandidate: geoCandidates.candidates.find(
-      (c: { venueId: string }) => c.venueId === e.id,
-    ),
-    id: e.id,
-    title: e.title,
-    address: e.address,
-    point: e.point,
-    pointQuality: e.pointQuality,
-    geoQuality: e.geoQuality,
-    precisionMeters: e.precisionMeters,
-    sourceUrls: e.sources.map((s) => s.url),
-    supportsFacts: [
-      ...new Set(e.sources.flatMap((s) => s.evidence?.supportsFacts ?? [])),
-    ],
-    missingFacts: ["geo", "capacity", "price", "hours"],
-    nextAction:
-      "Đối chiếu pin địa chỉ/cửa vào bằng nguồn chính thức hoặc khảo sát. Không nâng trạng thái từ geocoding/HTTP 200.",
-    warnings: evidenceWarnings(e),
-  }));
+const queue = verificationQueue(catalog, geoCandidates);
 await writeFile(
   "dist/verification-queue.json",
   JSON.stringify(

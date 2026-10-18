@@ -1,9 +1,17 @@
 import { evidenceWarnings } from "../src/domain/evidence.ts";
+import { geoClaimErrors } from '../src/domain/evidence.ts';
+import { geoVerifications } from '../src/data/geoVerifications.ts';
 import { entryRelations, scenarios } from "../src/domain/scenarios.ts";
 import { catalog, collections } from "../src/data/catalog.ts";
 import { validateEntry } from "../src/domain/engine.ts";
 const errors: string[] = [];
 const ids = new Set<string>();
+const claimIds = new Set<string>();
+for (const g of geoVerifications) {
+ if (claimIds.has(g.venueId) || !catalog.some(e=>e.id===g.venueId && e.kind==='venue')) errors.push('Claim trùng hoặc thiếu venue: '+g.venueId);
+ claimIds.add(g.venueId);
+ errors.push(...geoClaimErrors(g,g.venueId).map(s=>g.venueId+': '+s));
+}
 for (const e of catalog) {
   if (ids.has(e.id)) errors.push(`${e.id}: mã trùng`);
   ids.add(e.id);

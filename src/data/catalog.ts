@@ -2,6 +2,7 @@ import { toWikiEntry } from "../domain/wikiAdapter.ts";
 import { extraSongRows } from "./songExpansion.ts";
 import { extraGameRows } from "./gameExpansion.ts";
 import { legacyEvidence } from "../domain/evidence.ts";
+import { applyGeoVerification } from './geoVerifications.ts';
 import type { Entry, Kind, Source, LegacyWikiFields } from "../domain/types";
 import { categories, categoryGroups, legacyCategories } from "./taxonomy.ts";
 import { venueSeeds } from "./venueSeeds.ts";
@@ -1694,6 +1695,7 @@ export const catalog: Entry[] = [
     evidence: s.evidence ?? legacyEvidence(s, e.kind === "venue"),
   })),
 }));
+for (let i=0;i<catalog.length;i++) catalog[i]=applyGeoVerification(catalog[i]);
 export const wikiCatalog = catalog.map(toWikiEntry);
 export const collections = [
   {

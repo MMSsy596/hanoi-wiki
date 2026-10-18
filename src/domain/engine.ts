@@ -392,11 +392,7 @@ export function validateEntry(e: Entry) {
     out.push("Sức chứa thiếu bằng chứng");
   if (
     e.geoQuality === "verified" &&
-    (!hasFact(e, "geo") ||
-      e.pointQuality !== "address" ||
-      !Number.isFinite(e.precisionMeters) ||
-      e.precisionMeters! < 1 ||
-      e.precisionMeters! > 100)
+    !trustedGeo(e)
   )
     out.push("Tọa độ kiểm chứng thiếu bằng chứng vị trí/độ chính xác");
   if (
