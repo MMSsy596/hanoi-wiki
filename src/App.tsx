@@ -1,4 +1,6 @@
 import {parseRoute,pathForEntry} from './domain/routes';
+import type {BudgetDraft} from './domain/budget';
+import {validBudgetDraft} from './domain/budgetStorage';
 import { Poll } from "./pages/Poll";
 import { useEffect, useState } from "react";
 import { nextStopStart } from "./domain/planSafety";
@@ -63,6 +65,7 @@ export default function App() {
       load("ck:playlist", [], stringArray),
     ),
     [plan, setPlan] = useState(() => load("ck:plan", emptyPlan, validPlan));
+  const [importedBudget,setImportedBudget]=useState<BudgetDraft>();
   useEffect(() => {
     const handler = () => {
       setRoute(routeFromLocation());
@@ -268,10 +271,11 @@ export default function App() {
       );
       break;
     case "keo":
-      content = <PlanPage plan={plan} setPlan={setPlan} onToast={setToast} />;
+      content = <PlanPage plan={plan} setPlan={setPlan} onToast={setToast} initialBudget={importedBudget&&validBudgetDraft(importedBudget,plan)?importedBudget:undefined}/>;
       break;
     case "chia-se":
-      content = <SharedPlan token={id} setPlan={setPlan} onToast={setToast} />;
+    case "chia-se-du-tru":
+      content = <SharedPlan token={id} setPlan={setPlan} onToast={setToast} onBudgetClone={(p,d)=>{setPlan(p);setImportedBudget(d);}}/>;
       break;
     case "da-luu":
       content = <Saved ids={saved} onSave={onSave} onAdd={onAdd} />;
