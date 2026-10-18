@@ -1,8 +1,6 @@
 import {pathForEntry,canonicalForEntry} from '../src/domain/routes.ts';
 import { verificationQueue } from '../src/domain/verificationQueue.ts';
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
-import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { catalog } from "../src/data/catalog.ts";
 import { evidenceWarnings } from "../src/domain/evidence.ts";
 const base = process.env.VITE_BASE_PATH ?? "/";
@@ -68,26 +66,4 @@ await writeFile(
     2,
   ),
 );
-const files = [
-  "index.html",
-  ...(await readdir("dist/assets")).map((s) => "assets/" + s),
-];
-const assets: Record<string, string> = {};
-for (const f of files)
-  assets[f] = createHash("sha256")
-    .update(await readFile("dist/" + f))
-    .digest("hex");
-const sha =
-  process.env.RELEASE_SHA ??
-  execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
-await writeFile(
-  "dist/release.json",
-  JSON.stringify(
-    { sha, builtAt: new Date().toISOString(), assets, entries: catalog.length },
-    null,
-    2,
-  ),
-);
-console.log(
-  `Public HTML: ${paths.length} pages; geo queue: ${queue.length}; release ${sha}`,
-);
+console.log(`Public HTML: ${paths.length} pages; geo queue: ${queue.length}`);
