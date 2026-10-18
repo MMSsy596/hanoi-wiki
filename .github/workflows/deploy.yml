@@ -24,6 +24,10 @@ jobs:
       - run: npm run build
         env:
           RELEASE_SHA: ${{ github.sha }}
+      - name: Require exact CI release identity
+        run: node -e "const r=require('./dist/release.json'); if(r.sha!==process.env.EXPECTED_SHA || r.schemaVersion!==2) process.exit(1)"
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - uses: actions/upload-artifact@v4
@@ -100,3 +104,16 @@ jobs:
         with:
           name: verified-release
           path: output/release-verified.json
+  release-status:
+    if: always()
+    needs: [check-build, cloudflare]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report code and deployment separately
+        env:
+          CODE_RESULT: ${{ needs.check-build.result }}
+          CF_RESULT: ${{ needs.cloudflare.result }}
+        run: |
+          echo "Code CI: $CODE_RESULT" >> "$GITHUB_STEP_SUMMARY"
+          echo "Cloudflare Deploy: $CF_RESULT" >> "$GITHUB_STEP_SUMMARY"
+          echo "Skipped requires ENABLE_CLOUDFLARE and dedicated secrets; it does not prove deployment." >> "$GITHUB_STEP_SUMMARY"

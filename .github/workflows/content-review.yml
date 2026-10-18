@@ -1,0 +1,37 @@
+name: Weekly content review report
+on:
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: Probe public source URLs (does not verify venue facts)
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 2 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: content-review
+  cancel-in-progress: false
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run review:content
+        if: github.event.inputs.probe != 'true'
+      - run: npm run review:content -- --probe
+        if: github.event.inputs.probe == 'true'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: content-review
+          path: |
+            output/content-review.json
+            output/content-review.md
+          retention-days: 14
