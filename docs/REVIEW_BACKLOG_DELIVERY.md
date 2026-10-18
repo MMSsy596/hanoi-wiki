@@ -32,13 +32,22 @@ Năm scenario: ngày mưa, họp lớp, sinh nhật, buổi hẹn đầu, nhóm 
 
 ## Kiểm tra và phát hành
 
-Chạy `npm ci`, `npm test`, `npm run build`, `npm run test:browser`. Chrome được dùng ở Windows; CI cài Chromium. Ảnh/trace nằm trong output, không đưa lịch cá nhân vào Git.
+Chạy 
+pm ci`, 
+pm test`, 
+pm run build`, 
+pm run test:browser`. Chrome được dùng ở Windows; CI cài Chromium. Ảnh/trace nằm trong output, không đưa lịch cá nhân vào Git.
 
-Sau commit, build lại để release SHA đúng commit. Deploy Worker staging `chot-keo-wiki-staging`, chạy browser bằng `E2E_BASE_URL`, `node scripts/verify-release.mjs <staging-url>`. Chỉ khi staging qua mới deploy production rồi chạy script đối chiếu production. Một CI xanh không thay cho release gate.
+Sau commit, build lại để release SHA đúng commit. Deploy Worker staging `chot-keo-wiki-staging`, chạy browser bằng `E2E_BASE_URL`, 
+ode scripts/verify-release.mjs <staging-url>`. Chỉ khi staging qua mới deploy production rồi chạy script đối chiếu production. Một CI xanh không thay cho release gate.
 
-Rollback: checkout commit đã nghiệm thu trong nhánh khôi phục sạch, `npm ci`, build/browser, deploy và kiểm tra **staging** trước, rồi deploy production và đối chiếu SHA/hash. Không sửa JSON release bằng tay. Không phục hồi bản dựng chưa kiểm tra hoặc ghi nhận success khi deploy/health check lỗi. Đọc release hiện tại tại `/release.json`; nguồn bằng chứng local ở `output/release-verified.json`.
+Rollback: checkout commit đã nghiệm thu trong nhánh khôi phục sạch, 
+pm ci`, build/browser, deploy và kiểm tra **staging** trước, rồi deploy production và đối chiếu SHA/hash. Không sửa JSON release bằng tay. Không phục hồi bản dựng chưa kiểm tra hoặc ghi nhận success khi deploy/health check lỗi. Đọc release hiện tại tại `/release.json`; nguồn bằng chứng local ở `output/release-verified.json`.
 
 ## Dữ liệu bản đồ ứng viên
 
 `src/data/geoReviewCandidates.json` là phần dữ liệu ứng viên được trích từ OpenStreetMap qua Overpass, © OpenStreetMap contributors, ODbL 1.0. Bản public `/geo-review-candidates.json` giữ source URL/license và định danh địa vật để đối chiếu; không phải nguồn tọa độ confirmed của app. Không sử dụng dữ liệu Google Places hoặc tải ảnh của quán.
-`n## Nâng cấp tiếp theo theo B82D016`n`nĐã thay chính sách geo từ metadata sang hồ sơ duyệt còn hạn; điểm tòa nhà tách riêng cửa vào. URL canonical public và link công cụ root-aware; release manifest cuối build kiểm toàn bộ public assets. Proposal ghép hoạt động/quán, tổng known/unknown, đổi điểm và giới hạn ngày; nguồn định kỳ được triage read-only. Xem NEXT_PHASE_DELIVERY.md cho kết quả thực thi và các mục HOLD_EXTERNAL. Không nâng 0 pin thật thành verified hoặc bật dedicated CI secrets khi chưa được cấp.
+
+## Nâng cấp tiếp theo theo B82D016
+
+Đã thay chính sách geo từ metadata sang hồ sơ duyệt còn hạn; điểm tòa nhà tách riêng cửa vào. URL canonical public và link công cụ root-aware; release manifest cuối build kiểm toàn bộ public assets. Proposal ghép hoạt động/quán, tổng known/unknown, đổi điểm và giới hạn ngày; nguồn định kỳ được triage read-only. Xem NEXT_PHASE_DELIVERY.md cho kết quả thực thi và các mục HOLD_EXTERNAL. Không nâng 0 pin thật thành verified hoặc bật dedicated CI secrets khi chưa được cấp.
