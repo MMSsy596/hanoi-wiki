@@ -112,13 +112,14 @@ export function geoClaimErrors(g: GeoVerification, venueId: string, today = loca
   if (!g || !Array.isArray(g.evidence) || !g.evidence.length) return [...errors,'Thiếu hồ sơ bằng chứng'];
   const urls = new Set<string>();
   for (const s of g.evidence) {
+    if(!s || typeof s!=='object' || typeof s.url!=='string') {errors.push('Bằng chứng claim không hợp lệ');continue;}
     let validUrl = false;
     try { const u=new URL(s.url); validUrl=u.protocol==='https:' && !u.username && !u.password; } catch { /* URL sai được trả về validator. */ }
     if (!validUrl || urls.has(s.url) || !validDate(s.checkedAt) || s.checkedAt > today || !['exact_point','address','entrance','building'].includes(s.supports)) errors.push('Bằng chứng claim không hợp lệ');
     urls.add(s.url);
   }
   if (g.status === 'verified') {
-    if (!validDate(g.reviewedAt) || g.reviewedAt > today || !g.reviewer?.trim() || !g.reviewNotes?.trim() || g.reviewer.length > 80 || !Number.isFinite(g.precisionMeters) || g.precisionMeters! < 1 || g.precisionMeters! > 100 || !['on_site','operator_location','official_map'].includes(g.method) || !g.evidence.some(s=>s.supports==='exact_point' && !!s.note?.trim()) || g.evidence.some(s=>s.checkedAt > g.reviewedAt!)) errors.push('Thiếu quyết định review tọa độ cụ thể');
+    if (!validDate(g.reviewedAt) || g.reviewedAt > today || typeof g.reviewer!=='string' || !g.reviewer.trim() || typeof g.reviewNotes!=='string' || !g.reviewNotes.trim() || g.reviewer.length > 80 || !Number.isFinite(g.precisionMeters) || g.precisionMeters! < 1 || g.precisionMeters! > 100 || !['on_site','operator_location','official_map'].includes(g.method) || !g.evidence.some(s=>s && s.supports==='exact_point' && typeof s.note==='string' && !!s.note.trim()) || g.evidence.some(s=>!s || !validDate(s.checkedAt) || s.checkedAt > g.reviewedAt!)) errors.push('Thiếu quyết định review tọa độ cụ thể');
   }
   return errors;
 }
@@ -143,6 +144,11 @@ export function trustedGeo(e: Entry, today = localToday()) {
 }
 
 export function geoLabel(e: Entry,today=localToday()) {
+  const g=e.geoVerification;
+  if(g?.status==='rejected') return 'Pin xấp xỉ · hồ sơ bị từ chối';
+  if(g?.status==='review_required') return 'Pin xấp xỉ · hồ sơ cần duyệt lại';
+  if(g?.status==='candidate') return 'Pin xấp xỉ · ứng viên chưa duyệt';
+  if(g?.status==='verified' && !geoClaimErrors(g,e.id,today).length && !currentGeoReview(g,today)) return 'Pin xấp xỉ · hồ sơ hết hạn';
   if (trustedGeo(e,today)) return e.geoVerification?.pointType==='entrance' ? 'Lối vào đã xác minh' : 'Điểm địa chỉ đã xác minh';
   if (e.geoVerification?.pointType==='building' && e.geoVerification.status==='verified' && !geoClaimErrors(e.geoVerification,e.id,today).length && currentGeoReview(e.geoVerification,today)) return 'Điểm tòa nhà · chưa xác minh lối vào';
   return 'Pin xấp xỉ · chưa đủ hồ sơ còn hạn';
