@@ -1,10 +1,13 @@
 import {GroupBudget} from '../components/GroupBudget';
 import {BudgetTransfer} from '../components/BudgetTransfer';
 import {useBudgetDraft} from '../domain/useBudgetDraft';
-import type {BudgetDraft} from '../domain/budget';
+import type {BudgetDraft,PlannerBudgetRequest} from '../domain/budget';
 import {cloneBudget} from '../domain/budgetStorage';
+import {validBudgetDraft} from '../domain/budgetStorage';
+import type {PriceSelection} from '../domain/pricing';
+import {nextStopStart} from '../domain/planSafety';
 import {unpackBudget} from '../domain/budgetShare';
-import {emptyBudget,budgetSummary} from '../domain/budget';
+import {emptyBudget,budgetSummary,budgetRevision} from '../domain/budget';
 import {priceQuotes} from '../data/priceQuotes';
 import {ScenarioProposals} from '../components/ScenarioProposals';
 import {trustedGeo} from '../domain/evidence';
@@ -49,14 +52,18 @@ export function Planner({
   onToast,
   onAppendOutline,
   plan,
+  budget,
 }: {
   plan:Plan;
+  budget?:BudgetDraft;
   onAppendOutline?: (
     entries: Entry[],
     people: number,
     constraints: Plan["constraints"],
-  ) => void;
-  onAdd: (e: Entry, people?: number, constraints?: Plan["constraints"]) => void;
+    selections?:Record<string,PriceSelection[]>,
+    request?:PlannerBudgetRequest,
+  ) => boolean;
+  onAdd: (e: Entry, people?: number, constraints?: Plan["constraints"],request?:PlannerBudgetRequest) => void;
   onToast: (s: string) => void;
 }) {
   const [context, setContext] = useState<Context>({
@@ -71,6 +78,8 @@ export function Planner({
     strictBudget: true,
   });
   const [show, setShow] = useState(false);
+  const [budgetView,setBudgetView]=useState<'group'|'per_person'>('per_person');
+  const displayedGroupBudget=context.budget*(context.budgetMode==='group'?1:context.people);
   const [explore, setExplore] = useState(false);
   const [gps, setGps] = useState("");
   const patch = (v: Partial<Context>) => {
@@ -83,6 +92,11 @@ export function Planner({
     [context],
   );
   const suggestions = groups.strict;
+  const proposalPricing=useMemo(()=>{
+    const draft=budget??emptyBudget(plan);
+    return {quotes:priceQuotes,selectionsByVenue:Object.fromEntries(draft.stops.map(s=>[s.entryId,s.selections])),date:plan.date,start:nextStopStart(plan.stops,plan.constraints?.bufferMinutes??15),calendar:draft.calendar,ticketCounts:draft.ticketCounts,existing:{plan,draft}};
+  },[plan,budget]);
+  const budgetRequest:PlannerBudgetRequest={budgetValue:context.budget,budgetBasis:context.budgetMode??'per_person',strictBudget:context.strictBudget,revision:budgetRevision(plan,budget)};
   function locate() {
     if (!navigator.geolocation) {
       setGps("Trình duyệt chưa hỗ trợ vị trí. Chọn khu vực thủ công nhé.");
@@ -131,17 +145,19 @@ export function Planner({
               />
             </label>
             <label>
-              Ngân sách mỗi người (đ)
+              {budgetView==='group'?'Ngân sách cả nhóm (đ)':'Ngân sách mỗi người (đ)'}
               <input
                 type="number"
                 min="0"
                 max="100000000"
-                step="10000"
+                step="1"
                 required
-                value={context.budget}
-                onChange={(e) => patch({ budget: +e.target.value })}
+                value={budgetView==='group'?displayedGroupBudget:Math.floor(displayedGroupBudget/Math.max(1,context.people))}
+                onChange={(e) => patch({ budget: +e.target.value,budgetMode:budgetView })}
               />
             </label>
+            <label>Phạm vi ngân sách<select value={budgetView} onChange={e=>setBudgetView(e.target.value as 'group'|'per_person')}><option value="per_person">Đầu người</option><option value="group">Cả nhóm</option></select></label>
+            {budgetView==='per_person'&&displayedGroupBudget%Math.max(1,context.people)!==0&&<small>Giữ nguyên quỹ nhóm {money(displayedGroupBudget)}; số bình quân hiển thị làm tròn xuống, chưa thay đổi ngân sách.</small>}
             <label>
               Có bao nhiêu thời gian?
               <select
@@ -291,7 +307,8 @@ export function Planner({
             <span className="step-dot">2</span>Chọn ý tưởng, tạo kỷ niệm
           </h2>
           <p><a className="text-link" href={href('binh-chon')}>Cả hội chưa thống nhất? Bình chọn trên cùng thiết bị →</a></p>
-          <ScenarioProposals key={JSON.stringify([context,explore])} context={context} explore={explore} plan={plan} onAppend={onAppendOutline}/>
+          {(plan.stops.length>0||!!budget?.extras.length)&&<p className="warning">Giữ quỹ kèo hiện tại {money(budgetSummary(plan,budget??emptyBudget(plan),priceQuotes).budget)} khi thêm ý tưởng. Muốn thay quỹ, chỉnh tại Kèo của mình rồi tạo lại gợi ý.</p>}
+          <ScenarioProposals key={JSON.stringify([context,explore,proposalPricing])} context={context} explore={explore} plan={plan} pricing={proposalPricing} budgetRequest={budgetRequest} onAppend={onAppendOutline}/>
           {!show ? (
             <div className="planner-wait">
               <span>✳</span>
@@ -343,10 +360,10 @@ export function Planner({
                         className="text-link"
                         onClick={() => {
                           onAdd(e, context.people, {
-                            budgetPerPerson: context.budget,
+                            budgetPerPerson: context.budgetMode==='group'?Math.floor(context.budget/context.people):context.budget,
                             minutes: context.minutes,
                             bufferMinutes: 15,
-                          });
+                          },budgetRequest);
                         }}
                       >
                         <Plus size={15} />
@@ -393,10 +410,10 @@ export function Planner({
                                 className="text-link"
                                 onClick={() =>
                                   onAdd(e, context.people, {
-                                    budgetPerPerson: context.budget,
+                                    budgetPerPerson: context.budgetMode==='group'?Math.floor(context.budget/context.people):context.budget,
                                     minutes: context.minutes,
                                     bufferMinutes: 15,
-                                  })
+                                  },{...budgetRequest,strictBudget:false})
                                 }
                               >
                                 Thêm vào lịch trình
@@ -429,6 +446,7 @@ export function PlanPage({
   shared = false,
   initialBudget,
   onBudgetClone,
+  onDraftChange,
 }: {
   plan: Plan;
   setPlan: (p: Plan) => void;
@@ -436,12 +454,14 @@ export function PlanPage({
   shared?: boolean;
   initialBudget?:BudgetDraft;
   onBudgetClone?:(p:Plan,d:BudgetDraft)=>void;
+  onDraftChange?:(d:BudgetDraft)=>void;
 }) {
   const [share, setShare] = useState(""),
     [expense, setExpense] = useState(""),
     [payers, setPayers] = useState("");
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const {draft:budgetDraft,setDraft:setBudgetDraft,storageError:budgetStorageError}=useBudgetDraft(plan,shared,initialBudget);
+  useEffect(()=>{if(!shared&&validBudgetDraft(budgetDraft,plan))onDraftChange?.(budgetDraft);},[budgetDraft,plan,shared]);
   const detailed=budgetSummary(plan,budgetDraft,priceQuotes);
   const total = {min:detailed.min,max:detailed.max,unknown:detailed.unknown.length},
     errors = planErrors(plan),
@@ -835,7 +855,7 @@ export function PlanPage({
             )}
             <hr />
             <p className="muted">
-              Chưa bao gồm khoản ngoài các điểm đã nhập. Giá là dự trù; cần xác
+              Đã cộng các khoản ngoài lịch trình mà nhóm nhập; chưa bao gồm khoản chưa được chọn hoặc chưa biết giá. Giá là dự trù; cần xác
               nhận trước khi đi.
             </p>
             {shared ? (

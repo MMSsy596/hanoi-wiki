@@ -1,6 +1,10 @@
 import {parseRoute,pathForEntry} from './domain/routes';
-import type {BudgetDraft} from './domain/budget';
+import type {BudgetDraft,PlannerBudgetRequest} from './domain/budget';
 import {validBudgetDraft} from './domain/budgetStorage';
+import {budgetStorageKey} from './domain/budgetStorage';
+import {budgetForAppend,appendedBudgetGate,budgetRevision} from './domain/budget';
+import {priceQuotes} from './data/priceQuotes';
+import type {PriceSelection} from './domain/pricing';
 import { Poll } from "./pages/Poll";
 import { useEffect, useState } from "react";
 import { nextStopStart } from "./domain/planSafety";
@@ -80,12 +84,17 @@ export default function App() {
       localStorage.setItem("ck:saved", JSON.stringify(saved));
       localStorage.setItem("ck:playlist", JSON.stringify(playlist));
       // Giữ bản hợp lệ gần nhất nếu một trường nhập đang ở trạng thái chưa hoàn chỉnh.
-      if (validPlan(plan))
+      if (validPlan(plan)) {
         localStorage.setItem("ck:plan", JSON.stringify(plan));
+      }
     } catch {
       setStorageWarning(true);
     }
   }, [saved, playlist, plan]);
+  useEffect(()=>{
+    // Đổi dự trù chỉ ghi sidecar, không ghi lại một Plan cũ khi storage vừa được nhập từ nơi khác.
+    if(importedBudget&&validBudgetDraft(importedBudget,plan))try{localStorage.setItem(budgetStorageKey,JSON.stringify(importedBudget));}catch{setStorageWarning(true);}
+  },[plan,importedBudget]);
   useEffect(() => {
     if (!toast) return;
     const id = setTimeout(() => setToast(""), 4000);
@@ -152,10 +161,33 @@ export default function App() {
       saved.includes(id) ? "Đã bỏ lưu ý tưởng." : "Đã cất vào túi ý tưởng!",
     );
   }
+  function currentBudget() {
+    let draft=importedBudget&&validBudgetDraft(importedBudget,plan)?importedBudget:undefined;
+    if(!draft)try{const stored=JSON.parse(localStorage.getItem(budgetStorageKey)??'null');if(validBudgetDraft(stored,plan))draft=stored;}catch{/* Không đọc được storage; dùng bản trong phiên nếu có. */}
+    return draft;
+  }
+  const activeBudget=currentBudget();
+  function commitAppend(next:Plan,selections?:Record<string,PriceSelection[]>,request?:PlannerBudgetRequest) {
+    const draft=currentBudget();
+    if(request?.revision!==undefined&&request.revision!==budgetRevision(plan,draft)) {
+      setToast('Kèo đã thay đổi. Tạo lại gợi ý để kiểm tra quỹ hiện tại.');return false;
+    }
+    try {
+      const {budget,warning}=budgetForAppend(plan,draft,next,selections,request);
+      const gate=appendedBudgetGate(plan,draft,next,budget,priceQuotes,request?.strictBudget??false,warning);
+      // Kiểm lại cả kèo ngay khi ghi, dùng cùng selections và bộ tính như màn hình xem trước.
+      if(!gate.allowed){setToast(gate.unknown?'Kèo còn khoản chưa rõ. Chủ động mở khám phá hoặc hoàn thiện dự trù rồi tạo lại gợi ý.':'Tổng cả kèo vượt quỹ. Chỉnh quỹ hoặc lựa chọn rồi tạo lại gợi ý.');return false;}
+      // Chỉ làm tròn bản tương thích v1 sau khi đã chốt quỹ chính xác trong sidecar.
+      const committed=request?{...next,constraints:{...next.constraints,budgetPerPerson:Math.min(100000000,Math.floor(gate.budget/next.people))}}:next;
+      if(!validBudgetDraft(budget,committed)){setToast('Dự trù hoặc lịch trình không hợp lệ; kèo hiện tại được giữ lại.');return false;}
+      setImportedBudget(budget);setPlan(committed);setToast(warning??'Đã thêm vào kèo của mình!');return true;
+    }catch{setToast('Không tính được dự trù hợp lệ; kèo hiện tại được giữ lại.');return false;}
+  }
   function onAdd(
     e: Entry,
     people = plan.people,
     constraints?: Plan["constraints"],
+    request?:PlannerBudgetRequest,
   ) {
     if (e.kind === "song") {
       if (playlist.includes(e.id)) {
@@ -178,22 +210,24 @@ export default function App() {
       setToast("Kèo đã kín ngày. Hãy chỉnh thời gian trước khi thêm.");
       return;
     }
-    setPlan({
+    const addedPlan={
       ...plan,
       people,
       constraints: constraints ?? plan.constraints,
       stops: [...plan.stops, makeStop(e, start)],
-    });
-    setToast("Đã thêm vào kèo của mình!");
+    };
+    commitAppend(addedPlan,undefined,request);
   }
   function onAppendOutline(
     entries: Entry[],
     people: number,
     constraints: Plan["constraints"],
-  ) {
+    selections?:Record<string,PriceSelection[]>,
+    request?:PlannerBudgetRequest,
+  ):boolean {
     if (plan.stops.length + entries.length > 30) {
       setToast("Mỗi kèo tối đa 30 điểm dừng.");
-      return;
+      return false;
     }
     let start = nextStopStart(plan.stops, constraints?.bufferMinutes ?? 15);
     const next = entries.map((e) => {
@@ -203,10 +237,10 @@ export default function App() {
     });
     if (next.some((s) => s.start + s.duration > 1440)) {
       setToast("Không đủ thời gian trong ngày để thêm cả phác thảo.");
-      return;
+      return false;
     }
-    setPlan({ ...plan, people, constraints, stops: [...plan.stops, ...next] });
-    setToast("Đã thêm phác thảo. Kiểm tra cảnh báo trong kèo trước khi chốt.");
+    const combined={...plan,people,constraints,stops:[...plan.stops,...next]};
+    return commitAppend(combined,selections,request);
   }
   const props = { saved, onSave, onAdd };
   const initialCategory = new URLSearchParams(query).get("category") ?? "all";
@@ -264,6 +298,7 @@ export default function App() {
       content = (
         <Planner
           plan={plan}
+          budget={activeBudget}
           onAdd={onAdd}
           onAppendOutline={onAppendOutline}
           onToast={setToast}
@@ -271,7 +306,7 @@ export default function App() {
       );
       break;
     case "keo":
-      content = <PlanPage plan={plan} setPlan={setPlan} onToast={setToast} initialBudget={importedBudget&&validBudgetDraft(importedBudget,plan)?importedBudget:undefined}/>;
+      content = <PlanPage plan={plan} setPlan={setPlan} onToast={setToast} initialBudget={importedBudget&&validBudgetDraft(importedBudget,plan)?importedBudget:undefined} onDraftChange={setImportedBudget}/>;
       break;
     case "chia-se":
     case "chia-se-du-tru":

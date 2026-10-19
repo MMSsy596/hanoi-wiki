@@ -14,7 +14,7 @@ export function recommendationGroups(entries: Entry[], c: Context) {
     (r) =>
       (r.entry.cost === null ||
         (r.entry.kind === "venue" && r.entry.verifiedCapacity == null)) &&
-      (!r.entry.cost || r.entry.cost[1] <= c.budget),
+      (!r.entry.cost || r.entry.cost[1]*(c.budgetMode==='group'?c.people:1) <= c.budget),
   );
   return { strict, exploratory };
 }
