@@ -1,0 +1,69 @@
+[
+  {
+    "id": "bao-tang-my-thuat",
+    "title": "Bảo tàng Mỹ thuật Việt Nam",
+    "address": "66 Nguyễn Thái Học, Ba Đình, Hà Nội",
+    "area": "Ba Đình",
+    "parentVenueId": null,
+    "status": "draft",
+    "proposedTopic": "culture",
+    "categoryReview": "REQUIRED",
+    "sourceUrls": [
+      "https://vnfam.vn/vi/tham-quan"
+    ],
+    "publication": "HOLD_HUMAN_REVIEW",
+    "point": null,
+    "geoQuality": "approximate",
+    "cost": null,
+    "verifiedCapacity": null,
+    "notes": [
+      "Chỉ bản nháp, chưa import catalog. Cần review tên/địa chỉ/taxonomy.",
+      "Không tự geocode hoặc xác nhận cửa vào."
+    ]
+  },
+  {
+    "id": "vinpearl-aquarium-times-city",
+    "title": "Vinpearl Aquarium Times City",
+    "address": "B1, Vincom Mega Mall Times City, 458 Minh Khai, Hà Nội",
+    "area": "Hai Bà Trưng",
+    "parentVenueId": "times-city",
+    "status": "draft",
+    "proposedTopic": "outing",
+    "categoryReview": "REQUIRED",
+    "sourceUrls": [
+      "https://vinwonders.com/vi/vinke-vinpearl-aquarium-price-and-regulations/",
+      "https://static.vinwonders.com/production/0Kloc0qE-VKATC.pdf"
+    ],
+    "publication": "HOLD_HUMAN_REVIEW",
+    "point": null,
+    "geoQuality": "approximate",
+    "cost": null,
+    "verifiedCapacity": null,
+    "notes": [
+      "Chỉ bản nháp, chưa import catalog. Cần review tên/địa chỉ/taxonomy.",
+      "Không tự geocode hoặc xác nhận cửa vào."
+    ]
+  },
+  {
+    "id": "vinke-times-city",
+    "title": "VinKE Times City",
+    "address": "B1, Vincom Mega Mall Times City, 458 Minh Khai, Hà Nội",
+    "area": "Hai Bà Trưng",
+    "parentVenueId": "times-city",
+    "status": "draft",
+    "proposedTopic": "outing",
+    "categoryReview": "REQUIRED",
+    "sourceUrls": [
+      "https://vinwonders.com/vi/vinke-vinpearl-aquarium-price-and-regulations/"
+    ],
+    "publication": "HOLD_HUMAN_REVIEW",
+    "point": null,
+    "geoQuality": "approximate",
+    "cost": null,
+    "verifiedCapacity": null,
+    "notes": [
+      "Chỉ bản nháp, chưa import catalog. Cần review tên/địa chỉ/taxonomy.",
+      "Không tự geocode hoặc xác nhận cửa vào."
+    ]
+  }
+]
