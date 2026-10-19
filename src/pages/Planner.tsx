@@ -1,3 +1,6 @@
+import {GroupBudget} from '../components/GroupBudget';
+import {emptyBudget,budgetSummary} from '../domain/budget';
+import {priceQuotes} from '../data/priceQuotes';
 import {ScenarioProposals} from '../components/ScenarioProposals';
 import {trustedGeo} from '../domain/evidence';
 import { packPlan, unpackPlan } from "../domain/share";
@@ -429,7 +432,9 @@ export function PlanPage({
     [expense, setExpense] = useState(""),
     [payers, setPayers] = useState("");
   const [dragIndex, setDragIndex] = useState<number | null>(null);
-  const total = totals(plan),
+  const [budgetDraft,setBudgetDraft]=useState(()=>emptyBudget(plan));
+  const detailed=budgetSummary(plan,budgetDraft,priceQuotes);
+  const total = {min:detailed.min,max:detailed.max,unknown:detailed.unknown.length},
     errors = planErrors(plan),
     warnings = planWarnings(plan, catalog);
   const patchStop = (id: string, p: Partial<Stop>) =>
@@ -800,6 +805,7 @@ export function PlanPage({
           )}
         </div>
         <aside>
+          <GroupBudget plan={plan} draft={budgetDraft} setDraft={setBudgetDraft} shared={shared}/>
           <div className="panel budget-panel">
             <small>QUỸ DỰ TRÙ CỦA CẢ NHÓM</small>
             <strong>
