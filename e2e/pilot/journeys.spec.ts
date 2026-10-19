@@ -35,7 +35,8 @@ test('J02 J03 J08 storage denied keeps session and clipboard has fallback',async
  await expect(page.locator('.stop-card').first()).toBeVisible();
  await page.getByRole('button',{name:'Sao chép link gửi nhóm'}).first().click();
  await expect(page.locator('input[readonly],textarea[readonly]').first()).toBeVisible();
- await expect(page.getByRole('alert')).toBeVisible();
+ await expect(page.getByRole('alert').filter({hasText:'không cho lưu'})).toBeVisible();
+ await expect(page.getByRole('alert').filter({hasText:'Không lưu được dự trù chi tiết'})).toBeVisible();
 });
 test('J04 J05 playlist and poll stay local across reload',async({page})=>{
  await page.goto('/#/playlist');
@@ -55,3 +56,4 @@ test('J01 map clusters support keyboard without GPS',async({page})=>{
  await page.keyboard.press('Enter');await expect(page.locator('.map-selection h3')).toBeVisible();
  expect(await page.locator('iframe').count()).toBe(0);
 });
+

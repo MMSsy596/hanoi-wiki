@@ -41,7 +41,7 @@ async (page) => {
   await page.getByRole('button',{name:'JSON',exact:true}).click();
   const file=await downloadPromise;
   await file.saveAs('output/playwright/roundtrip-plan.json');
-  const input=page.locator('input[type=file]');
+  const input=page.getByLabel('Nhập kèo từ tệp JSON', {exact:true});
   await input.setInputFiles('output/playwright/roundtrip-plan.json');
   await page.getByRole('status').filter({hasText:'Đã nhập kèo hợp lệ'}).waitFor();
   assert(true,'JSON export/import round trip');
@@ -79,3 +79,4 @@ async (page) => {
   await page.screenshot({path:'output/playwright/plan-mobile.png',fullPage:true});
   return {passed:checks.length,checks};
 }
+

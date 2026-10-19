@@ -1,4 +1,9 @@
 import {GroupBudget} from '../components/GroupBudget';
+import {BudgetTransfer} from '../components/BudgetTransfer';
+import {useBudgetDraft} from '../domain/useBudgetDraft';
+import type {BudgetDraft} from '../domain/budget';
+import {cloneBudget} from '../domain/budgetStorage';
+import {unpackBudget} from '../domain/budgetShare';
 import {emptyBudget,budgetSummary} from '../domain/budget';
 import {priceQuotes} from '../data/priceQuotes';
 import {ScenarioProposals} from '../components/ScenarioProposals';
@@ -422,17 +427,21 @@ export function PlanPage({
   setPlan,
   onToast,
   shared = false,
+  initialBudget,
+  onBudgetClone,
 }: {
   plan: Plan;
   setPlan: (p: Plan) => void;
   onToast: (s: string) => void;
   shared?: boolean;
+  initialBudget?:BudgetDraft;
+  onBudgetClone?:(p:Plan,d:BudgetDraft)=>void;
 }) {
   const [share, setShare] = useState(""),
     [expense, setExpense] = useState(""),
     [payers, setPayers] = useState("");
   const [dragIndex, setDragIndex] = useState<number | null>(null);
-  const [budgetDraft,setBudgetDraft]=useState(()=>emptyBudget(plan));
+  const {draft:budgetDraft,setDraft:setBudgetDraft,storageError:budgetStorageError}=useBudgetDraft(plan,shared,initialBudget);
   const detailed=budgetSummary(plan,budgetDraft,priceQuotes);
   const total = {min:detailed.min,max:detailed.max,unknown:detailed.unknown.length},
     errors = planErrors(plan),
@@ -806,6 +815,8 @@ export function PlanPage({
         </div>
         <aside>
           <GroupBudget plan={plan} draft={budgetDraft} setDraft={setBudgetDraft} shared={shared}/>
+          {budgetStorageError&&<p role="alert" className="warning">Không lưu được dự trù chi tiết. Xuất JSON chi tiết để giữ các khoản trong phiên.</p>}
+          <BudgetTransfer plan={plan} draft={budgetDraft} shared={shared} onImport={(p,d)=>{setPlan(p);setBudgetDraft(d);}}/>
           <div className="panel budget-panel">
             <small>QUỸ DỰ TRÙ CỦA CẢ NHÓM</small>
             <strong>
@@ -831,13 +842,15 @@ export function PlanPage({
               <button
                 className="btn primary wide"
                 onClick={() => {
-                  setPlan({
+                  const copy={
                     ...plan,
                     stops: plan.stops.map((s) => ({
                       ...s,
                       id: crypto.randomUUID(),
                     })),
-                  });
+                  };
+                  if(onBudgetClone)onBudgetClone(copy,cloneBudget(budgetDraft,plan,copy));
+                  else setPlan(copy);
                   location.hash = "/keo";
                   onToast("Đã lưu bản riêng trên thiết bị này.");
                 }}
@@ -966,17 +979,21 @@ export function SharedPlan({
   token,
   setPlan,
   onToast,
+  onBudgetClone,
 }: {
   token: string;
   setPlan: (p: Plan) => void;
   onToast: (s: string) => void;
+  onBudgetClone?:(p:Plan,d:BudgetDraft)=>void;
 }) {
   const [p, setP] = useState<Plan | null | undefined>(undefined);
+  const [budget,setBudget]=useState<BudgetDraft>();
   useEffect(() => {
     let active = true;
     setP(undefined);
-    void unpackPlan(token).then((next) => {
-      if (active) setP(next);
+    setBudget(undefined);
+    void (token.startsWith('b1.')?unpackBudget(token):unpackPlan(token).then(plan=>plan?{plan,budget:undefined}:null)).then((next) => {
+      if (active){setP(next?.plan??null);setBudget(next?.budget);}
     });
     return () => {
       active = false;
@@ -984,7 +1001,7 @@ export function SharedPlan({
   }, [token]);
   if (p === undefined) return <p role="status">Đang đọc lịch trình…</p>;
   return p ? (
-    <PlanPage plan={p} setPlan={setPlan} onToast={onToast} shared />
+    <PlanPage key={token} plan={p} setPlan={setPlan} onToast={onToast} shared initialBudget={budget} onBudgetClone={onBudgetClone}/>
   ) : (
     <Empty
       title="Link kèo chưa hợp lệ"
