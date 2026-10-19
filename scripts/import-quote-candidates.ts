@@ -1,0 +1,10 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {catalog} from '../src/data/catalog.ts';
+import {localToday} from '../src/domain/evidence.ts';
+import {ingestCandidates} from '../src/domain/quoteIngestion.ts';
+const path=process.argv[2];if(!path||!path.toLowerCase().endsWith('.json'))throw Error('Cần packet JSON research-only; CSV chưa nhận không tự đoán schema.');
+const text=await readFile(path,'utf8');if(Buffer.byteLength(text)>1000000)throw Error('Packet tối đa 1 MB');
+const report=ingestCandidates(JSON.parse(text),catalog,process.env.REVIEW_DATE??localToday());
+await mkdir('output',{recursive:true});await writeFile('output/quote-review.json',JSON.stringify(report,null,2));
+await writeFile('output/quote-review.md','# Quote staging — không xuất bản\n\n'+report.quotes.map(r=>`- ${r.quote.quoteId}: ${r.states.join(', ')}; human review REQUIRED; ${r.quote.sourceUrl}`).join('\n'));
+console.log(`Staged ${report.venues.length} venues / ${report.quotes.length} quotes. Approved: 0. Không sửa registry/catalog/ngày nguồn.`);

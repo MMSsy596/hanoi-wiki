@@ -3,8 +3,11 @@ import {createHash} from 'node:crypto';
 import {catalog} from '../src/data/catalog.ts';
 import {reviewContent,probeSource} from '../src/domain/contentReview.ts';
 import {localToday} from '../src/domain/evidence.ts';
+import {priceQuotes} from '../src/data/priceQuotes.ts';
+import {quoteErrors,quoteConflicts} from '../src/domain/pricing.ts';
 const asOf=process.env.REVIEW_DATE??localToday();
 const report=reviewContent(catalog,asOf);
+report.priceQuotes=priceQuotes.map(q=>({quoteId:q.quoteId,sourceUrl:q.sourceUrl,checkedAt:q.checkedAt,errors:quoteErrors(q,asOf),conflicts:quoteConflicts(q,priceQuotes).map(o=>o.quoteId),stale:new Date(q.checkedAt+'T00:00:00Z').getTime()+q.reviewAfterDays*86400000<new Date(asOf+'T00:00:00Z').getTime()}));
 const candidates=JSON.parse(await readFile('src/data/geoReviewCandidates.json','utf8'));
 report.geoCandidates={license:candidates.license,licenseUrl:candidates.licenseUrl,venueIds:candidates.candidates.map(c=>c.venueId).sort()};
 // Chọn đa dạng khu vực/danh mục từ mức ưu tiên, không suy đoán độ phổ biến.

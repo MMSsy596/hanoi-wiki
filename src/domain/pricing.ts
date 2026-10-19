@@ -41,7 +41,16 @@ export function quoteErrors(q:PriceQuote,today=localToday()):string[] {
  for(const d of [q.validFrom,q.validUntil])if(d!==undefined&&!validDate(d))errors.push('Ngày hiệu lực sai');
  if(q.validFrom&&q.validUntil&&q.validFrom>q.validUntil)errors.push('Khoảng hiệu lực sai');
  if(q.publishState==='approved_reference'&&(!text(q.reviewedBy)||!validDate(q.reviewedAt)||q.reviewedAt>today||q.reviewedAt<q.checkedAt||q.applicableBranchId!==q.venueId||!['operator_published','official_publication','editorial_estimate'].includes(q.provenance)))errors.push('Thiếu quyết định duyệt đúng chi nhánh');
+ if(q.publishState==='approved_reference'&&(q.unit==='unknown'||(typeof q.unit==='string'&&q.unit.endsWith('_hour')&&!q.billingBlockMinutes)))errors.push('Chưa rõ đơn vị/block, không thể duyệt giá');
  return errors;
+}
+export function quoteConflicts(q:PriceQuote,others:PriceQuote[]) {
+ return others.filter(other=>other!==q&&other.publishState==='approved_reference'&&other.venueId===q.venueId&&other.serviceId===q.serviceId&&other.ticketClass===q.ticketClass&&(other.eligibility??'')===(q.eligibility??'')&&
+  (!q.dayClass||q.dayClass==='all'||!other.dayClass||other.dayClass==='all'||q.dayClass===other.dayClass)&&
+  (q.validFrom??'0000')<=(other.validUntil??'9999')&&(other.validFrom??'0000')<=(q.validUntil??'9999')&&
+  (q.minPeople??1)<=(other.maxPeople??100)&&(other.minPeople??1)<=(q.maxPeople??100)&&
+  (!q.timeSlot||!other.timeSlot||(timeValue(q.timeSlot.start)<timeValue(other.timeSlot.end)&&timeValue(other.timeSlot.start)<timeValue(q.timeSlot.end)))&&
+  (q.minVnd!==other.minVnd||q.maxVnd!==other.maxVnd||q.unit!==other.unit||q.billingBlockMinutes!==other.billingBlockMinutes||!!q.allowsMultipleResources!==!!other.allowsMultipleResources||q.minPeople!==other.minPeople||q.maxPeople!==other.maxPeople));
 }
 export function estimateStopCost(selections:PriceSelection[],quotes:PriceQuote[],c:PricingContext):CostEstimate {
  const result:CostEstimate={knownMinVnd:0,knownMaxVnd:0,unknownItems:[],conditionalItems:[],breakdown:[],completeness:'unknown',warnings:['Chỉ tính các khoản đã chọn; chưa xác nhận đặt chỗ, phí ngoài danh sách hoặc hóa đơn cuối.']};
@@ -63,6 +72,7 @@ export function estimateStopCost(selections:PriceSelection[],quotes:PriceQuote[]
   if(!priceUnits.includes(unit)||unit==='unknown'||!integer(min)||!integer(max)||min>max)reason='Chưa rõ đơn vị hoặc đơn giá';
   if(q) {
    if(quoteErrors(q,c.today).length||q.publishState!=='approved_reference')reason='Giá đang chờ duyệt hoặc hồ sơ không hợp lệ';
+   if(quoteConflicts(q,quotes).length)reason='Có giá xung đột cùng điều kiện; cần review lại';
    if(q.venueId!==c.venueId||q.applicableBranchId!==c.venueId)reason='Chưa xác nhận đúng chi nhánh';
    const due=new Date(q.checkedAt+'T00:00:00Z').getTime()+q.reviewAfterDays*86400000;
    if(!Number.isFinite(due)||due<new Date((c.today??localToday())+'T00:00:00Z').getTime()||due<new Date(c.date+'T00:00:00Z').getTime())reason='Giá đã tới hạn đối chiếu cho ngày chọn';
