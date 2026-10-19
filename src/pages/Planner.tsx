@@ -465,7 +465,7 @@ export function PlanPage({
   const detailed=budgetSummary(plan,budgetDraft,priceQuotes);
   const total = {min:detailed.min,max:detailed.max,unknown:detailed.unknown.length},
     errors = planErrors(plan),
-    warnings = planWarnings(plan, catalog);
+    warnings = planWarnings(plan, catalog).filter(w=>(!budgetDraft.stops.length&&detailed.budget===(plan.constraints?.budgetPerPerson??0)*plan.people)||(!w.startsWith('Dự trù đã biết')&&!w.includes('điểm chưa rõ chi phí')));
   const patchStop = (id: string, p: Partial<Stop>) =>
     setPlan({
       ...plan,
@@ -577,27 +577,7 @@ export function PlanPage({
           </div>
           {!shared && (
             <div className="panel form-grid">
-              <label>
-                Ngân sách cả buổi / người (đ)
-                <input
-                  type="number"
-                  min="0"
-                  max="100000000"
-                  value={plan.constraints?.budgetPerPerson ?? ""}
-                  onChange={(e) =>
-                    setPlan({
-                      ...plan,
-                      constraints: {
-                        ...plan.constraints,
-                        budgetPerPerson:
-                          e.target.value === ""
-                            ? undefined
-                            : inputInteger(e.target.value, 0, 100000000),
-                      },
-                    })
-                  }
-                />
-              </label>
+              <p>Quỹ nhóm {money(detailed.budget)} · chỉnh tại bảng dự trù chi tiết.</p>
               <label>
                 Khoảng đệm tự nhập (phút, không phải ETA)
                 <input
@@ -740,6 +720,7 @@ export function PlanPage({
                           }
                         />
                       </label>
+                      {budgetDraft.stops.some(choice=>choice.stopId===s.id&&choice.entryId===s.entryId)?<p>Chi phí điểm này lấy từ bảng chi tiết theo đơn vị bên cạnh. Số v1/người được giữ để tương thích, không cộng lần nữa.</p>:<>
                       <label>
                         Dự trù thấp / người
                         <input
@@ -786,6 +767,7 @@ export function PlanPage({
                           }}
                         />
                       </label>
+                      </>}
                     </div>
                   )}
                   <label>
@@ -801,7 +783,9 @@ export function PlanPage({
                     />
                   </label>
                   <small className="muted">
-                    {s.cost
+                    {budgetDraft.stops.some(choice=>choice.stopId===s.id)
+                      ? "Chi phí được tính theo các khoản trong bảng dự trù chi tiết."
+                      : s.cost
                       ? `${money(s.cost[0])}–${money(s.cost[1])}/người · dự trù`
                       : "Chi phí chưa rõ, không tính là 0đ."}
                   </small>
@@ -835,6 +819,7 @@ export function PlanPage({
         </div>
         <aside>
           <GroupBudget plan={plan} draft={budgetDraft} setDraft={setBudgetDraft} shared={shared}/>
+          {!shared&&!validBudgetDraft(budgetDraft,plan)&&<p role="alert" className="warning">Dự trù đang có trường chưa hợp lệ. Sửa tên khoản, số nguyên, khoảng giá hoặc lịch trình để lưu tiếp; bản hợp lệ gần nhất vẫn được giữ.</p>}
           {budgetStorageError&&<p role="alert" className="warning">Không lưu được dự trù chi tiết. Xuất JSON chi tiết để giữ các khoản trong phiên.</p>}
           <BudgetTransfer plan={plan} draft={budgetDraft} shared={shared} onImport={(p,d)=>{setPlan(p);setBudgetDraft(d);}}/>
           <div className="panel budget-panel">
@@ -1029,3 +1014,4 @@ export function SharedPlan({
     />
   );
 }
+

@@ -33,6 +33,7 @@ export function quoteErrors(q:PriceQuote,today=localToday()):string[] {
  if(!urlValid(q.sourceUrl)||!validDate(q.checkedAt)||q.checkedAt>today||!integer(q.reviewAfterDays,365)||q.reviewAfterDays<1)errors.push('Nguồn/ngày đối chiếu không hợp lệ');
  if(!['operator_published','official_publication','directory_indicative','editorial_estimate','user_manual_quote','unknown'].includes(q.provenance)||!['candidate','approved_reference','needs_review','rejected'].includes(q.publishState))errors.push('Phân loại quote sai');
  if(!Array.isArray(q.notes)||!q.notes.every(text)||[q.includedServiceIds,q.excludes].some(a=>a!==undefined&&(!Array.isArray(a)||a.length>30||!a.every(text)||new Set(a).size!==a.length)))errors.push('Ghi chú/quyền lợi không hợp lệ');
+ if((q.eligibility!==undefined&&!text(q.eligibility))||(q.applicableBranchId!==undefined&&!text(q.applicableBranchId))||(q.allowsMultipleResources!==undefined&&typeof q.allowsMultipleResources!=='boolean'))errors.push('Điều kiện/chi nhánh sai kiểu');
  if(q.dayClass!==undefined&&!['weekday','weekend_or_holiday','all'].includes(q.dayClass))errors.push('Loại ngày không hợp lệ');
  if(q.ticketClass!==undefined&&!ticketClasses.includes(q.ticketClass))errors.push('Loại vé không hợp lệ');
  for(const k of ['minPeople','maxPeople','billingBlockMinutes'] as const)if(q[k]!==undefined&&(!integer(q[k],k==='billingBlockMinutes'?1440:100)||q[k]!<1))errors.push('Giới hạn dịch vụ không hợp lệ');

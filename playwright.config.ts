@@ -4,7 +4,7 @@ export default defineConfig({
   testIgnore: "**/pilot/**",
   timeout: 45000,
   workers: 1,
-  retries: process.env.CI ? 1 : 0,
+  retries: 0,
   outputDir: "output/browser-results",
   reporter: [
     ["list"],
