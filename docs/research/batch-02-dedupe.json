@@ -1,0 +1,242 @@
+[
+  {
+    "venueId": "vikings-net-tran-vy",
+    "brand": "Vikings",
+    "address": "15 Nguyễn Khả Trạc, Phú Diễn, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": null,
+    "decision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+  },
+  {
+    "venueId": "vikings-ha-dong",
+    "brand": "Vikings",
+    "address": "102 Trần Phú, Hà Đông, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": {
+      "id": "vikings-ha-dong",
+      "address": "102 Trần Phú, Hà Nội",
+      "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+    },
+    "decision": "NO_NEW_CATALOG_ROW"
+  },
+  {
+    "venueId": "vikings-bach-dang",
+    "brand": "Vikings",
+    "address": "64 Bạch Đằng, Hồng Hà, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": null,
+    "decision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+  },
+  {
+    "venueId": "vikings-cau-giay",
+    "brand": "Vikings",
+    "address": "Số 20 ngõ 165 Cầu Giấy, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": {
+      "id": "vikings-cau-giay",
+      "address": "Số 20, ngõ 165 Cầu Giấy, Hà Nội",
+      "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+    },
+    "decision": "NO_NEW_CATALOG_ROW"
+  },
+  {
+    "venueId": "vikings-giai-phong",
+    "brand": "Vikings",
+    "address": "Tầng 4, 697 Giải Phóng, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": null,
+    "decision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+  },
+  {
+    "venueId": "vikings-doan-tran-nghiep",
+    "brand": "Vikings",
+    "address": "15 Đoàn Trần Nghiệp, Hai Bà Trưng, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": {
+      "id": "vikings-doan-tran-nghiep",
+      "address": "15 Đoàn Trần Nghiệp, Hà Nội",
+      "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+    },
+    "decision": "NO_NEW_CATALOG_ROW"
+  },
+  {
+    "venueId": "vikings-hoang-hoa-tham",
+    "brand": "Vikings",
+    "address": "Tầng 5, 6, 7, 713 Hoàng Hoa Thám, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": null,
+    "decision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+  },
+  {
+    "venueId": "96-ceramics-dang-van-ngu",
+    "brand": "96",
+    "address": "28 Đặng Văn Ngữ, Kim Liên, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": {
+      "id": "96-ceramics-dang-van-ngu",
+      "address": "28 Đặng Văn Ngữ, Hà Nội",
+      "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+    },
+    "decision": "NO_NEW_CATALOG_ROW"
+  },
+  {
+    "venueId": "96-ceramics-van-cao",
+    "brand": "96",
+    "address": "Số 1 ngách 24 ngõ 97 Văn Cao, Ngọc Hà, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": {
+      "id": "96-ceramics-van-cao",
+      "address": "Số 1 ngách 24 ngõ 97 Văn Cao, Hà Nội",
+      "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+    },
+    "decision": "NO_NEW_CATALOG_ROW"
+  },
+  {
+    "venueId": "lich-su-trang-tien",
+    "brand": "Bảo",
+    "address": "1 Tràng Tiền, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": null,
+    "decision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+  },
+  {
+    "venueId": "lich-su-tran-quang-khai",
+    "brand": "Bảo",
+    "address": "216 Trần Quang Khải, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": null,
+    "decision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+  },
+  {
+    "venueId": "vincom-ba-trieu",
+    "brand": "Vincom",
+    "address": "191 Bà Triệu, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": {
+      "id": "vincom-ba-trieu",
+      "address": "191 Bà Triệu, Hà Nội",
+      "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+    },
+    "decision": "NO_NEW_CATALOG_ROW"
+  },
+  {
+    "venueId": "vincom-smart-city",
+    "brand": "Vincom",
+    "address": "KĐT Vinhomes Smart City, Đại Mỗ, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": null,
+    "decision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+  },
+  {
+    "venueId": "vincom-pham-ngoc-thach",
+    "brand": "Vincom",
+    "address": "2 Phạm Ngọc Thạch, Kim Liên, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": {
+      "id": "vincom-pham-ngoc-thach",
+      "address": "Vincom Center Phạm Ngọc Thạch, 2 Phạm Ngọc Thạch, Hà Nội",
+      "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+    },
+    "decision": "NO_NEW_CATALOG_ROW"
+  },
+  {
+    "venueId": "vincom-metropolis",
+    "brand": "Vincom",
+    "address": "29 Liễu Giai, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": {
+      "id": "vincom-metropolis",
+      "address": "29 Liễu Giai, Hà Nội",
+      "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+    },
+    "decision": "NO_NEW_CATALOG_ROW"
+  },
+  {
+    "venueId": "vincom-tran-duy-hung",
+    "brand": "Vincom",
+    "address": "119 Trần Duy Hưng, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": {
+      "id": "vincom-tran-duy-hung",
+      "address": "119 Trần Duy Hưng, Hà Nội",
+      "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+    },
+    "decision": "NO_NEW_CATALOG_ROW"
+  },
+  {
+    "venueId": "cong-thai-ha",
+    "brand": "Cộng",
+    "address": null,
+    "parentVenueId": null,
+    "catalogMatch": {
+      "id": "cong-thai-ha",
+      "address": "8 Thái Hà, Hà Nội",
+      "decision": "EXISTING_BRANCH_REVIEW_ONLY"
+    },
+    "decision": "NO_NEW_CATALOG_ROW"
+  },
+  {
+    "venueId": "cong-quan-su",
+    "brand": "Cộng",
+    "address": null,
+    "parentVenueId": null,
+    "catalogMatch": null,
+    "decision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+  },
+  {
+    "venueId": "cong-tran-huy-lieu",
+    "brand": "Cộng",
+    "address": null,
+    "parentVenueId": null,
+    "catalogMatch": null,
+    "decision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+  },
+  {
+    "venueId": "cong-nguyen-van-huyen",
+    "brand": "Cộng",
+    "address": null,
+    "parentVenueId": null,
+    "catalogMatch": null,
+    "decision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+  },
+  {
+    "venueId": "cong-hoang-cau",
+    "brand": "Cộng",
+    "address": null,
+    "parentVenueId": null,
+    "catalogMatch": null,
+    "decision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+  },
+  {
+    "venueId": "bhd-the-garden",
+    "brand": "BHD",
+    "address": "Tầng 4 TTTM The Garden, The Manor, Mễ Trì, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": null,
+    "decision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+  },
+  {
+    "venueId": "bhd-pham-ngoc-thach",
+    "brand": "BHD",
+    "address": "Tầng 8 Vincom, 2 Phạm Ngọc Thạch, Kim Liên, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": null,
+    "decision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+  },
+  {
+    "venueId": "bhd-discovery",
+    "brand": "BHD",
+    "address": "Tầng 8 TTTM Discovery, 302 Cầu Giấy, Hà Nội",
+    "parentVenueId": null,
+    "catalogMatch": null,
+    "decision": "NEW_LEAD_HUMAN_DEDUPE_REQUIRED"
+  },
+  {
+    "venueId": "cgv-ba-trieu",
+    "brand": "CGV",
+    "address": "191 Bà Triệu, Hà Nội",
+    "parentVenueId": "vincom-ba-trieu",
+    "catalogMatch": null,
+    "decision": "SERVICE_WITHIN_EXISTING_BUILDING_HOLD"
+  }
+]
