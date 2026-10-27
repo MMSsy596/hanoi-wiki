@@ -16,3 +16,27 @@ it('detects duplicate quote keys and missing live venue',()=>{
  expect(ingestCandidates(p,catalog,'2026-10-18').quotes.every(q=>q.states.includes('HOLD_PRICE'))).toBe(true);
  p.venues[0].venueId='new-venue';expect(ingestCandidates(p,catalog,'2026-10-18').quotes[0].states).toContain('HOLD_BRANCH');
 });
+it('packet research date never substitutes for a missing fact check date',()=>{
+ const row=ingestCandidates(packet(),catalog,'2026-10-18').quotes[0];
+ expect(row.quote.checkedAt).toBe('');
+ expect(row.states).toContain('HOLD_EVIDENCE');
+ expect(row.states).not.toContain('APPROVABLE_REFERENCE');
+});
+for(const evidenceStatus of ['HTTP_403','HTTP_404','JS_ONLY','SCREENSHOT_ONLY','CONFLICTING_FACTS'])it('keeps incomplete source evidence on hold: '+evidenceStatus,()=>{
+ const row=ingestCandidates(packet({checkedAt:'2026-10-18',evidenceStatus}),catalog,'2026-10-18').quotes[0];
+ expect(row.states).toContain('HOLD_EVIDENCE');
+ expect(row.evidence.humanReviewed).toBe(false);
+ expect(row.evidence.operatorEvidence).toBe(false);
+});
+it('expired promotions remain explicitly expired, never applied',()=>{
+ const p={...packet(),promotions:[{id:'old',venueId:'van-mieu',sourceUrl:offer.sourceUrl,startDate:'2023-01-01',endDate:'2023-02-01'}]};
+ expect(ingestCandidates(p,catalog,'2026-10-18').promotions[0]).toMatchObject({state:'HOLD_EXPIRED',autoApplied:false});
+});
+it('catalog membership alone does not establish source branch applicability',()=>{
+ expect(ingestCandidates(packet({checkedAt:'2026-10-18'}),catalog,'2026-10-18').quotes[0].states).toContain('HOLD_BRANCH');
+});
+it('field coverage stays false for a mismatched branch',()=>{
+ const row=ingestCandidates(packet({branchId:'other-branch',checkedAt:'2026-10-18'}),catalog,'2026-10-18').quotes[0];
+ expect(row.evidence.coverage.branch).toBe(false);
+ expect(row.states).toContain('HOLD_BRANCH');
+});

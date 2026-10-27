@@ -5,7 +5,7 @@ import {priceQuotes} from '../data/priceQuotes';
 import {priceUnits,ticketClasses} from '../domain/pricing';
 import type {PriceSelection,PriceUnit} from '../domain/pricing';
 import {money} from '../domain/engine';
-const unitLabels:Record<PriceUnit,string>={per_ticket:'Vé theo loại đã phân bổ',per_person:'Mỗi người',per_room_hour:'Phòng / block giờ',per_court_hour:'Sân / block giờ',per_table_hour:'Bàn / block giờ',per_item:'Món/ly đã chọn',per_group_service:'Một lần cho nhóm',unknown:'Cần hỏi, chưa rõ giá'};
+import {PriceReference,priceUnitLabels as unitLabels} from './PriceReference';
 export function GroupBudget({plan,draft,setDraft,shared=false}:{plan:Plan;draft:BudgetDraft;setDraft:(d:BudgetDraft)=>void;shared?:boolean}) {
  const summary=budgetSummary(plan,draft,priceQuotes);
  const selectionCount=draft.extras.length+draft.stops.reduce((sum,s)=>sum+s.selections.length,0);
@@ -24,7 +24,7 @@ export function GroupBudget({plan,draft,setDraft,shared=false}:{plan:Plan;draft:
     {s.manual.unit.endsWith('_hour')&&<label>Block tính tiền đã hỏi (phút)<input disabled={shared} type="number" min="1" max="1440" value={s.manual.billingBlockMinutes??''} onChange={e=>update(lines.map(x=>x.id===s.id?{...x,manual:{...x.manual!,billingBlockMinutes:Number(e.target.value)}}:x))}/></label>}
    </>}
    {(s.manual||s.quoteId)&&<label>Số lượng khoản {i+1}<input disabled={shared} type="number" min="0" max="10000" value={s.quantity} onChange={e=>update(lines.map(x=>x.id===s.id?{...x,quantity:Number(e.target.value)}:x))}/></label>}
-   {s.quoteId&&<p><a href={priceQuotes.find(q=>q.quoteId===s.quoteId)?.sourceUrl} target="_blank" rel="noreferrer">Giá công bố và điều kiện</a> · {priceQuotes.find(q=>q.quoteId===s.quoteId)?.notes.join(' · ')} · đối chiếu {priceQuotes.find(q=>q.quoteId===s.quoteId)?.checkedAt}</p>}
+   {s.quoteId&&priceQuotes.filter(q=>q.quoteId===s.quoteId).map(q=><PriceReference key={q.quoteId} quote={q}/>)}
    {(s.quoteId||s.manual?.unit.endsWith('_hour'))&&<>
     <label className="check"><input disabled={shared} type="checkbox" checked={s.eligibilityConfirmed??false} onChange={e=>update(lines.map(x=>x.id===s.id?{...x,eligibilityConfirmed:e.target.checked}:x))}/>Tôi đã đối chiếu điều kiện áp dụng cho số vé đã chọn</label>
     <label className="check"><input disabled={shared} type="checkbox" checked={s.resourcesConfirmed??false} onChange={e=>update(lines.map(x=>x.id===s.id?{...x,resourcesConfirmed:e.target.checked}:x))}/>Tôi đã hỏi đơn vị block và xác nhận số phòng/sân/bàn</label>
