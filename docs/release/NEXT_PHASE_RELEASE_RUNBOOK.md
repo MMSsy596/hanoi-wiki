@@ -1,5 +1,7 @@
 # Chuẩn bị phát hành sau 18c04b9
 
+> **Hồ sơ lịch sử 18/10/2026.** Các PR #13–#19 đã merge vào main ngày 19/10/2026; bước merge bên dưới không còn áp dụng. Sử dụng `docs/REMEDIATION_STATUS_2026-10-27.md` và `docs/REPOSITORY_GOVERNANCE.md` để quyết định phát hành hiện tại. Không suy ra production đã deploy.
+
 Trạng thái: HOLD_EXTERNAL. Tài liệu không cấp quyền merge, chuyển Ready, deploy, rollback live hoặc sửa Settings/Secrets.
 
 1. Owner đọc `PR13_19_FINAL_REVIEW.md`, cho phép chuyển Draft → Ready và merge từng PR #13 đến #19. Trước mỗi bước kiểm lại base/head SHA, CI đúng HEAD và unresolved review. Ưu tiên merge commit để giữ ancestry. Nếu squash: dừng, restack và so tree/patch; không force-push mặc định.
