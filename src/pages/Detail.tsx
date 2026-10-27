@@ -1,4 +1,6 @@
 import {CorrectionDownload} from '../components/CorrectionDownload';
+import {PriceReference} from '../components/PriceReference';
+import {priceQuotes} from '../data/priceQuotes';
 import { timerRemaining } from "../domain/timer";
 import { entryRelations } from "../domain/scenarios";
 import { evidenceWarnings, sourceTypeLabels, geoLabel } from "../domain/evidence";
@@ -158,6 +160,10 @@ export function Detail({
               <span key={t}>{t}</span>
             ))}
           </div>
+          {e.kind==='venue'&&<section className="detail-section" aria-label="Giá công bố theo dịch vụ">
+            <h2>Giá công bố theo dịch vụ</h2>
+            {priceQuotes.some(q=>q.venueId===e.id&&q.publishState==='approved_reference')?priceQuotes.filter(q=>q.venueId===e.id).map(q=><PriceReference key={q.quoteId} quote={q}/>):<p>Chưa có giá công bố được duyệt cho chi nhánh này. Bạn có thể nhập dự trù riêng trong kèo và hỏi lại cơ sở trước khi đi.</p>}
+          </section>}
           <section className="detail-section">
             <h2>
               {e.kind === "game"
