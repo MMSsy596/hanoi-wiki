@@ -10,6 +10,23 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=moderate
+      - name: Report candidate lockfile remediation
+        if: failure()
+        run: |
+          npm audit fix --package-lock-only --ignore-scripts || true
+          git diff -- package.json package-lock.json
   pilot-quality:
     uses: ./.github/workflows/pilot-matrix.yml
   check-build:
