@@ -1,8 +1,18 @@
 # Chốt Kèo Wiki — Hà Nội, mình đi đâu?
 
-**Web đang chạy:** https://chot-keo-wiki.motoyugi15.workers.dev · Repo giữ private; Cloudflare Workers Static Assets, không database.
+**Web đang chạy:** https://chot-keo-wiki.motoyugi15.workers.dev · Repository công khai; Cloudflare Workers Static Assets, không database.
 
 Web wiki và công cụ lên lịch tụ họp, **không database, không tài khoản, không API trả phí**. React 19 + TypeScript + Vite. Dữ liệu biên tập được version trong Git; ý tưởng đã lưu, playlist và lịch trình nằm trong trình duyệt. Hash routing hoạt động với GitHub Pages và Cloudflare Workers Static Assets.
+
+## Trải nghiệm nhanh
+
+1. Mở [website](https://chot-keo-wiki.motoyugi15.workers.dev).
+2. Chọn hoạt động theo số người, ngân sách và thời lượng.
+3. Tạo lịch trình nhóm, kiểm tra dự trù chi phí và chia sẻ bản sao chỉ đọc.
+
+**Engineering highlights:** deterministic constraint-based recommendations, offline-first PWA, typed content validation, browser E2E tests and reproducible release verification.
+
+[![Build and checks](https://github.com/MMSsy596/hanoi-wiki/actions/workflows/deploy.yml/badge.svg)](https://github.com/MMSsy596/hanoi-wiki/actions/workflows/deploy.yml)
 
 ## Chạy trên máy
 
@@ -40,7 +50,7 @@ Kho hiện tại: **227 mục** gồm 18 hoạt động, 38 trò chơi, 80 bài 
 
 ### GitHub Pages
 
-Workflow `.github/workflows/deploy.yml` chạy test, kiểm tra dữ liệu và build khi push `main`. Chủ dự án chọn giữ repo private và deploy Cloudflare. Job GitHub Pages được tắt mặc định; chỉ bật khi thêm repository variable `ENABLE_GITHUB_PAGES=true` và gói tài khoản hỗ trợ Pages cho repo đó. Trong Settings → Pages → Build and deployment → Source chọn **GitHub Actions**. Website Pages dự kiến ở `https://MMSsy596.github.io/hanoi-wiki/`; chỉ coi là đã xuất bản khi deployment thành công. Không cần secret riêng cho Pages.
+Workflow `.github/workflows/deploy.yml` chạy test, kiểm tra dữ liệu và build khi push `main`. Dự án ưu tiên deploy Cloudflare. Job GitHub Pages được tắt mặc định; chỉ bật khi thêm repository variable `ENABLE_GITHUB_PAGES=true` và cấu hình Pages cho repository. Trong Settings → Pages → Build and deployment → Source chọn **GitHub Actions**. Website Pages dự kiến ở `https://MMSsy596.github.io/hanoi-wiki/`; chỉ coi là đã xuất bản khi deployment thành công. Không cần secret riêng cho Pages.
 
 ### Cloudflare Workers
 
