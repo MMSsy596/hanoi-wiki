@@ -30,7 +30,7 @@ function gateProposal(p:ScenarioProposal,c:Context,buffer:number,pricing?:Propos
  });
  const next={...plan,people:c.people,stops:[...plan.stops,...stops]};
  const {budget,warning}=budgetForAppend(plan,draft,next,pricing.selectionsByVenue,{budgetValue:c.budget,budgetBasis:c.budgetMode??'per_person',strictBudget:c.strictBudget});
- return {...p,budgetGate:appendedBudgetGate(plan,draft,next,budget,pricing.quotes,c.strictBudget,warning)};
+ return {...p,budgetGate:appendedBudgetGate(plan,draft,next,budget,pricing.quotes,c.strictBudget,warning,pricing.today)};
 }
 const fitsBudget=(p:ScenarioProposal,c:Context,strict:boolean)=>p.budgetGate?
  p.budgetGate.remainingBudget>=0&&(!strict||p.budgetGate.unknown===0):p.knownTotalGroup![1]<=c.budget*(c.budgetMode==='group'?1:c.people)&&(!strict||p.unknownCostLegs===0);
@@ -40,7 +40,7 @@ function compose(legs:ProposalLeg[],scenarioId:string,buffer:number,people=1,pri
  let start=pricing?.existing?nextStopStart(pricing.existing.plan.stops,buffer):pricing?.start??600;
  legs=legs.map(leg=>{
   const selections=leg.venueId?pricing?.selectionsByVenue[leg.venueId]:undefined;
-  const groupEstimate=selections&&pricing?estimateStopCost(selections,pricing.quotes,{venueId:leg.venueId!,people,date:pricing.date,start,duration:leg.durationMinutes,calendar:pricing.calendar,ticketCounts:pricing.ticketCounts,today:pricing.today}):undefined;
+  const groupEstimate=selections&&pricing?estimateStopCost(selections,pricing.quotes,{venueId:leg.venueId!,people,date:pricing.existing?.plan.date??pricing.date,start,duration:leg.durationMinutes,calendar:pricing.existing?.draft.calendar??pricing.calendar,ticketCounts:pricing.existing?.draft.ticketCounts??pricing.ticketCounts,today:pricing.today}):undefined;
   start+=leg.durationMinutes+buffer;
   const {groupEstimate:previous,...base}=leg;
   return groupEstimate?{...base,groupEstimate,budgetKnownPerPerson:null}:base;
